@@ -44,6 +44,17 @@ A product page puts its item ID on the placeholder:
 
 The placeholder stays otherwise empty; the snippet fills it.
 
+### Shopper context and count
+
+Any other page (a home page, a cart) leaves out `data-motive-itemid`, and the
+snippet shows the shopper's own recommendations: their history-based picks
+from the ML pipeline, or popular items for a new shopper. `data-motive-count`
+asks for 1 to 12 recommendations (default 4):
+
+```html
+<div id="motive-recommendations" data-motive-count="12"></div>
+```
+
 ## 2. Shopper ID
 
 | Shopper | Where the ID comes from |

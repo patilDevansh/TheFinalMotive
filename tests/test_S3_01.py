@@ -311,3 +311,30 @@ def test_5_events_the_snippet_sends_are_accepted(tmp_path, monkeypatch):
         assert response.json()["accepted"] == 1
     stored = pd.read_csv(next(tmp_path.rglob("*.csv")))
     assert sorted(stored["event"]) == ["addtocart", "transaction", "view"]
+
+
+# Home page: shopper context and data-motive-count ------------------------
+
+def test_placeholder_without_item_asks_for_the_shoppers_own_recommendations():
+    result = run_snippet(bodyVisitorId=str(SHOPPER), placeholderItemId="", placeholderCount="12",
+                         response=SAMPLE_RESPONSE)
+    request = [f for f in result["fetches"] if "/snippet/recommendations" in f["url"]][0]
+    assert request["url"] == f"http://motive.test/snippet/recommendations?visitorid={SHOPPER}&k=12"
+    assert not any(f["url"].endswith("/events") and '"view"' in f.get("body", "") for f in result["fetches"])
+
+
+def test_count_is_clamped_and_defaults_to_four():
+    for given, expected in (("40", 12), ("0", 4), ("abc", 4)):
+        result = run_snippet(bodyVisitorId=str(SHOPPER), placeholderItemId="", placeholderCount=given,
+                             response=SAMPLE_RESPONSE)
+        request = [f for f in result["fetches"] if "/snippet/recommendations" in f["url"]][0]
+        assert request["url"].endswith(f"&k={expected}"), (given, request["url"])
+
+
+def test_shopper_context_returns_twelve_explained_in_stock_catalog_items(catalog):
+    body = snippet_recommendations("mock", SHOPPER, k=12)
+    ids = [r["itemid"] for r in body["recommendations"]]
+    assert len(ids) == 12 and len(set(ids)) == 12
+    assert body["context"] == "shopper" and body["segment"] != "new_user"
+    assert all(catalog[i]["stock"] > 0 for i in ids)
+    assert all(r["explanation"] for r in body["recommendations"])
