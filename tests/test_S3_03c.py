@@ -37,9 +37,11 @@ def test_S3_03c_logic_tests_pass():
 # Criterion 1 ----------------------------------------------------------------
 
 def test_S3_03c_toggle_reports_its_state():
+    # S3-03d moved the buttons into the shared SegmentedControl.
     toggle = read("src/components/ViewToggle.jsx")
-    assert 'aria-pressed={view === value}' in toggle
     assert '["chart", "Chart"]' in toggle and '["table", "Table"]' in toggle
+    assert "<SegmentedControl" in toggle
+    assert "aria-pressed={value === optionValue}" in read("src/components/SegmentedControl.jsx")
 
 
 @pytest.mark.parametrize("panel, chart", [("ProductTable.jsx", "ProductBars"), ("TrendsPanel.jsx", "MoversDumbbell")])

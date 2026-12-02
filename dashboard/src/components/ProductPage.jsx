@@ -22,7 +22,7 @@ import useAnalytics from "./useAnalytics.js";
 function BackLink() {
   return (
     <a className="back-link" href={OVERVIEW_HREF}>
-      ← Back to all products
+      Back to all products
     </a>
   );
 }
@@ -106,7 +106,7 @@ function TrendSection({ itemid, storeKey, onNotFound }) {
       {status === "error" && <SectionError error={error} onRetry={retry} onNotFound={onNotFound} />}
       {status === "ready" && trendIsEmpty(data.periods) && <Empty>{EMPTY.trend}</Empty>}
       {status === "ready" && !trendIsEmpty(data.periods) && (
-        <table>
+        <table className="compact">
           <thead>
             <tr>
               <th scope="col">Week starting</th>

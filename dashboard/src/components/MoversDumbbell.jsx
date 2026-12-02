@@ -74,7 +74,7 @@ export default function MoversDumbbell({ products, metricLabel }) {
       {hover && rows[hover.index] && (
         <ChartTooltip
           id="movers-tooltip"
-          title={`Item ${rows[hover.index].itemid} · ${metricLabel}`}
+          title={`${metricLabel} for item ${rows[hover.index].itemid}`}
           rows={[
             { label: "This week", value: formatCount(rows[hover.index].current) },
             { label: "Previous week", value: formatCount(rows[hover.index].previous) },
