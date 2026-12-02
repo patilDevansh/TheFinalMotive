@@ -4,6 +4,7 @@
     GET /analytics/products/{itemid}/ratings        one product's summary
     GET /analytics/ratings/trend?start=&end=        rating count and average per period
     GET /analytics/products/{itemid}/rating-trend   the same for one product
+    GET /analytics/products/{itemid}/reviews        its most recent reviews (S4-01b)
 
 Dates are ISO dates or datetimes (UTC when no zone is given) or milliseconds
 since the Unix epoch. The range is start inclusive, end exclusive.
@@ -21,6 +22,7 @@ from api.stores import require_store
 
 from src.rating_trend import rating_trend
 from src.ratings import ratings_summary
+from src.reviews import product_review_count, recent_reviews
 from src.store_data import STORE_DIRS, load_store
 
 router = APIRouter(prefix="/analytics", tags=["ratings"])
@@ -106,3 +108,18 @@ def product_rating_trend(
     data = _store(store)
     _known_product(data, itemid)
     return {"store": store, "itemid": itemid, "periods": _trend(data, start, end, period_days, [itemid])}
+
+
+@router.get("/products/{itemid}/reviews")
+def product_reviews(
+    itemid: int,
+    limit: int = Query(5, ge=1, le=20),
+    store: str = Depends(require_store),
+):
+    data = _store(store)
+    _known_product(data, itemid)
+    return {
+        "itemid": itemid,
+        "review_count": product_review_count(data.reviews, itemid),
+        "reviews": recent_reviews(data.reviews, itemid, limit=limit),
+    }

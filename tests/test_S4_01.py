@@ -92,7 +92,10 @@ def test_S4_01_not_found_and_retryable_errors():
     whole = page[page.index("export default function ProductPage("):]
     assert "if (notFound) {" in whole
     assert "notFoundMessage(itemid)" in whole and 'role="alert"' in whole and "<BackLink />" in whole
-    assert whole.count("onNotFound={markNotFound}") == 3
+    # Every section on the page reports a 404 to it (S4-01b added three more).
+    sections = re.findall(r"<(\w+Section) itemid=\{itemid\}[^/]*/>", whole)
+    assert len(sections) >= 3
+    assert whole.count("onNotFound={markNotFound}") == len(sections)
 
 
 def test_S4_01_funnel_shows_bars_and_both_rates():
