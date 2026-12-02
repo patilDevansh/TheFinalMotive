@@ -20,8 +20,12 @@ export default function CategoryPage({ slug }) {
 
   return (
     <section>
-      <div className="page-head">
-        <h1>{category.name}</h1>
+      <p className="crumbs"><a href="#/">Home</a> / {category.name}</p>
+      <div className="page-intro">
+        <div>
+          <p className="eyebrow">{items.length} products</p>
+          <h1>{category.name}</h1>
+        </div>
         <label className="sort">
           Sort by{" "}
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -32,7 +36,6 @@ export default function CategoryPage({ slug }) {
           </select>
         </label>
       </div>
-      <p className="muted">{items.length} products</p>
       <div className="grid">
         {items.map((p) => <ProductCard key={p.itemid} product={p} />)}
       </div>

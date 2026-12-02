@@ -9,9 +9,12 @@ export default function CheckoutPage({ cart, account }) {
   if (order) {
     return (
       <section className="narrow">
-        <h1>Thank you!</h1>
-        <p>Order {order.number} is confirmed ({order.items} items).</p>
-        <a href="#/">Continue shopping</a>
+        <div className="panel confirm">
+          <div className="confirm-mark" aria-hidden="true">✓</div>
+          <h1>Thank you!</h1>
+          <p>Order {order.number} is confirmed ({order.items} items).</p>
+          <a className="primary button" href="#/">Continue shopping</a>
+        </div>
       </section>
     );
   }
@@ -37,6 +40,7 @@ export default function CheckoutPage({ cart, account }) {
   return (
     <section className="narrow">
       <h1>Checkout</h1>
+      <div className="panel">
       <ul className="order-lines">
         {cart.lines.map((line) => {
           const product = productById(line.itemid);
@@ -65,6 +69,7 @@ export default function CheckoutPage({ cart, account }) {
         <p className="muted">This is a demo store: no payment is taken.</p>
         <button className="primary" type="submit">Place order</button>
       </form>
+      </div>
     </section>
   );
 }

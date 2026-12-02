@@ -1,16 +1,49 @@
 import { useEffect, useState } from "react";
 
+import PageHeader from "./components/PageHeader.jsx";
+
 import LoginPage from "./components/LoginPage.jsx";
+import ProductPage from "./components/ProductPage.jsx";
 import ProductTable from "./components/ProductTable.jsx";
 import TrendsPanel from "./components/TrendsPanel.jsx";
-import { checkKey, clearSession, loadSession, saveSession } from "./lib/session.js";
+import { MESSAGES } from "./lib/api.js";
+import { parseRoute } from "./lib/route.js";
+import { checkKey, clearSession, loadSession, onKeyRejected, saveSession } from "./lib/session.js";
+
+function currentRoute() {
+  return parseRoute(typeof window === "undefined" ? "" : window.location.hash);
+}
 
 // The store owner's dashboard: a separate site from the store and the
 // shopper page. Nothing loads until the owner has signed in with their
-// store key (S3-03).
+// store key (S3-03). #/ is the overview; #/products/<id> is one product's
+// page (S4-01).
 export default function App() {
   const [session, setSession] = useState(() => loadSession());
   const [checking, setChecking] = useState(() => loadSession() !== null);
+  const [notice, setNotice] = useState(null);
+  const [route, setRoute] = useState(currentRoute);
+  const [asOf, setAsOf] = useState(null);
+
+  useEffect(() => {
+    const update = () => {
+      setRoute(currentRoute());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+
+  // A key that stops being accepted signs the owner out (S4-01).
+  useEffect(
+    () =>
+      onKeyRejected(() => {
+        clearSession();
+        setSession(null);
+        setNotice(MESSAGES.keyRejected);
+      }),
+    [],
+  );
 
   // A saved session is checked again when the page loads.
   useEffect(() => {
@@ -28,6 +61,7 @@ export default function App() {
         if (err?.status === 401) {
           clearSession();
           setSession(null);
+          setNotice(MESSAGES.keyRejected);
         }
         setChecking(false);
       });
@@ -37,11 +71,13 @@ export default function App() {
   function signIn(key, store) {
     saveSession(key, store);
     setSession({ key, store });
+    setNotice(null);
   }
 
   function signOut() {
     clearSession();
     setSession(null);
+    setNotice(null);
   }
 
   return (
@@ -52,7 +88,7 @@ export default function App() {
           <span className="muted">Store dashboard</span>
           {session && !checking && (
             <span className="session">
-              <span>Store: {session.store}</span>
+              <span className="store-chip">Store: {session.store}</span>
               <button type="button" onClick={signOut}>
                 Sign out
               </button>
@@ -60,18 +96,22 @@ export default function App() {
           )}
         </div>
       </header>
-      <main className="main">
+      <main className={`main${!checking && session && route.page === "overview" ? " main-overview" : ""}`}>
         {checking && (
           <p className="state" role="status">
             Checking your store key…
           </p>
         )}
-        {!checking && !session && <LoginPage onSignedIn={signIn} />}
-        {!checking && session && (
+        {!checking && !session && <LoginPage onSignedIn={signIn} notice={notice} />}
+        {!checking && session && route.page === "overview" && <PageHeader asOf={asOf} />}
+        {!checking && session && route.page === "overview" && (
           <>
             <ProductTable storeKey={session.key} />
-            <TrendsPanel storeKey={session.key} />
+            <TrendsPanel storeKey={session.key} onAsOf={setAsOf} />
           </>
+        )}
+        {!checking && session && route.page === "product" && (
+          <ProductPage key={route.itemid} itemid={route.itemid} storeKey={session.key} />
         )}
       </main>
     </>

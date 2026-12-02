@@ -2,7 +2,11 @@ import { useMemo, useState } from "react";
 
 import { formatCount, formatRate } from "../lib/format.js";
 import { SIZES, dateRange, funnelUrl } from "../lib/query.js";
+import ProductBars from "./ProductBars.jsx";
+import SegmentedControl from "./SegmentedControl.jsx";
+import { productHref } from "../lib/route.js";
 import useAnalytics from "./useAnalytics.js";
+import ViewToggle from "./ViewToggle.jsx";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
 
 const COLUMNS = [
@@ -13,6 +17,11 @@ const COLUMNS = [
   { field: "cart_to_purchase_rate", label: "Cart → purchase", format: formatRate },
 ];
 
+const ORDER_OPTIONS = [
+  ["top", "Top"],
+  ["bottom", "Bottom"],
+];
+
 export const EMPTY_TABLE = "No products have events in this date range.";
 
 export default function ProductTable({ storeKey = null }) {
@@ -21,6 +30,7 @@ export default function ProductTable({ storeKey = null }) {
   const [sortBy, setSortBy] = useState("views");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [view, setView] = useState("chart");
 
   const range = useMemo(() => dateRange(from, to), [from, to]);
   const url = range.error ? null : funnelUrl({ order, n, sortBy, start: range.start, end: range.end });
@@ -35,18 +45,18 @@ export default function ProductTable({ storeKey = null }) {
   return (
     <section className="panel" aria-labelledby="products-title">
       <div className="panel-head">
-        <h2 id="products-title">Products</h2>
-        <p className="muted">Which products perform and which don't, by the numbers shoppers produced.</p>
+        <div>
+          <h2 id="products-title">Products</h2>
+          <p className="muted">Which products perform and which don't, by the numbers shoppers produced.</p>
+        </div>
+        <ViewToggle view={view} onChange={setView} />
       </div>
 
       <div className="controls">
-        <label>
-          Show
-          <select value={order} onChange={(e) => setOrder(e.target.value)}>
-            <option value="top">Top</option>
-            <option value="bottom">Bottom</option>
-          </select>
-        </label>
+        <div className="field">
+          <span>Show</span>
+          <SegmentedControl label="Show" options={ORDER_OPTIONS} value={order} onChange={setOrder} />
+        </div>
         <label>
           Products
           <select value={n} onChange={(e) => setN(Number(e.target.value))}>
@@ -67,14 +77,16 @@ export default function ProductTable({ storeKey = null }) {
             ))}
           </select>
         </label>
-        <label>
-          From
-          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-        </label>
-        <label>
-          To
-          <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
-        </label>
+        <div className="range">
+          <label>
+            From
+            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+          </label>
+          <label>
+            To
+            <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+          </label>
+        </div>
       </div>
 
       {range.error && (
@@ -86,7 +98,11 @@ export default function ProductTable({ storeKey = null }) {
       {!range.error && status === "error" && <LoadError error={error} onRetry={retry} />}
       {!range.error && status === "ready" && products.length === 0 && <Empty>{EMPTY_TABLE}</Empty>}
 
-      {!range.error && status !== "error" && products.length > 0 && (
+      {!range.error && status !== "error" && products.length > 0 && view === "chart" && (
+        <ProductBars products={products} sortBy={sortBy} />
+      )}
+
+      {!range.error && status !== "error" && products.length > 0 && view === "table" && (
         <table>
           <thead>
             <tr>
@@ -109,7 +125,9 @@ export default function ProductTable({ storeKey = null }) {
           <tbody>
             {products.map((p) => (
               <tr key={p.itemid}>
-                <th scope="row">Item {p.itemid}</th>
+                <th scope="row">
+                  <a href={productHref(p.itemid)}>Item {p.itemid}</a>
+                </th>
                 {COLUMNS.map((c) => (
                   <td key={c.field} className="num">
                     {c.format(p[c.field])}
