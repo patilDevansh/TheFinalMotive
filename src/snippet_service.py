@@ -23,7 +23,9 @@ from typing import Optional
 
 from src.config import CONFIGS, get_config
 from src.recommender import Recommender
-from src.shopper_reasons import product_reason_details, product_reason_options, shopper_reason
+from src.shopper_reasons import (
+    catalog_fallback_reason, product_reason_details, product_reason_options, shopper_reason,
+)
 from src.snippet_contract import build_snippet_response
 from src.store_data import STORE_DIRS, load_store
 
@@ -123,7 +125,10 @@ def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = 
             if float(neighbor["similarity"]) > 0:
                 add_recommendation(
                     int(neighbor["itemid"]),
-                    f"Similar catalog details to {context_product['name']}",
+                    catalog_fallback_reason(
+                        catalog[int(neighbor["itemid"])], context_product,
+                        mock_attributes=(store == "mock"),
+                    ),
                 )
 
     for item in result["recommendations"]["itemid"].astype(int):
@@ -138,6 +143,7 @@ def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = 
             options = product_reason_options(
                 item_evidence, names, context_itemid, recent_events=recent_events,
                 catalog=catalog, candidate_itemid=item,
+                mock_attributes=(store == "mock"),
             )
             reason = next((option for option in options if option not in used_reasons),
                           options[0] if options else "")
@@ -159,7 +165,10 @@ def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = 
                 continue
             add_recommendation(
                 int(neighbor["itemid"]),
-                f"Similar catalog details to {context_product['name']}",
+                catalog_fallback_reason(
+                    catalog[int(neighbor["itemid"])], context_product,
+                    mock_attributes=(store == "mock"),
+                ),
             )
 
     response = build_snippet_response({

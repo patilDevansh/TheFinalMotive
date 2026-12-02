@@ -80,16 +80,26 @@ def product_reason_options(
     recent_events: list[dict] | None = None,
     catalog: Mapping[int, dict] | None = None,
     candidate_itemid: int | None = None,
+    mock_attributes: bool = False,
 ) -> list[str]:
     """Short, truthful reasons supported by this candidate's own evidence.
 
-    Recent actions come first. The model's measured product-context lift
-    decides whether the page product or shopper history leads next.
+    Recent accepted actions lead, followed by recorded shopper history and
+    catalog-supported product context. The same wording is never reused for
+    two products when a candidate-specific fallback is available.
     """
     options = []
     context_name = _name(context_itemid, names)
     similarity = float(evidence.get("context_similarity") or 0)
     context_reason = None
+    candidate_type = (
+        mock_product_type(names[candidate_itemid])
+        if mock_attributes and candidate_itemid in names else None
+    )
+    context_type = (
+        mock_product_type(names[context_itemid])
+        if mock_attributes and context_itemid in names else None
+    )
     candidate_category = (
         catalog[candidate_itemid]["category"]
         if catalog and candidate_itemid in catalog else None
@@ -105,6 +115,12 @@ def product_reason_options(
         reason_evidence[key] = [
             source for source in evidence.get(key) or []
             if relevant_source(int(source["history_itemid"]))
+        ]
+    history_evidence = dict(reason_evidence)
+    for key in ("covisitation_sources", "content_sources"):
+        history_evidence[key] = [
+            source for source in reason_evidence[key]
+            if int(source["history_itemid"]) != context_itemid
         ]
     recent_actions = sorted(
         recent_events or [],
@@ -139,17 +155,28 @@ def product_reason_options(
                 options.append(f"{relation} {name}, which you recently {action_text}")
             break
     if context_name and similarity > 0:
-        if similarity >= 0.95:
+        context_covisited = any(
+            int(source["history_itemid"]) == context_itemid
+            for source in reason_evidence.get("covisitation_sources") or []
+        )
+        if candidate_type and candidate_type == context_type:
+            context_reason = f"Another {candidate_type.lower()} like {context_name}"
+        elif candidate_type and context_covisited:
+            context_reason = f"{candidate_type} often viewed with {context_name}"
+        elif candidate_type:
+            context_reason = f"{candidate_type} with a catalog match to {context_name}"
+        elif similarity >= 0.95:
             context_reason = f"Very similar to {context_name}"
         elif similarity >= 0.80:
             context_reason = f"Closely related to {context_name}"
         else:
             context_reason = f"Related to {context_name}"
-    history_reason = shopper_reason(reason_evidence, names)
-    if float(evidence.get("context_lift", 0)) > 0.01:
-        options.extend(reason for reason in (context_reason, history_reason) if reason)
-    else:
-        options.extend(reason for reason in (history_reason, context_reason) if reason)
+    history_reason = (
+        shopper_reason(history_evidence, names)
+        if history_evidence["covisitation_sources"] or history_evidence["content_sources"]
+        else ""
+    )
+    options.extend(reason for reason in (history_reason, context_reason) if reason)
 
     for source in sorted(
         reason_evidence.get("content_sources") or [],
@@ -171,6 +198,12 @@ def product_reason_options(
             options.append(f"{context_reason}; often viewed together")
         options.append(f"Often viewed with {context_name}")
 
+    # Two candidates can share a type and the same context signals. Their
+    # verified catalog names keep the final fallback specific to each item.
+    candidate_name = _name(candidate_itemid, names) if candidate_itemid is not None else None
+    if candidate_name and context_name and similarity > 0:
+        options.append(f"{candidate_name} has catalog overlap with {context_name}")
+
     # Keep the strongest occurrence when evidence supports the same wording
     # through several paths.
     return list(dict.fromkeys(options))
@@ -191,11 +224,7 @@ def product_reason_details(
         candidate_type = mock_product_type(candidate["name"]) if mock_attributes else None
         context_type = mock_product_type(context["name"]) if mock_attributes else None
         if candidate_type and candidate_type == context_type:
-            details.append(f"Another {candidate_type.lower()} like the one you're viewing.")
-        elif candidate["category"] == context["category"]:
-            details.append(f"Both products are in {context['category']}.")
-        else:
-            details.append(f"Its catalog properties overlap with {context['name']}.")
+            details.append(f"Both are {candidate_type.lower()} products in {context['category']}.")
 
     sources = [
         source for key in ("covisitation_sources", "content_sources")
@@ -239,3 +268,12 @@ def product_reason_details(
         )
 
     return details
+
+
+def catalog_fallback_reason(candidate: dict, context: dict, mock_attributes: bool = False) -> str:
+    """Name the exact catalog item when no shopper model result is available."""
+    candidate_type = mock_product_type(candidate["name"]) if mock_attributes else None
+    context_type = mock_product_type(context["name"]) if mock_attributes else None
+    if candidate_type and candidate_type == context_type:
+        return f"{candidate['name']} is another {candidate_type.lower()} like {context['name']}"
+    return f"{candidate['name']} shares catalog signals with {context['name']}"

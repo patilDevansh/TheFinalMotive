@@ -110,6 +110,32 @@
     if (TRACKED_EVENTS[event]) send(event, itemid);
   }
 
+  // Report rendered recommendations and product-link clicks. The key is
+  // public in the script tag, so a beacon may carry it in the URL.
+  var RECS_PATH = "/events/recommendations";
+  var canReport = !!(window.navigator && typeof window.navigator.sendBeacon === "function");
+
+  function report(events) {
+    if (!canReport || !events.length) return;
+    try {
+      window.navigator.sendBeacon(
+        host + RECS_PATH + "?key=" + encodeURIComponent(store),
+        JSON.stringify(events)
+      );
+    } catch (e) {
+      /* never break the store's page */
+    }
+  }
+
+  function recsEvent(type, itemid, rank, contextItemid) {
+    var event = {
+      timestamp: Date.now(), visitorid: visitorId(), type: type,
+      itemid: itemid, rank: rank,
+    };
+    if (contextItemid !== null) event.context_itemid = contextItemid;
+    return event;
+  }
+
   // Take over the store's stub and send what it queued.
   var queued = (window.Motive && window.Motive.queue) || [];
   window.Motive = { track: track, version: "1" };
@@ -170,6 +196,7 @@
 
   function render(placeholder, data, contextItemid) {
     var cards = [];
+    var shown = [];
     for (var i = 0; i < data.recommendations.length; i++) {
       var rec = data.recommendations[i];
       var product = data.products && data.products[String(rec.itemid)];
@@ -218,7 +245,7 @@
       element(
         "h2",
         null,
-        data.context === "product"
+        data.context === "product" || (data.context == null && contextItemid !== null)
           ? data.segment === "new_user" ? "Similar to this product" : "For you and this product"
           : data.segment === "new_user" ? "Popular at this store" : "Recommended for you"
       )

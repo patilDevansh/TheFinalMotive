@@ -231,7 +231,8 @@ def test_2_product_page_recommendations_follow_the_viewed_product(catalog):
         assert all(
             row["explanation"] in product_reason_options(
                 evidence[row["itemid"]], names, context,
-                catalog=catalog, candidate_itemid=row["itemid"],
+                    catalog=catalog, candidate_itemid=row["itemid"],
+                    mock_attributes=True,
             )
             for row in result["recommendations"]
         )
@@ -338,6 +339,15 @@ def test_4_no_history_shows_popular_items():
     body = snippet_recommendations("mock", GUEST, k=4)
     assert body["segment"] == "new_user"
     assert {r["explanation"] for r in body["recommendations"]} == {POPULAR}
+
+
+def test_4_guest_product_page_names_each_catalog_match(catalog):
+    body = snippet_recommendations("mock", GUEST, itemid=PRODUCT, k=4)
+    assert body["segment"] == "new_user"
+    assert len(body["recommendations"]) == 4
+    assert len({row["explanation"] for row in body["recommendations"]}) == 4
+    for row in body["recommendations"]:
+        assert catalog[row["itemid"]]["name"] in row["explanation"]
 
 
 def test_4_backend_error_leaves_the_page_unchanged():
