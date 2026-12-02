@@ -3,8 +3,10 @@
 //   node tests/snippet_harness.mjs <snippet.js> '<scenario JSON>'
 //
 // Scenario: { bodyVisitorId, cookie, placeholderItemId (null = no placeholder,
-// undefined or "" = placeholder without item), placeholderCount, queue,
-// response, responseOk, after }
+// undefined or "" = placeholder without item), placeholderCount,
+// placeholderIntents (set = data-motive-intents present), queue, response,
+// responses ({intent or "": response}, used before response), responseOk,
+// after, press (intent buttons to click, in order) }
 // Prints JSON: { fetches, cookie, motiveKeys, placeholder }.
 
 import { readFileSync } from "node:fs";
@@ -25,6 +27,13 @@ class El {
   setAttribute(name, value) { this.attrs[name] = String(value); }
   getAttribute(name) { return name in this.attrs ? this.attrs[name] : null; }
   appendChild(child) { child.parentNode = this; this.children.push(child); return child; }
+  replaceChild(next, old) {
+    const i = this.children.indexOf(old);
+    next.parentNode = this;
+    this.children[i] = next;
+    return old;
+  }
+  addEventListener(type, fn) { (this.listeners ||= {})[type] = fn; }
   get childNodes() { return this.children; }
   get isConnected() { return true; }
   set href(v) { this.attrs.href = v; }
@@ -60,6 +69,9 @@ if (scenario.placeholderItemId !== null) {
   placeholder.setAttribute("id", "motive-recommendations");
   if (scenario.placeholderItemId !== undefined && scenario.placeholderItemId !== "") {
     placeholder.setAttribute("data-motive-itemid", scenario.placeholderItemId);
+  }
+  if (scenario.placeholderIntents !== undefined) {
+    placeholder.setAttribute("data-motive-intents", scenario.placeholderIntents);
   }
   if (scenario.placeholderCount !== undefined) {
     placeholder.setAttribute("data-motive-count", scenario.placeholderCount);
@@ -104,7 +116,10 @@ function fakeFetch(url, options = {}) {
     if (scenario.responseOk === false) {
       return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({}) });
     }
-    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(scenario.response) });
+    const intent = new URL(url).searchParams.get("intent") || "";
+    const response = scenario.responses && intent in scenario.responses
+      ? scenario.responses[intent] : scenario.response;
+    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(response) });
   }
   return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) });
 }
@@ -127,6 +142,23 @@ vm.runInContext(readFileSync(snippetPath, "utf8"), context);
 for (const [event, itemid] of scenario.after || []) window.Motive.track(event, itemid);
 
 await new Promise((resolve) => setTimeout(resolve, 20));
+
+function findButton(node, intent) {
+  if (!node) return null;
+  if (node.attrs && node.attrs["data-motive-intent"] === intent) return node;
+  for (const child of node.children || []) {
+    const found = findButton(child, intent);
+    if (found) return found;
+  }
+  return null;
+}
+
+for (const intent of scenario.press || []) {
+  const button = findButton(placeholder, intent);
+  if (!button) throw new Error(`no ${intent} button`);
+  button.listeners.click();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+}
 
 console.log(JSON.stringify({
   fetches,

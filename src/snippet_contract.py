@@ -27,6 +27,20 @@ TRACK_FUNCTION = "window.Motive.track(event, itemid)"
 # Product pages put their item ID on the placeholder.
 ITEM_ATTRIBUTE = "data-motive-itemid"
 
+# A placeholder with this attribute gets the shopper's intent buttons.
+INTENTS_ATTRIBUTE = "data-motive-intents"
+
+# The presets a shopper can pick (GET /snippet/recommendations?intent=...),
+# each one supported UserIntent field (src/intent.py). No language model is
+# involved: a button press maps straight to the field, and the learned ranking
+# still carries 85% of the score (src/recommender.py).
+INTENT_PRESETS = {
+    "surprise": {"exploration_preference": "exploratory"},
+    "niche": {"popularity_preference": "niche"},
+    "familiar": {"exploration_preference": "familiar"},
+    "popular": {"popularity_preference": "popular"},
+}
+
 # ------------------------------------------------------------------
 # Shopper ID
 # ------------------------------------------------------------------
@@ -144,6 +158,9 @@ class SnippetResponse(BaseModel):
     # "product" when the list starts with items related to the product on the
     # page; "shopper" when it comes from the shopper's own history or popularity.
     context: Literal["product", "shopper"] = "shopper"
+    # The intent preset (INTENT_PRESETS) applied to the shopper's own
+    # recommendations, or None: no preset asked for, or a new shopper.
+    intent: Optional[Literal["surprise", "niche", "familiar", "popular"]] = None
 
 
 def build_snippet_response(api_response: dict) -> SnippetResponse:

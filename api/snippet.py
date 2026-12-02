@@ -2,6 +2,7 @@
 
     GET /snippet.js                       the script stores load (snippet/snippet.js)
     GET /snippet/recommendations?visitorid=939872&itemid=461686&k=4   (header X-Motive-Key)
+    GET /snippet/recommendations?visitorid=939872&k=12&intent=surprise
 
 The store comes from the X-Motive-Key header (src/stores.py).
 """
@@ -9,7 +10,7 @@ The store comes from the X-Motive-Key header (src/stores.py).
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
@@ -39,10 +40,12 @@ def recommendations(
     visitorid: int = Query(..., ge=0, description="Shopper ID from the page or guest cookie"),
     itemid: Optional[int] = Query(None, ge=0, description="Product on the page, if any"),
     k: int = Query(DEFAULT_K, ge=1, le=MAX_K),
+    intent: Optional[Literal["surprise", "niche", "familiar", "popular"]] = Query(
+        None, description="A shopper's intent button (INTENT_PRESETS)"),
 ):
     if not known_store(store):
         raise HTTPException(status_code=404, detail=f"No recommendations set up for store: {store}")
     try:
-        return snippet_recommendations(store, visitorid, itemid=itemid, k=k)
+        return snippet_recommendations(store, visitorid, itemid=itemid, k=k, intent=intent)
     except Exception as exc:  # the snippet leaves the page unchanged on any error
         raise HTTPException(status_code=500, detail=f"Recommendations failed: {exc}") from exc
