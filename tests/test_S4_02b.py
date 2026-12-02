@@ -46,7 +46,8 @@ def test_S4_02b_panel_shows_note_toggle_tiles_and_table():
     panel = read(PANEL)
     assert "Recommendation performance" in panel
     assert "{OBSERVED_NOTE}" in panel
-    assert 'aria-label="Period"' in panel and "PERIODS.map" in panel and "PERIOD_LABELS[p]" in panel
+    assert '<SegmentedControl label="Period" options={PERIOD_OPTIONS}' in panel
+    assert "PERIODS.map" in panel and "PERIOD_LABELS[p]" in panel
     assert "summaryTiles(data)" in panel
     for header in ("Product", "Shown", "Clicked", "Click-through rate"):
         assert f">{header}</th>" in panel

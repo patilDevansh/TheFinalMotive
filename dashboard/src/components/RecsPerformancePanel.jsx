@@ -10,11 +10,14 @@ import {
   recsPerformanceUrl,
   summaryTiles,
 } from "../lib/recsPerformance.js";
+import SegmentedControl from "./SegmentedControl.jsx";
 import useAnalytics from "./useAnalytics.js";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
 
 // How often Motive's recommendations were shown and clicked (S4-02b).
 // Observed numbers only: nothing here claims extra sales.
+
+const PERIOD_OPTIONS = PERIODS.map((p) => [p, PERIOD_LABELS[p]]);
 
 const TILES_STYLE = {
   display: "grid",
@@ -38,13 +41,7 @@ export default function RecsPerformancePanel({ storeKey = null }) {
       </div>
 
       <div className="controls">
-        <div className="toggle" role="group" aria-label="Period">
-          {PERIODS.map((p) => (
-            <button key={p} type="button" aria-pressed={period === p} onClick={() => setPeriod(p)}>
-              {PERIOD_LABELS[p]}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl label="Period" options={PERIOD_OPTIONS} value={period} onChange={setPeriod} />
       </div>
 
       {status === "loading" && <Loading />}
