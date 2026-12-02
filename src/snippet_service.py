@@ -22,9 +22,11 @@ from functools import lru_cache
 from typing import Optional
 
 from src.config import CONFIGS, get_config
+from src.ratings import ratings_summary
 from src.recommender import Recommender
 from src.shopper_reasons import (
-    catalog_fallback_reason, product_reason_details, product_reason_options, shopper_reason,
+    catalog_fallback_reason, product_feedback_details, product_reason_details,
+    product_reason_options, shopper_reason,
 )
 from src.snippet_contract import build_snippet_response
 from src.store_data import STORE_DIRS, load_store
@@ -62,6 +64,26 @@ def store_catalog(store: str) -> dict:
     return {int(row["itemid"]): row for row in products.to_dict(orient="records")}
 
 
+@lru_cache(maxsize=None)
+def store_feedback(store: str) -> dict[int, dict]:
+    """Accepted product ratings and latest written review, by store item ID."""
+    data = load_store(store)
+    summaries = ratings_summary(data.ratings, data.reviews)
+    feedback = {
+        int(row["itemid"]): row
+        for row in summaries.to_dict(orient="records")
+    }
+    if not data.reviews.empty:
+        latest = data.reviews.sort_values(
+            ["timestamp", "review_id"], ascending=[False, False]
+        ).drop_duplicates("itemid")
+        for row in latest.to_dict(orient="records"):
+            feedback.setdefault(int(row["itemid"]), {})["latest_review"] = {
+                "stars": int(row["stars"]), "text": row["text"],
+            }
+    return feedback
+
+
 def _card(store: str, product: dict) -> dict:
     template = PRODUCT_URLS.get(store)
     return {
@@ -87,6 +109,7 @@ def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = 
     k = max(1, min(int(k), MAX_K))
     recommender = recommender or store_recommender(store)
     catalog = catalog if catalog is not None else store_catalog(store)
+    feedback = store_feedback(store)
     names = {i: p["name"] for i, p in catalog.items()}
 
     context_product = catalog.get(int(itemid)) if itemid is not None else None
@@ -116,7 +139,11 @@ def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = 
         seen.add(item)
         used_reasons.add(reason)
         records.append({"itemid": item})
-        reasons.append({"itemid": item, "explanation": reason, "details": details or []})
+        reasons.append({
+            "itemid": item,
+            "explanation": reason,
+            "details": (details or []) + product_feedback_details(feedback.get(item)),
+        })
 
     if result["segment"] == "new_user" and context_product is not None:
         for neighbor in similar_items:

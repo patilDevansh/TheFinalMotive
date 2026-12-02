@@ -148,7 +148,7 @@
   var STYLE =
     "#motive-recommendations .motive-recs{margin:2.5rem 0 0;font:inherit;color:inherit}" +
     "#motive-recommendations .motive-recs h2{font-size:1.25rem;margin:0 0 1rem}" +
-    "#motive-recommendations .motive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}" +
+    "#motive-recommendations .motive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:start}" +
     "#motive-recommendations .motive-card{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.1);border-radius:12px;overflow:hidden;background:#fff;color:inherit}" +
     "#motive-recommendations .motive-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}" +
     "#motive-recommendations .motive-link{color:inherit;text-decoration:none;display:block;flex:1}" +

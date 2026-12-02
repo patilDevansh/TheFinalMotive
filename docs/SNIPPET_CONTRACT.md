@@ -140,6 +140,9 @@ co-views, matching mock product types, and a positive measured change in the
 model score when present. The mock catalog has names and categories, while its
 feature tokens and new category tree have no named materials, colors, sizes,
 or other traits. Explanations do not infer those traits from opaque tokens.
+The disclosure also includes the product's accepted average rating, rating
+count, and latest written review when available. These are customer feedback
+about the item, not inputs to the recommendation ranking.
 
 ## 5. Fallbacks
 

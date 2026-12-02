@@ -231,11 +231,36 @@ def test_2_product_page_recommendations_follow_the_viewed_product(catalog):
         assert all(
             row["explanation"] in product_reason_options(
                 evidence[row["itemid"]], names, context,
-                    catalog=catalog, candidate_itemid=row["itemid"],
-                    mock_attributes=True,
+                catalog=catalog, candidate_itemid=row["itemid"],
+                mock_attributes=True,
             )
             for row in result["recommendations"]
         )
+
+
+def test_2_feedback_on_cards_matches_accepted_ratings_and_reviews():
+    from src.store_data import load_store
+
+    data = load_store("mock")
+    body = snippet_recommendations("mock", 1242372, itemid=461686, k=4)
+    for recommendation in body["recommendations"]:
+        itemid = recommendation["itemid"]
+        details = body["products"][str(itemid)]["details"]
+        ratings = data.ratings.loc[data.ratings["itemid"] == itemid]
+        reviews = data.reviews.loc[data.reviews["itemid"] == itemid]
+        feedback = [line for line in details if line.startswith("Customer feedback:")]
+        if ratings.empty:
+            assert not feedback
+            continue
+        assert len(feedback) == 1
+        assert f"{ratings['stars'].mean():.1f}/5" in feedback[0]
+        assert f"{len(ratings)} rating" in feedback[0]
+        if not reviews.empty:
+            assert f"{len(reviews)} written review" in feedback[0]
+            latest = reviews.sort_values(
+                ["timestamp", "review_id"], ascending=[False, False]
+            ).iloc[0]
+            assert f"Latest written review ({latest['stars']}/5): “{latest['text']}”" in details
 
 
 def test_2_endpoint_errors(client):

@@ -277,3 +277,27 @@ def catalog_fallback_reason(candidate: dict, context: dict, mock_attributes: boo
     if candidate_type and candidate_type == context_type:
         return f"{candidate['name']} is another {candidate_type.lower()} like {context['name']}"
     return f"{candidate['name']} shares catalog signals with {context['name']}"
+
+
+def product_feedback_details(feedback: dict | None) -> list[str]:
+    """Give product-specific customer feedback without calling it a model signal."""
+    if not feedback:
+        return []
+    details = []
+    count = int(feedback.get("rating_count", 0))
+    review_count = int(feedback.get("review_count", 0))
+    if count:
+        average = float(feedback["average_rating"])
+        details.append(
+            f"Customer feedback: {average:.1f}/5 from {count} "
+            f"rating{'s' if count != 1 else ''}"
+            + (f", including {review_count} written review{'s' if review_count != 1 else ''}"
+               if review_count else "")
+            + "."
+        )
+    latest = feedback.get("latest_review")
+    if latest:
+        details.append(
+            f"Latest written review ({int(latest['stars'])}/5): “{latest['text']}”"
+        )
+    return details
