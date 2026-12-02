@@ -55,6 +55,31 @@ asks for 1 to 12 recommendations (default 4):
 <div id="motive-recommendations" data-motive-count="12"></div>
 ```
 
+### Shopper intent buttons
+
+A placeholder with `data-motive-intents` (any value) also gets four buttons
+that let a shopper steer their own recommendations:
+
+```html
+<div id="motive-recommendations" data-motive-count="12" data-motive-intents></div>
+```
+
+| Button | `intent` | Supported field it sets (`src/intent.py`) |
+| --- | --- | --- |
+| Surprise me | `surprise` | `exploration_preference = "exploratory"` |
+| Go niche | `niche` | `popularity_preference = "niche"` |
+| Keep it familiar | `familiar` | `exploration_preference = "familiar"` |
+| Most popular | `popular` | `popularity_preference = "popular"` |
+
+A press refills the placeholder from
+`/snippet/recommendations?...&intent=<preset>`; pressing the active button
+again goes back to the usual picks. Presets map straight to the field, so no
+language model is called. The learned ranking keeps 85% of the score, so the
+picks shift rather than start over, and the snippet says so under the
+buttons. The buttons only appear on a shopper's own recommendations: not on
+product pages, and not for a new shopper, who gets popular items that intent
+doesn't change. `INTENT_PRESETS` in `src/snippet_contract.py` pins the names.
+
 ## 2. Shopper ID
 
 | Shopper | Where the ID comes from |
@@ -138,6 +163,9 @@ The snippet receives:
   snippet draws: `name`, `category`, `price`, `image` and `url`, taken only
   from the store's own catalog. Motive never claims a brand, price or use
   case the catalog can't verify.
+- `intent` (added in S4) is the preset applied to the shopper's own
+  recommendations (`surprise`, `niche`, `familiar` or `popular`), or `null`
+  when none was asked for or the shopper is new.
 
 `build_snippet_response()` builds this from the response that
 `POST /recommend/intelligent` returns today.

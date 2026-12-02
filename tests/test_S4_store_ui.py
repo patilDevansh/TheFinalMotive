@@ -35,10 +35,11 @@ def test_store_still_never_calls_motive_directly():
 def test_home_page_has_a_shopper_placeholder_asking_for_twelve():
     home = read("pages/HomePage.jsx")
     assert "HOME_RECOMMENDATIONS = 12" in home
-    assert "{ id: PLACEHOLDER_ID, [COUNT_ATTRIBUTE]: HOME_RECOMMENDATIONS }" in home
+    assert "{ id: PLACEHOLDER_ID, [COUNT_ATTRIBUTE]: HOME_RECOMMENDATIONS, [INTENTS_ATTRIBUTE]: \"\" }" in home
     assert "ITEM_ATTRIBUTE" not in home  # shopper context, not a product
     assert 'key={account ? account.visitorid : "guest"}' in home
     assert 'COUNT_ATTRIBUTE = "data-motive-count"' in read("motive.js")
+    assert 'INTENTS_ATTRIBUTE = "data-motive-intents"' in read("motive.js")  # intent buttons on
 
 
 def test_shopper_id_is_applied_before_the_snippet_sees_a_new_placeholder():

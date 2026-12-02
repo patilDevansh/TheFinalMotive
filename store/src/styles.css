@@ -163,6 +163,13 @@ body #motive-recommendations .motive-card { border: 1px solid var(--line); borde
 body #motive-recommendations .motive-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 body #motive-recommendations .motive-body { padding: 0.85rem 1rem 1rem; }
 body #motive-recommendations .motive-price { opacity: 1; font-weight: 600; }
+body #motive-recommendations .motive-intents { gap: 0.6rem; margin: 0 0 0.85rem; }
+body #motive-recommendations .motive-intent { font-family: var(--sans); font-size: 0.92rem; font-weight: 600; padding: 0.55rem 1.1rem; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+body #motive-recommendations .motive-intent:hover { border-color: var(--accent); transform: translateY(-1px); }
+body #motive-recommendations .motive-intent[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+body #motive-recommendations .motive-intent:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body #motive-recommendations .motive-intent-note { color: var(--muted); font-size: 0.88rem; margin: 0 0 1.25rem; opacity: 1; }
+body #motive-recommendations .motive-recs[aria-busy="true"] .motive-grid { opacity: 0.45; transition: opacity 0.2s ease; }
 body #motive-recommendations .motive-reason { margin-top: 0.4rem; padding: 0.45rem 0.6rem; background: var(--accent-soft); color: var(--accent-deep); border-radius: 8px; opacity: 1; font-size: 0.8rem; }
 
 /* Buttons ----------------------------------------------------------------- */

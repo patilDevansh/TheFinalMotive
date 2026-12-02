@@ -8,6 +8,8 @@
  *
  * Without data-motive-itemid the placeholder shows the shopper's own
  * recommendations. data-motive-count asks for 1 to 12 of them (default 4).
+ * data-motive-intents adds buttons (Surprise me, Go niche, Keep it familiar,
+ * Most popular) that let a shopper with history steer those recommendations.
  *
  * The snippet:
  *   - reads the shopper ID (data-motive-visitorid on <body>, else the
@@ -34,6 +36,15 @@
   var GUEST_ID_MAX = 9007199254740991; // 2**53 - 1
   var TRACKED_EVENTS = { addtocart: true, transaction: true };
   var RECOMMENDATIONS = 4;
+  var INTENTS_ATTRIBUTE = "data-motive-intents";
+  // Presets the API accepts as ?intent= (INTENT_PRESETS in src/snippet_contract.py).
+  var INTENTS = [
+    { id: "surprise", label: "Surprise me", note: "Leaning toward picks unlike your usual ones." },
+    { id: "niche", label: "Go niche", note: "Leaning toward less-known products." },
+    { id: "familiar", label: "Keep it familiar", note: "Leaning toward picks close to what you like." },
+    { id: "popular", label: "Most popular", note: "Leaning toward what other shoppers love." },
+  ];
+  var INTENT_FOOTNOTE = " Your history still does most of the ranking.";
 
   // ---------------------------------------------------------------
   // Where Motive is and which store this is
@@ -171,7 +182,12 @@
     "#motive-recommendations .motive-body{padding:.7rem .85rem .85rem;display:flex;flex-direction:column;gap:.25rem}" +
     "#motive-recommendations .motive-name{font-weight:500}" +
     "#motive-recommendations .motive-price{opacity:.7}" +
-    "#motive-recommendations .motive-reason{font-size:.85rem;opacity:.75;line-height:1.35}";
+    "#motive-recommendations .motive-reason{font-size:.85rem;opacity:.75;line-height:1.35}" +
+    "#motive-recommendations .motive-intents{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}" +
+    "#motive-recommendations .motive-intent{font:inherit;font-size:.9rem;padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;color:inherit;cursor:pointer}" +
+    "#motive-recommendations .motive-intent[aria-pressed=true]{background:#222;color:#fff;border-color:#222}" +
+    "#motive-recommendations .motive-intent-note{font-size:.85rem;opacity:.7;margin:0 0 1rem}" +
+    "#motive-recommendations .motive-recs[aria-busy=true] .motive-grid{opacity:.5}";
 
   function addStyle() {
     if (document.getElementById("motive-style")) return;
@@ -200,6 +216,34 @@
     return function () {
       report([recsEvent("click", itemid, rank, contextItemid)]);
     };
+  }
+
+  function intentButtons(placeholder, data, contextItemid) {
+    var row = element("div", "motive-intents");
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Steer these recommendations");
+    for (var i = 0; i < INTENTS.length; i++) {
+      var preset = INTENTS[i];
+      var button = element("button", "motive-intent", preset.label);
+      button.type = "button";
+      button.setAttribute("data-motive-intent", preset.id);
+      button.setAttribute("aria-pressed", String(data.intent === preset.id));
+      // Pressing the active button again goes back to the shopper's usual picks.
+      button.addEventListener("click", (function (id) {
+        return function () {
+          fill(placeholder, data.intent === id ? null : id);
+        };
+      })(preset.id));
+      row.appendChild(button);
+    }
+    return row;
+  }
+
+  function intentNote(intent) {
+    for (var i = 0; i < INTENTS.length; i++) {
+      if (INTENTS[i].id === intent) return INTENTS[i].note + INTENT_FOOTNOTE;
+    }
+    return null;
   }
 
   function render(placeholder, data, contextItemid) {
@@ -242,12 +286,22 @@
         data.context === "product" ? "Related to this item"
           : data.segment === "new_user" ? "Popular at this store" : "Recommended for you")
     );
+    // Intents steer a shopper's own history-based picks, so new shoppers and
+    // product pages don't get the buttons.
+    if (placeholder.getAttribute(INTENTS_ATTRIBUTE) !== null &&
+        data.context !== "product" && data.segment !== "new_user") {
+      section.appendChild(intentButtons(placeholder, data, contextItemid));
+      var note = intentNote(data.intent);
+      if (note) section.appendChild(element("p", "motive-intent-note", note));
+    }
     var grid = element("div", "motive-grid");
     for (var c = 0; c < cards.length; c++) grid.appendChild(cards[c]);
     section.appendChild(grid);
 
     addStyle();
-    placeholder.appendChild(section);
+    var current = placeholder.childNodes.length ? placeholder.childNodes[0] : null;
+    if (current) placeholder.replaceChild(section, current);
+    else placeholder.appendChild(section);
 
     var impressions = [];
     for (var s = 0; s < shown.length; s++) {
@@ -256,16 +310,26 @@
     report(impressions);
   }
 
-  function fill(placeholder) {
+  // intent is null on the first fill; a shopper's button press refills the
+  // placeholder with that preset (or without one, to go back).
+  var latestFill = 0;
+
+  function fill(placeholder, intent) {
+    var refresh = intent !== undefined;
+    var mine = ++latestFill;
     var itemid = asId(placeholder.getAttribute(ITEM_ATTRIBUTE));
-    if (itemid !== null) send("view", itemid);
+    if (itemid !== null && !refresh) send("view", itemid);
 
     var count = asId(placeholder.getAttribute(COUNT_ATTRIBUTE));
     count = count === null || count < 1 ? RECOMMENDATIONS : Math.min(count, MAX_RECOMMENDATIONS);
 
     var url =
       host + "/snippet/recommendations?visitorid=" + visitorId() + "&k=" + count +
-      (itemid !== null ? "&itemid=" + itemid : "");
+      (itemid !== null ? "&itemid=" + itemid : "") +
+      (intent ? "&intent=" + encodeURIComponent(intent) : "");
+
+    var shown = refresh && placeholder.childNodes.length ? placeholder.childNodes[0] : null;
+    if (shown) shown.setAttribute("aria-busy", "true");
 
     fetch(url, { headers: { "X-Motive-Key": store } })
       .then(function (response) {
@@ -274,11 +338,15 @@
       })
       .then(function (data) {
         // The shopper may have moved on, or the store may have filled it.
-        if (!placeholder.isConnected || placeholder.childNodes.length) return;
+        if (!placeholder.isConnected) return;
+        if (!refresh && placeholder.childNodes.length) return;
+        if (refresh && mine !== latestFill) return; // a newer press is on its way
         render(placeholder, data, itemid);
+        if (shown && placeholder.childNodes[0] === shown) shown.setAttribute("aria-busy", "false");
       })
       .catch(function () {
         /* backend unavailable: the page stays as the store built it */
+        if (shown) shown.setAttribute("aria-busy", "false");
       });
   }
 

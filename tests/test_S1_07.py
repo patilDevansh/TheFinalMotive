@@ -178,8 +178,9 @@ def test_S1_07_items_without_explanation_are_left_out():
 # Criterion 5
 def test_S1_07_snippet_response_has_no_other_fields():
     data = build_snippet_response(API_RESPONSE).model_dump()
-    assert set(data) == {"visitorid", "segment", "recommendations", "context"}
+    assert set(data) == {"visitorid", "segment", "recommendations", "context", "intent"}
     assert data["context"] == "shopper"
+    assert data["intent"] is None
     for item in data["recommendations"]:
         assert set(item) == {"itemid", "rank", "explanation"}
     with pytest.raises(ValueError):

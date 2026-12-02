@@ -1,5 +1,5 @@
 import { categories, imageUrl, products, productsIn } from "../catalog.js";
-import { COUNT_ATTRIBUTE, PLACEHOLDER_ID } from "../motive.js";
+import { COUNT_ATTRIBUTE, INTENTS_ATTRIBUTE, PLACEHOLDER_ID } from "../motive.js";
 import ProductCard from "./ProductCard.jsx";
 
 // How many recommendations the home page asks Motive for (the snippet's max).
@@ -68,12 +68,13 @@ export default function HomePage({ account }) {
             <li><strong>Candidates.</strong> It gathers about 200 products that are similar to those, or that other shoppers viewed in the same session.</li>
             <li><strong>Ranking.</strong> A trained model scores every candidate and the best ones come first. Out-of-stock products are skipped.</li>
             <li><strong>Reasons.</strong> Each card says why it's there, using only the evidence recorded for it. New shoppers see what's popular instead.</li>
+            <li><strong>Your say.</strong> Surprise me, Go niche, Keep it familiar and Most popular nudge the ranking your way. Your history still does most of the work (85%), so the picks stay yours.</li>
           </ol>
         </details>
         {/* Empty: the Motive snippet fills it with this shopper's recommendations.
             The key gives a new placeholder when the shopper signs in or out. */}
         <div key={account ? account.visitorid : "guest"}
-             {...{ id: PLACEHOLDER_ID, [COUNT_ATTRIBUTE]: HOME_RECOMMENDATIONS }}></div>
+             {...{ id: PLACEHOLDER_ID, [COUNT_ATTRIBUTE]: HOME_RECOMMENDATIONS, [INTENTS_ATTRIBUTE]: "" }}></div>
       </section>
 
       <section>
