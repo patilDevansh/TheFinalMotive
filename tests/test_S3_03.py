@@ -126,7 +126,7 @@ def test_S3_03_app_shows_login_until_signed_in_then_the_dashboard():
     assert "{!checking && !session && <LoginPage onSignedIn={signIn}" in app
     # The panels (and so every analytics request) only render with a session.
     # (S4-01 adds the product page, which also renders only with a session.)
-    assert re.search(r"\{!checking && session && route.page === \"overview\" && \(\s*<>\s*<ProductTable storeKey=\{session.key\} />\s*<TrendsPanel storeKey=\{session.key\} />", app)
+    assert re.search(r"\{!checking && session && route.page === \"overview\" && \(\s*<>\s*<ProductTable storeKey=\{session.key\} />\s*<TrendsPanel storeKey=\{session.key\}[^/]*/>", app)
     assert re.search(r"\{!checking && session && route.page === \"product\" && \(\s*<ProductPage", app)
     assert "Store: {session.store}" in app
     assert "Sign out" in app
