@@ -10,8 +10,9 @@ import CheckoutPage from "./pages/CheckoutPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import ProductPage from "./pages/ProductPage.jsx";
+import SearchPage from "./pages/SearchPage.jsx";
 
-// Hash routes: #/  #/c/<category>  #/p/<itemid>  #/cart  #/checkout  #/account
+// Hash routes: #/  #/c/<category>  #/p/<itemid>  #/search/<query>  #/cart  #/checkout  #/account
 function useRoute() {
   const read = () => window.location.hash.replace(/^#/, "") || "/";
   const [path, setPath] = useState(read);
@@ -41,16 +42,35 @@ export default function App() {
   if (!section) page = <HomePage />;
   else if (section === "c") page = <CategoryPage slug={id} />;
   else if (section === "p") page = <ProductPage itemid={Number(id)} cart={cart} />;
+  else if (section === "search") page = <SearchPage query={decodeURIComponent(id || "")} />;
   else if (section === "cart") page = <CartPage cart={cart} />;
   else if (section === "checkout") page = <CheckoutPage cart={cart} account={account} />;
   else if (section === "account") page = <AccountPage account={account} onChange={setAccount} />;
   else page = <NotFound />;
 
+  const search = (event) => {
+    event.preventDefault();
+    const query = new FormData(event.target).get("q").trim();
+    if (query) window.location.hash = `#/search/${encodeURIComponent(query)}`;
+  };
+
   return (
     <div className="shell">
+      <div className="announce">Free shipping on orders over $50 · 30-day returns</div>
       <header className="header">
         <div className="header-inner">
-          <a className="brand" href="#/">Hearth &amp; Field</a>
+          <a className="brand" href="#/">
+            <span className="brand-mark" aria-hidden="true">H</span>
+            Hearth &amp; Field
+          </a>
+          <form className="search" role="search" onSubmit={search}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+            </svg>
+            <input name="q" type="search" placeholder="Search lanterns, bowls, planners…" aria-label="Search products"
+                   key={route[0] === "search" ? route[1] : "none"}
+                   defaultValue={route[0] === "search" ? decodeURIComponent(route[1] || "") : ""} />
+          </form>
           <nav className="actions">
             <a href="#/account">{account ? account.displayName : "Sign in"}</a>
             <a href="#/cart" className="cart-link">
@@ -69,7 +89,28 @@ export default function App() {
       </header>
       <main className="main">{page}</main>
       <footer className="footer">
-        A mock store for the Motive demo. Products, prices and stock are made up.
+        <div className="footer-inner">
+          <div>
+            <h3>Hearth &amp; Field</h3>
+            <p className="muted">Everyday goods for home, garden and the road.</p>
+          </div>
+          <div>
+            <h3>Shop</h3>
+            <ul>
+              {categories.slice(0, 6).map((c) => <li key={c.slug}><a href={`#/c/${c.slug}`}>{c.name}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Account</h3>
+            <ul>
+              <li><a href="#/account">{account ? "Your account" : "Sign in"}</a></li>
+              <li><a href="#/cart">Cart</a></li>
+            </ul>
+          </div>
+        </div>
+        <p className="footer-note">
+          A mock store for the Motive demo. Products, prices and stock are made up.
+        </p>
       </footer>
     </div>
   );
