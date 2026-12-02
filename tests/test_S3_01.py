@@ -23,12 +23,18 @@ from src.snippet_contract import (
 )
 from src.snippet_service import snippet_recommendations, store_catalog
 
+
+def _first_demo_shopper() -> int:
+    import pandas as _pd
+    from src.store_data import STORE_DIRS as _DIRS
+    return int(_pd.read_csv(_DIRS["mock"] / "shoppers.csv")["visitorid"].iloc[0])
+
 ROOT = Path(__file__).resolve().parents[1]
 SNIPPET = ROOT / "snippet" / "snippet.js"
 HARNESS = ROOT / "tests" / "snippet_harness.mjs"
 NODE = shutil.which("node")
 
-SHOPPER = 939872          # mock demo shopper with history
+SHOPPER = _first_demo_shopper()  # mock demo shopper with history
 GUEST = 12_345_678_901    # a guest ID: no history
 PRODUCT = 461686          # a mock catalog product
 

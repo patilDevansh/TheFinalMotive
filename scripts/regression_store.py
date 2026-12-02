@@ -235,8 +235,10 @@ def check_analytics(client, headers, add_check, results, catalog, item):
     for direction in ("rising", "falling"):
         body = client.get(f"/analytics/products/trends?direction={direction}", headers=headers).json()
         rows = body.get("products", [])
+        # Rising also lists "new" products (no views the week before).
+        allowed = {"rising", "new"} if direction == "rising" else {"falling"}
         add_check(results, scenario, f"Trends ({direction}) only lists {direction} products",
-                  all(p.get("trend") == direction for p in rows)
+                  all(p.get("trend") in allowed for p in rows)
                   and all((p["change"] > 0) == (direction == "rising") for p in rows),
                   str(len(rows)))
 
