@@ -5,6 +5,7 @@
 
 export const PLACEHOLDER_ID = "motive-recommendations";
 export const ITEM_ATTRIBUTE = "data-motive-itemid";
+export const COUNT_ATTRIBUTE = "data-motive-count";
 
 export function track(event, itemid) {
   if (window.Motive && typeof window.Motive.track === "function") {

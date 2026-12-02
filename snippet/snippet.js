@@ -4,6 +4,10 @@
  * A store adds, per docs/SNIPPET_CONTRACT.md:
  *   <script src="{MOTIVE_HOST}/snippet.js" data-motive-store="{STORE_KEY}" async></script>
  *   <div id="motive-recommendations" data-motive-itemid="{ITEMID}"></div>   (product pages)
+ *   <div id="motive-recommendations" data-motive-count="12"></div>          (other pages)
+ *
+ * Without data-motive-itemid the placeholder shows the shopper's own
+ * recommendations. data-motive-count asks for 1 to 12 of them (default 4).
  *
  * The snippet:
  *   - reads the shopper ID (data-motive-visitorid on <body>, else the
@@ -21,6 +25,8 @@
 
   var PLACEHOLDER_ID = "motive-recommendations";
   var ITEM_ATTRIBUTE = "data-motive-itemid";
+  var COUNT_ATTRIBUTE = "data-motive-count";
+  var MAX_RECOMMENDATIONS = 12;
   var VISITOR_ATTRIBUTE = "data-motive-visitorid";
   var STORE_ATTRIBUTE = "data-motive-store";
   var GUEST_COOKIE = "motive_vid";
@@ -254,8 +260,11 @@
     var itemid = asId(placeholder.getAttribute(ITEM_ATTRIBUTE));
     if (itemid !== null) send("view", itemid);
 
+    var count = asId(placeholder.getAttribute(COUNT_ATTRIBUTE));
+    count = count === null || count < 1 ? RECOMMENDATIONS : Math.min(count, MAX_RECOMMENDATIONS);
+
     var url =
-      host + "/snippet/recommendations?visitorid=" + visitorId() + "&k=" + RECOMMENDATIONS +
+      host + "/snippet/recommendations?visitorid=" + visitorId() + "&k=" + count +
       (itemid !== null ? "&itemid=" + itemid : "");
 
     fetch(url, { headers: { "X-Motive-Key": store } })

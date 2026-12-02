@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import { categories } from "./catalog.js";
 import { useCart } from "./cart.js";
@@ -32,14 +32,17 @@ export default function App() {
   const cart = useCart();
   const [account, setAccount] = useState(loadAccount);
 
-  useEffect(() => {
+  // A layout effect sets the shopper ID on <body> in the same commit that adds
+  // a new placeholder, before the snippet's observer sees it, so the first
+  // request is already for the right shopper.
+  useLayoutEffect(() => {
     saveAccount(account);
     applyShopperId(account);
   }, [account]);
 
   let page;
   const [section, id] = route;
-  if (!section) page = <HomePage />;
+  if (!section) page = <HomePage account={account} />;
   else if (section === "c") page = <CategoryPage slug={id} />;
   else if (section === "p") page = <ProductPage itemid={Number(id)} cart={cart} />;
   else if (section === "search") page = <SearchPage query={decodeURIComponent(id || "")} />;
