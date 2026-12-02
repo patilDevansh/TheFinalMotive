@@ -184,6 +184,24 @@ th a:hover { color: var(--accent-strong); text-decoration: underline; }
 .stats dt { font-size: var(--text-xs); color: var(--muted); }
 .stats dd { margin: var(--space-1) 0 0; font-size: var(--text-xl); font-weight: 650; letter-spacing: -0.02em; }
 
+/* ---------- Reviews and what to change (S4-01b) ---------- */
+.suggestion-list, .complaint-list, .review-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.suggestion-list li {
+  padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent);
+  background: var(--surface-sunk); border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  font-size: var(--text-sm); color: var(--ink);
+}
+.complaint-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); }
+.complaint-theme { font-weight: 600; color: var(--ink); }
+.complaint-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.complaint-list blockquote, .review-text { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--ink-2); }
+.complaint-list blockquote { padding-left: var(--space-3); border-left: 2px solid var(--line-strong); }
+.review-list li { padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.review-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+.review-meta { display: flex; gap: var(--space-3); align-items: baseline; font-size: var(--text-xs); color: var(--muted); }
+.review-stars { color: var(--ink); letter-spacing: 1px; font-size: var(--text-sm); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
   .header-inner { padding: var(--space-3) var(--space-4); flex-wrap: wrap; }

@@ -3,7 +3,8 @@
 //   node tests/snippet_harness.mjs <snippet.js> '<scenario JSON>'
 //
 // Scenario: { bodyVisitorId, cookie, placeholderItemId (null = no placeholder,
-// undefined = placeholder without item), queue, response, responseOk, after }
+// undefined or "" = placeholder without item), placeholderCount, queue,
+// response, responseOk, after }
 // Prints JSON: { fetches, cookie, motiveKeys, placeholder }.
 
 import { readFileSync } from "node:fs";
@@ -57,8 +58,11 @@ let placeholder = null;
 if (scenario.placeholderItemId !== null) {
   placeholder = new El("div");
   placeholder.setAttribute("id", "motive-recommendations");
-  if (scenario.placeholderItemId !== undefined) {
+  if (scenario.placeholderItemId !== undefined && scenario.placeholderItemId !== "") {
     placeholder.setAttribute("data-motive-itemid", scenario.placeholderItemId);
+  }
+  if (scenario.placeholderCount !== undefined) {
+    placeholder.setAttribute("data-motive-count", scenario.placeholderCount);
   }
 }
 

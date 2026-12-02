@@ -17,6 +17,7 @@ import {
 } from "../lib/productApi.js";
 import { OVERVIEW_HREF } from "../lib/route.js";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
+import { ComplaintsSection, ReviewsSection, SuggestionsSection } from "./ProductInsights.jsx";
 import RatingTrendChart from "./RatingTrendChart.jsx";
 import useAnalytics from "./useAnalytics.js";
 import ViewToggle from "./ViewToggle.jsx";
@@ -168,6 +169,11 @@ export default function ProductPage({ itemid, storeKey }) {
         <RatingsSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
       </div>
       <TrendSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
+      <div className="product-grid">
+        <SuggestionsSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
+        <ComplaintsSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
+      </div>
+      <ReviewsSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
     </>
   );
 }

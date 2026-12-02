@@ -143,6 +143,16 @@ h2 { font-size: 1.4rem; margin: 0; }
 .assurances span { color: var(--accent); width: 1.2rem; text-align: center; }
 .sku { color: var(--muted); font-size: 0.82rem; margin-top: 1.25rem; }
 
+/* Home page "Picked for you" */
+.for-you { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 3vw, 2rem); margin-bottom: 3.5rem; }
+.for-you .section-head { margin-bottom: 0.75rem; }
+.how-picked { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.7rem 1rem; font-size: 0.9rem; color: var(--ink-soft); }
+.how-picked summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.how-picked ol { margin: 0.75rem 0 0.25rem; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+body .for-you #motive-recommendations { margin-top: 0; }
+body .for-you #motive-recommendations .motive-recs { border-top: none; padding-top: 1.5rem; }
+body .for-you #motive-recommendations .motive-recs h2 { display: none; }
+
 /* The Motive snippet fills this box. These rules restyle its cards to match
    the store; `body` makes them win over the snippet's own defaults. */
 #motive-recommendations { margin-top: 3.5rem; }
