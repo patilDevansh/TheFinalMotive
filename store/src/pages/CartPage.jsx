@@ -5,7 +5,10 @@ export default function CartPage({ cart }) {
     return (
       <section className="narrow">
         <h1>Your cart</h1>
-        <p>Your cart is empty. <a href="#/">Keep shopping</a></p>
+        <div className="empty">
+          <p>Your cart is empty.</p>
+          <a className="primary button" href="#/">Keep shopping</a>
+        </div>
       </section>
     );
   }
@@ -13,6 +16,7 @@ export default function CartPage({ cart }) {
   return (
     <section className="narrow">
       <h1>Your cart</h1>
+      <div className="panel">
       <ul className="lines">
         {cart.lines.map((line) => {
           const product = productById(line.itemid);
@@ -43,6 +47,7 @@ export default function CartPage({ cart }) {
         <strong>{formatPrice(cart.total)}</strong>
       </div>
       <a className="primary button" href="#/checkout">Check out</a>
+      </div>
     </section>
   );
 }
