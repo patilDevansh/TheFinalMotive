@@ -2,8 +2,10 @@ import { useMemo, useState } from "react";
 
 import { formatCount, formatRate } from "../lib/format.js";
 import { SIZES, dateRange, funnelUrl } from "../lib/query.js";
+import ProductBars from "./ProductBars.jsx";
 import { productHref } from "../lib/route.js";
 import useAnalytics from "./useAnalytics.js";
+import ViewToggle from "./ViewToggle.jsx";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
 
 const COLUMNS = [
@@ -22,6 +24,7 @@ export default function ProductTable({ storeKey = null }) {
   const [sortBy, setSortBy] = useState("views");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [view, setView] = useState("chart");
 
   const range = useMemo(() => dateRange(from, to), [from, to]);
   const url = range.error ? null : funnelUrl({ order, n, sortBy, start: range.start, end: range.end });
@@ -76,6 +79,7 @@ export default function ProductTable({ storeKey = null }) {
           To
           <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
         </label>
+        <ViewToggle view={view} onChange={setView} />
       </div>
 
       {range.error && (
@@ -87,7 +91,11 @@ export default function ProductTable({ storeKey = null }) {
       {!range.error && status === "error" && <LoadError error={error} onRetry={retry} />}
       {!range.error && status === "ready" && products.length === 0 && <Empty>{EMPTY_TABLE}</Empty>}
 
-      {!range.error && status !== "error" && products.length > 0 && (
+      {!range.error && status !== "error" && products.length > 0 && view === "chart" && (
+        <ProductBars products={products} sortBy={sortBy} />
+      )}
+
+      {!range.error && status !== "error" && products.length > 0 && view === "table" && (
         <table>
           <thead>
             <tr>
