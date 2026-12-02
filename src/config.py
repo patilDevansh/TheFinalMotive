@@ -79,6 +79,10 @@ class PipelineConfig:
         return self.artifact_dir / "reranker_tree.pkl"
 
     @property
+    def product_context_model_path(self) -> Path:
+        return self.artifact_dir / "reranker_product_context.pkl"
+
+    @property
     def covisitation_path(self) -> Path:
         return self.artifact_dir / "reranker_covisitation.pkl"
 

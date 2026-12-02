@@ -12,9 +12,7 @@
  *   - fills the placeholder with recommended products and a one-line reason
  *     each, and leaves the page unchanged if anything goes wrong;
  *   - provides window.Motive.track(event, itemid) for add-to-cart and
- *     purchase, and sends any calls the store queued before it loaded;
- *   - reports an impression for each recommendation card it shows and a
- *     click when a shopper clicks one (S4-02), with navigator.sendBeacon.
+ *     purchase, and sends any calls the store queued before it loaded.
  */
 (function () {
   "use strict";
@@ -112,40 +110,6 @@
     if (TRACKED_EVENTS[event]) send(event, itemid);
   }
 
-  // ---------------------------------------------------------------
-  // Recommendation impressions and clicks (S4-02)
-  // ---------------------------------------------------------------
-
-  // Beacons survive the shopper leaving the page on a click. They can't set
-  // headers, so the store key goes in the URL (it is already public in the
-  // script tag). Without sendBeacon nothing is reported.
-  var RECS_PATH = "/events/recommendations";
-  var canReport = !!(window.navigator && typeof window.navigator.sendBeacon === "function");
-
-  function report(events) {
-    if (!canReport || !events.length) return;
-    try {
-      window.navigator.sendBeacon(
-        host + RECS_PATH + "?key=" + encodeURIComponent(store),
-        JSON.stringify(events)
-      );
-    } catch (e) {
-      /* never break the store's page */
-    }
-  }
-
-  function recsEvent(type, itemid, rank, contextItemid) {
-    var event = {
-      timestamp: Date.now(),
-      visitorid: visitorId(),
-      type: type,
-      itemid: itemid,
-      rank: rank,
-    };
-    if (contextItemid !== null) event.context_itemid = contextItemid;
-    return event;
-  }
-
   // Take over the store's stub and send what it queued.
   var queued = (window.Motive && window.Motive.queue) || [];
   window.Motive = { track: track, version: "1" };
@@ -158,14 +122,21 @@
   var STYLE =
     "#motive-recommendations .motive-recs{margin:2.5rem 0 0;font:inherit;color:inherit}" +
     "#motive-recommendations .motive-recs h2{font-size:1.25rem;margin:0 0 1rem}" +
-    "#motive-recommendations .motive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}" +
-    "#motive-recommendations .motive-card{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.1);border-radius:12px;overflow:hidden;background:#fff;color:inherit;text-decoration:none}" +
+    "#motive-recommendations .motive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}" +
+    "#motive-recommendations .motive-card{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.1);border-radius:12px;overflow:hidden;background:#fff;color:inherit}" +
     "#motive-recommendations .motive-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}" +
+    "#motive-recommendations .motive-link{color:inherit;text-decoration:none;display:block;flex:1}" +
     "#motive-recommendations .motive-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}" +
     "#motive-recommendations .motive-body{padding:.7rem .85rem .85rem;display:flex;flex-direction:column;gap:.25rem}" +
     "#motive-recommendations .motive-name{font-weight:500}" +
     "#motive-recommendations .motive-price{opacity:.7}" +
-    "#motive-recommendations .motive-reason{font-size:.85rem;opacity:.75;line-height:1.35}";
+    "#motive-recommendations .motive-reason{font-size:.85rem;opacity:.75;line-height:1.35}" +
+    "#motive-recommendations .motive-why{border-top:1px solid rgba(0,0,0,.1);padding:.55rem .85rem .7rem;font-size:.82rem;line-height:1.4}" +
+    "#motive-recommendations .motive-why summary{cursor:pointer;color:#36594c;font-weight:600}" +
+    "#motive-recommendations .motive-why ul{padding-left:1.1rem;margin:.5rem 0 0}" +
+    "#motive-recommendations .motive-why li+li{margin-top:.35rem}" +
+    "@media(max-width:850px){#motive-recommendations .motive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
+    "@media(max-width:480px){#motive-recommendations .motive-grid{grid-template-columns:minmax(0,1fr)}}";
 
   function addStyle() {
     if (document.getElementById("motive-style")) return;
@@ -191,22 +162,23 @@
   }
 
   function onCardClick(itemid, rank, contextItemid) {
-    return function () {
+    return function (event) {
+      if (event.target && event.target.closest && event.target.closest(".motive-why")) return;
       report([recsEvent("click", itemid, rank, contextItemid)]);
     };
   }
 
   function render(placeholder, data, contextItemid) {
     var cards = [];
-    var shown = [];
     for (var i = 0; i < data.recommendations.length; i++) {
       var rec = data.recommendations[i];
       var product = data.products && data.products[String(rec.itemid)];
       if (!product || !rec.explanation) continue;
 
-      var card = element(product.url ? "a" : "div", "motive-card");
-      if (product.url) card.href = product.url;
+      var card = element("div", "motive-card");
       card.setAttribute("data-motive-rec-itemid", String(rec.itemid));
+      var link = element(product.url ? "a" : "div", "motive-link");
+      if (product.url) link.href = product.url;
 
       var recItem = asId(rec.itemid);
       var rank = asId(rec.rank) || i + 1;
@@ -219,22 +191,37 @@
       image.src = product.image;
       image.alt = product.name;
       image.loading = "lazy";
-      card.appendChild(image);
+      link.appendChild(image);
 
       var body = element("div", "motive-body");
       body.appendChild(element("span", "motive-name", product.name));
       body.appendChild(element("span", "motive-price", price(product.price)));
       body.appendChild(element("span", "motive-reason", rec.explanation));
-      card.appendChild(body);
+      link.appendChild(body);
+      card.appendChild(link);
+      if (product.details && product.details.length) {
+        var why = element("details", "motive-why");
+        why.appendChild(element("summary", null, "Why this?"));
+        var list = element("ul");
+        for (var d = 0; d < product.details.length; d++) {
+          list.appendChild(element("li", null, product.details[d]));
+        }
+        why.appendChild(list);
+        card.appendChild(why);
+      }
       cards.push(card);
     }
     if (!cards.length) return; // nothing to show: leave the page as it was
 
     var section = element("section", "motive-recs");
     section.appendChild(
-      element("h2", null,
-        data.context === "product" ? "Related to this item"
-          : data.segment === "new_user" ? "Popular at this store" : "Recommended for you")
+      element(
+        "h2",
+        null,
+        data.context === "product"
+          ? data.segment === "new_user" ? "Similar to this product" : "For you and this product"
+          : data.segment === "new_user" ? "Popular at this store" : "Recommended for you"
+      )
     );
     var grid = element("div", "motive-grid");
     for (var c = 0; c < cards.length; c++) grid.appendChild(cards[c]);

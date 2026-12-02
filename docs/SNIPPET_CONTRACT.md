@@ -131,6 +131,13 @@ The snippet receives:
 `build_snippet_response()` builds this from the response that
 `POST /recommend/intelligent` returns today.
 
+The store-specific `GET /snippet/recommendations` endpoint also returns a
+`products` map keyed by item ID. Each product entry supplies the card's name,
+category, price, image, link, and an optional `details` list for the card's
+"Why this?" disclosure. This card data does not change the ranked
+`SnippetResponse` contract above. Product-page headings come from the page's
+`data-motive-itemid` attribute.
+
 ## 5. Fallbacks
 
 - A shopper with no history gets popular items, ranked and explained the

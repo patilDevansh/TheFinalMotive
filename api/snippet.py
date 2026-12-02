@@ -17,6 +17,7 @@ from api.stores import require_store
 from fastapi.responses import FileResponse
 
 from src.snippet_service import DEFAULT_K, MAX_K, known_store, snippet_recommendations
+import api.events as api_events
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SNIPPET_PATH = PROJECT_ROOT / "snippet" / "snippet.js"
@@ -43,6 +44,9 @@ def recommendations(
     if not known_store(store):
         raise HTTPException(status_code=404, detail=f"No recommendations set up for store: {store}")
     try:
-        return snippet_recommendations(store, visitorid, itemid=itemid, k=k)
+        return snippet_recommendations(
+            store, visitorid, itemid=itemid, k=k,
+            recent_events=api_events.event_store.recent_for_visitor(store, visitorid),
+        )
     except Exception as exc:  # the snippet leaves the page unchanged on any error
         raise HTTPException(status_code=500, detail=f"Recommendations failed: {exc}") from exc
