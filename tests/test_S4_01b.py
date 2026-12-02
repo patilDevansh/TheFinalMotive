@@ -1,8 +1,14 @@
 """Task tests for S4-01b: a product's recent reviews and what to change.
 
-Criteria 1-2 test the backend here. The product page sections (criteria 3-6)
-are added once the product page (S4-01) is on main.
+Criteria 1-2 test the backend. The product page sections (criteria 3-6) are
+tested with Node's test runner (dashboard/tests/product-reviews.test.js), run
+from here, plus checks of how the sections are wired into the page.
 """
+
+import re
+import shutil
+import subprocess
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -104,3 +110,80 @@ def test_S4_01b_product_without_reviews_and_unknown_product(client):
 def test_S4_01b_endpoint_needs_a_store_key(client):
     assert client.get("/analytics/products/37032/reviews").status_code == 401
     assert client.get("/analytics/products/37032/reviews", headers={KEY_HEADER: "nope"}).status_code == 401
+
+
+# Criteria 3-6: the product page sections ------------------------------------
+
+DASHBOARD = Path(__file__).resolve().parents[1] / "dashboard"
+
+
+def read(relative):
+    return (DASHBOARD / relative).read_text()
+
+
+def test_S4_01b_page_logic_tests_pass():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is not installed")
+    result = subprocess.run(
+        [node, "--test", "tests/product-reviews.test.js"], cwd=DASHBOARD, capture_output=True, text=True, timeout=120
+    )
+    output = result.stdout + result.stderr
+    assert result.returncode == 0, output
+    for criterion in ("AC3", "AC4", "AC5", "AC6"):
+        assert criterion in output, f"no {criterion} tests ran"
+    assert re.search(r"fail 0", output), output
+
+
+SECTIONS = {
+    "SuggestionsSection": ("suggestionsUrl(itemid)", "isSuggestions", "EMPTY_MORE.suggestions"),
+    "ComplaintsSection": ("complaintsUrl(itemid)", "isComplaints", "EMPTY_MORE.complaints"),
+    "ReviewsSection": ("reviewsUrl(itemid)", "isReviews", "EMPTY_MORE.reviews"),
+}
+
+
+def section(name):
+    text = read("src/components/ProductInsights.jsx")
+    start = text.index(f"export function {name}(")
+    nxt = text.find("\nexport function ", start + 1)
+    return text[start: nxt if nxt != -1 else len(text)]
+
+
+@pytest.mark.parametrize("name", list(SECTIONS))
+def test_S4_01b_each_section_has_its_own_states(name):
+    url, check, empty = SECTIONS[name]
+    source = section(name)
+    assert f"useAnalytics({url}, storeKey, {check})" in source
+    assert "<Loading />" in source
+    assert "<InsightError error={error} onRetry={retry} onNotFound={onNotFound} />" in source
+    assert f"<Empty>{{{empty}}}</Empty>" in source
+
+
+def test_S4_01b_text_is_shown_as_returned():
+    assert "<li key={`${s.rule}-${index}`}>{s.message}</li>" in section("SuggestionsSection")
+    reviews = section("ReviewsSection")
+    assert '<p className="review-text">{r.text}</p>' in reviews
+    assert "dangerouslySetInnerHTML" not in read("src/components/ProductInsights.jsx")
+    complaints = section("ComplaintsSection")
+    assert "<blockquote key={example}>{example}</blockquote>" in complaints
+    assert "formatShare(c.share)" in complaints and "formatCount(c.count)" in complaints
+
+
+def test_S4_01b_reviews_show_stars_for_screen_readers_and_the_caption():
+    reviews = section("ReviewsSection")
+    assert 'aria-hidden="true"' in reviews and '<span className="visually-hidden">{stars.label}</span>' in reviews
+    assert "<time dateTime={r.date}>{reviewDate(r.date)}</time>" in reviews
+    assert "reviewsCaption(data.reviews.length, data.review_count)" in reviews
+
+
+def test_S4_01b_sections_are_on_the_product_page():
+    page = read("src/components/ProductPage.jsx")
+    for name in SECTIONS:
+        assert f"<{name} itemid={{itemid}} storeKey={{storeKey}} onNotFound={{markNotFound}} />" in page
+
+
+def test_S4_01b_a_404_goes_to_the_page_not_found_message():
+    error = read("src/components/ProductInsights.jsx")
+    error = error[error.index("function InsightError("):error.index("export function SuggestionsSection(")]
+    assert "error?.status === 404" in error and "onNotFound()" in error
+    assert "<LoadError error={error} onRetry={onRetry} />" in error

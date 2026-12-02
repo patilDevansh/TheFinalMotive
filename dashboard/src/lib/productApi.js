@@ -88,3 +88,68 @@ export function trendRows(periods) {
 export function trendIsEmpty(periods) {
   return periods.every((p) => !p.rating_count);
 }
+
+// ---------------------------------------------------------------------------
+// Recent reviews, what to change and common complaints (S4-01b). Messages,
+// counts and review texts are shown exactly as the API returns them.
+
+export const REVIEWS_LIMIT = 5;
+
+export function reviewsUrl(itemid, limit = REVIEWS_LIMIT) {
+  return `${productPath(itemid, "reviews")}?limit=${encodeURIComponent(limit)}`;
+}
+
+export function suggestionsUrl(itemid) {
+  return productPath(itemid, "suggestions");
+}
+
+export function complaintsUrl(itemid) {
+  return productPath(itemid, "complaints");
+}
+
+export function isReviews(body) {
+  return isCount(body?.review_count) && Array.isArray(body?.reviews);
+}
+
+export function isSuggestions(body) {
+  return Array.isArray(body?.suggestions);
+}
+
+export function isComplaints(body) {
+  return isCount(body?.low_star_reviews) && Array.isArray(body?.complaints);
+}
+
+export const EMPTY_MORE = {
+  reviews: "No reviews yet.",
+  suggestions: "Nothing to change right now: no weak patterns found for this product.",
+  complaints: "No low-star reviews to learn from.",
+};
+
+// "Showing the 5 most recent of 12 reviews." when there are more than shown.
+export function reviewsCaption(shown, total) {
+  return total > shown ? `Showing the ${shown} most recent of ${total} reviews.` : null;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+export function reviewDate(isoDay) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDay));
+  if (!match) return String(isoDay);
+  return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
+}
+
+// Stars as five glyphs (filled then empty) plus the words for screen readers.
+export function starGlyphs(stars) {
+  const n = Math.max(0, Math.min(5, Math.round(Number(stars) || 0)));
+  return { glyphs: "★".repeat(n) + "☆".repeat(5 - n), label: `${n} out of 5 stars` };
+}
+
+export function formatShare(share) {
+  return typeof share === "number" && Number.isFinite(share) ? `${Math.round(share * 100)}%` : "—";
+}
+
+// Complaint themes are fixed labels ("not as expected"); shown in sentence case.
+export function themeLabel(theme) {
+  const text = String(theme ?? "");
+  return text ? text[0].toUpperCase() + text.slice(1) : text;
+}
