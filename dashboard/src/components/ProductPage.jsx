@@ -18,7 +18,9 @@ import {
 import { OVERVIEW_HREF } from "../lib/route.js";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
 import { ComplaintsSection, ReviewsSection, SuggestionsSection } from "./ProductInsights.jsx";
+import RatingTrendChart from "./RatingTrendChart.jsx";
 import useAnalytics from "./useAnalytics.js";
+import ViewToggle from "./ViewToggle.jsx";
 
 function BackLink() {
   return (
@@ -99,14 +101,23 @@ function RatingsSection({ itemid, storeKey, onNotFound }) {
 
 function TrendSection({ itemid, storeKey, onNotFound }) {
   const { status, data, error, retry } = useAnalytics(ratingTrendUrl(itemid), storeKey, isTrend);
+  const [view, setView] = useState("chart");
   return (
     <section className="panel" aria-labelledby="trend-title">
-      <h2 id="trend-title">Rating trend</h2>
-      <p className="muted">Ratings per week over the last 12 weeks.</p>
+      <div className="panel-head">
+        <div>
+          <h2 id="trend-title">Rating trend</h2>
+          <p className="muted">Ratings per week over the last 12 weeks.</p>
+        </div>
+        <ViewToggle view={view} onChange={setView} />
+      </div>
       {status === "loading" && <Loading />}
       {status === "error" && <SectionError error={error} onRetry={retry} onNotFound={onNotFound} />}
       {status === "ready" && trendIsEmpty(data.periods) && <Empty>{EMPTY.trend}</Empty>}
-      {status === "ready" && !trendIsEmpty(data.periods) && (
+      {status === "ready" && !trendIsEmpty(data.periods) && view === "chart" && (
+        <RatingTrendChart periods={data.periods} />
+      )}
+      {status === "ready" && !trendIsEmpty(data.periods) && view === "table" && (
         <table className="compact">
           <thead>
             <tr>

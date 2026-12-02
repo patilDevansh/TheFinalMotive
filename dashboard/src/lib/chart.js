@@ -28,12 +28,14 @@ export function isRate(field) {
   return RATE_FIELDS.has(field);
 }
 
-// A clean scale maximum at least the value: 1, 2, 2.5 or 5 times a power of
-// ten. 1 when the value is missing or not positive.
+// A clean scale maximum at least the value: 1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8
+// times a power of ten (S4-01c added the finer steps so the longest mark
+// fills most of the chart). 1 when the value is missing or not positive.
+export const SCALE_STEPS = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
 export function niceMax(value) {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return 1;
   const power = 10 ** Math.floor(Math.log10(value));
-  for (const step of [1, 2, 2.5, 5, 10]) {
+  for (const step of SCALE_STEPS) {
     const candidate = Number((step * power).toPrecision(12));
     if (candidate >= value) return candidate;
   }
