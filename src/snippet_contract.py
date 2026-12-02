@@ -141,6 +141,9 @@ class SnippetResponse(BaseModel):
     visitorid: int
     segment: str
     recommendations: list[SnippetRecommendation]
+    # "product" when the list starts with items related to the product on the
+    # page; "shopper" when it comes from the shopper's own history or popularity.
+    context: Literal["product", "shopper"] = "shopper"
 
 
 def build_snippet_response(api_response: dict) -> SnippetResponse:

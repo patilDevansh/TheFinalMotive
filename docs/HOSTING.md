@@ -4,7 +4,7 @@
 
 | Service | What | URL |
 | --- | --- | --- |
-| `motive-api` | FastAPI backend: `snippet.js`, `/events`, `/analytics`, `/stores` | https://motive-api.onrender.com |
+| `motive-api` | FastAPI backend: `snippet.js`, `/events`, `/analytics`, `/stores` | https://motive-api-9awe.onrender.com |
 | `motive-store` | the mock store, loading the snippet from `motive-api` | https://motive-store.onrender.com |
 | `motive-dashboard` | the owner dashboard | https://motive-dashboard.onrender.com |
 
@@ -26,7 +26,7 @@
    `store_keys.json` with the contents of your local `data/store_keys.json`.
    Render mounts it at `/etc/secrets/store_keys.json`, which
    `MOTIVE_STORE_KEYS_FILE` points to. With it, only issued keys are accepted.
-5. Deploy. The API is ready when `https://motive-api.onrender.com/health`
+5. Deploy. The API is ready when `https://motive-api-9awe.onrender.com/health`
    returns `{"status": "healthy"}`. Loading the models takes about 30 seconds.
 
 If Render added a suffix to any service name, edit the three URLs marked
@@ -52,8 +52,12 @@ redeploy.
 - **Received events don't survive a restart.** `POST /events` writes to
   `data/received/`, and the free plan's disk is reset on every deploy or
   restart. A persistent disk (paid plan) mounted at `data/received` keeps them.
-- **Memory.** The free plan has 512 MB. If the API is killed for running out
-  of memory, move `motive-api` to the Starter plan.
+- **Memory.** The free plan has 512 MB. The API starts at about 150 MB because
+  the Retailrocket model loads only on the first `/recommend` or
+  `/recommend/intelligent` call (the original shopper page). That call takes it
+  to about 900 MB, which the free plan can't hold; the store, snippet and
+  dashboard never make it. To serve the original shopper page too, move
+  `motive-api` to a plan with at least 1 GB.
 - **Store keys are visible in store pages.** The snippet's key sits in the
   store's HTML, like any embed key. The dashboard currently signs in with the
   same key, so anyone who reads a store's page source can open its dashboard.

@@ -101,7 +101,26 @@ def frontend_is_built() -> bool:
 # Core services
 # ============================================================
 
-recommender = Recommender()
+class _LazyRecommender:
+    """The Retailrocket recommender, loaded on first use (Release-demo).
+
+    Its artifacts take several hundred MB once loaded, more than the hosted
+    free plan's 512 MB. Only /recommend and /recommend/intelligent use it; the
+    store, snippet and dashboard routes use the small per-store model in
+    src.snippet_service. Loading it lazily lets the API start and serve the
+    store without ever loading it.
+    """
+
+    def __init__(self):
+        self._loaded = None
+
+    def __getattr__(self, name):
+        if self._loaded is None:
+            self._loaded = Recommender()
+        return getattr(self._loaded, name)
+
+
+recommender = _LazyRecommender()
 
 explanation_generator = GroundedExplanationGenerator()
 
@@ -204,6 +223,19 @@ def root():
             FRONTEND_INDEX,
             headers=INDEX_HEADERS
         )
+
+    # Hosted (render.yaml sets MOTIVE_STORE_URL and MOTIVE_DASHBOARD_URL):
+    # this is a backend only, so point visitors at the two sites instead of
+    # suggesting a frontend build the free plan couldn't run anyway.
+    store_url = os.getenv("MOTIVE_STORE_URL")
+    dashboard_url = os.getenv("MOTIVE_DASHBOARD_URL")
+    if store_url or dashboard_url:
+        return {
+            "message": "Motive API is running. This is the backend; open the store or the dashboard.",
+            "store": store_url,
+            "dashboard": dashboard_url,
+            "health": "/health",
+        }
 
     return {
         "message":
