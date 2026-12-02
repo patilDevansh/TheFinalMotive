@@ -2,7 +2,9 @@ import { useState } from "react";
 
 import { formatChange, formatCount } from "../lib/format.js";
 import { trendsUrl } from "../lib/query.js";
+import MoversDumbbell from "./MoversDumbbell.jsx";
 import useAnalytics from "./useAnalytics.js";
+import ViewToggle from "./ViewToggle.jsx";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
 
 const METRIC_LABELS = { views: "Views", addtocarts: "Add-to-carts", purchases: "Purchases" };
@@ -14,6 +16,7 @@ export function emptyTrends(direction) {
 export default function TrendsPanel({ storeKey = null }) {
   const [direction, setDirection] = useState("rising");
   const [metric, setMetric] = useState("views");
+  const [view, setView] = useState("chart");
   const { status, data, error, retry } = useAnalytics(trendsUrl({ direction, metric, n: 10 }), storeKey);
   const products = data?.products ?? [];
 
@@ -44,13 +47,18 @@ export default function TrendsPanel({ storeKey = null }) {
             ))}
           </select>
         </label>
+        <ViewToggle view={view} onChange={setView} />
       </div>
 
       {status === "loading" && <Loading />}
       {status === "error" && <LoadError error={error} onRetry={retry} />}
       {status === "ready" && products.length === 0 && <Empty>{emptyTrends(direction)}</Empty>}
 
-      {status !== "error" && products.length > 0 && (
+      {status !== "error" && products.length > 0 && view === "chart" && (
+        <MoversDumbbell products={products} metricLabel={METRIC_LABELS[metric]} />
+      )}
+
+      {status !== "error" && products.length > 0 && view === "table" && (
         <table>
           <thead>
             <tr>
