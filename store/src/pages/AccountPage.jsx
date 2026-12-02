@@ -18,8 +18,11 @@ export default function AccountPage({ account, onChange }) {
             {shoppers.map((s) => (
               <li key={s.visitorid}>
                 <button onClick={() => onChange(s)}>
-                  {s.displayName}
-                  <span className="muted"> shopper {s.visitorid}</span>
+                  <span className="avatar" aria-hidden="true">{s.displayName.slice(-1)}</span>
+                  <span>
+                    {s.displayName}
+                    <span className="muted"> shopper {s.visitorid}</span>
+                  </span>
                 </button>
               </li>
             ))}

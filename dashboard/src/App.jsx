@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import PageHeader from "./components/PageHeader.jsx";
+
 import LoginPage from "./components/LoginPage.jsx";
 import ProductPage from "./components/ProductPage.jsx";
 import ProductTable from "./components/ProductTable.jsx";
@@ -22,6 +24,7 @@ export default function App() {
   const [checking, setChecking] = useState(() => loadSession() !== null);
   const [notice, setNotice] = useState(null);
   const [route, setRoute] = useState(currentRoute);
+  const [asOf, setAsOf] = useState(null);
 
   useEffect(() => {
     const update = () => {
@@ -86,7 +89,7 @@ export default function App() {
           <span className="muted">Store dashboard</span>
           {session && !checking && (
             <span className="session">
-              <span>Store: {session.store}</span>
+              <span className="store-chip">Store: {session.store}</span>
               <button type="button" onClick={signOut}>
                 Sign out
               </button>
@@ -94,17 +97,18 @@ export default function App() {
           )}
         </div>
       </header>
-      <main className="main">
+      <main className={`main${!checking && session && route.page === "overview" ? " main-overview" : ""}`}>
         {checking && (
           <p className="state" role="status">
             Checking your store key…
           </p>
         )}
         {!checking && !session && <LoginPage onSignedIn={signIn} notice={notice} />}
+        {!checking && session && route.page === "overview" && <PageHeader asOf={asOf} />}
         {!checking && session && route.page === "overview" && (
           <>
             <ProductTable storeKey={session.key} />
-            <TrendsPanel storeKey={session.key} />
+            <TrendsPanel storeKey={session.key} onAsOf={setAsOf} />
             <RecsPerformancePanel storeKey={session.key} />
           </>
         )}

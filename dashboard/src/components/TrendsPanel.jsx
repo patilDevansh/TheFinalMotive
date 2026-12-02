@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { formatChange, formatCount } from "../lib/format.js";
 import { trendsUrl } from "../lib/query.js";
+import MoversDumbbell from "./MoversDumbbell.jsx";
 import { productHref } from "../lib/route.js";
+import SegmentedControl from "./SegmentedControl.jsx";
 import useAnalytics from "./useAnalytics.js";
+import ViewToggle from "./ViewToggle.jsx";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
+
+const DIRECTION_OPTIONS = [
+  ["rising", "Rising"],
+  ["falling", "Falling"],
+];
 
 const METRIC_LABELS = { views: "Views", addtocarts: "Add-to-carts", purchases: "Purchases" };
 
@@ -12,28 +20,33 @@ export function emptyTrends(direction) {
   return `No products are ${direction} this week.`;
 }
 
-export default function TrendsPanel({ storeKey = null }) {
+export default function TrendsPanel({ storeKey = null, onAsOf = undefined }) {
   const [direction, setDirection] = useState("rising");
   const [metric, setMetric] = useState("views");
+  const [view, setView] = useState("chart");
   const { status, data, error, retry } = useAnalytics(trendsUrl({ direction, metric, n: 10 }), storeKey);
   const products = data?.products ?? [];
+  const asOf = data?.as_of ?? null;
+
+  // The overview header says how recent the data is (S3-03d).
+  useEffect(() => {
+    if (asOf && onAsOf) onAsOf(asOf);
+  }, [asOf, onAsOf]);
 
   return (
     <section className="panel" aria-labelledby="trends-title">
       <div className="panel-head">
-        <h2 id="trends-title">Rising and falling</h2>
-        <p className="muted">
-          This week compared with the week before{data?.as_of ? `, up to ${data.as_of.slice(0, 10)}` : ""}.
-        </p>
+        <div>
+          <h2 id="trends-title">Rising and falling</h2>
+          <p className="muted">This week compared with the week before.</p>
+        </div>
+        <ViewToggle view={view} onChange={setView} />
       </div>
 
       <div className="controls">
-        <div className="toggle" role="group" aria-label="Direction">
-          {["rising", "falling"].map((d) => (
-            <button key={d} type="button" aria-pressed={direction === d} onClick={() => setDirection(d)}>
-              {d === "rising" ? "Rising" : "Falling"}
-            </button>
-          ))}
+        <div className="field">
+          <span>Direction</span>
+          <SegmentedControl label="Direction" options={DIRECTION_OPTIONS} value={direction} onChange={setDirection} />
         </div>
         <label>
           Metric
@@ -51,7 +64,11 @@ export default function TrendsPanel({ storeKey = null }) {
       {status === "error" && <LoadError error={error} onRetry={retry} />}
       {status === "ready" && products.length === 0 && <Empty>{emptyTrends(direction)}</Empty>}
 
-      {status !== "error" && products.length > 0 && (
+      {status !== "error" && products.length > 0 && view === "chart" && (
+        <MoversDumbbell products={products} metricLabel={METRIC_LABELS[metric]} />
+      )}
+
+      {status !== "error" && products.length > 0 && view === "table" && (
         <table>
           <thead>
             <tr>
