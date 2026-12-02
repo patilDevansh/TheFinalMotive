@@ -182,7 +182,9 @@
 
     var section = element("section", "motive-recs");
     section.appendChild(
-      element("h2", null, data.segment === "new_user" ? "Popular at this store" : "Recommended for you")
+      element("h2", null,
+        data.context === "product" ? "Related to this item"
+          : data.segment === "new_user" ? "Popular at this store" : "Recommended for you")
     );
     var grid = element("div", "motive-grid");
     for (var c = 0; c < cards.length; c++) grid.appendChild(cards[c]);

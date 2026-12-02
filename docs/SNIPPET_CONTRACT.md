@@ -118,9 +118,15 @@ The snippet receives:
 - `explanation` is the text the explanation generator built from the
   evidence recorded for that item. An item without one is left out; the
   snippet never shows generic text.
-- No other item fields are sent. Motive never claims a brand, price or use
-  case the catalog can't verify. The store already has product names, images
-  and prices and shows them from its own catalog by `itemid`.
+- `context` is `"product"` when the list starts with items related to the
+  product on the page (`data-motive-itemid`): items viewed together with it,
+  then items with similar catalog properties, explained as "Often viewed with
+  {product}" or "Similar to {product}". Remaining places, and pages without a
+  product, use the shopper's own recommendations (`"shopper"`).
+- `products` (added in S3-01) maps each recommended `itemid` to the card the
+  snippet draws: `name`, `category`, `price`, `image` and `url`, taken only
+  from the store's own catalog. Motive never claims a brand, price or use
+  case the catalog can't verify.
 
 `build_snippet_response()` builds this from the response that
 `POST /recommend/intelligent` returns today.
