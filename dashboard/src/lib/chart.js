@@ -57,8 +57,9 @@ export function tooltipRows(product) {
   return FIELDS.map(({ field, label }) => ({ label, value: valueLabel(field, product[field]) }));
 }
 
-export function rowSummary(product) {
-  return `Item ${product.itemid}: ` + tooltipRows(product).map((r) => `${r.label} ${r.value}`).join(", ");
+// label: the product's name and number, e.g. "Compact Mixing Bowl (item 461686)" (S3-03f).
+export function rowSummary(product, label = `Item ${product.itemid}`) {
+  return `${label}: ` + tooltipRows(product).map((r) => `${r.label} ${r.value}`).join(", ");
 }
 
 // Ticks for a dumbbell axis: 0, half and the maximum.

@@ -5,6 +5,7 @@ import { trendsUrl } from "../lib/query.js";
 import MoversDumbbell from "./MoversDumbbell.jsx";
 import { productHref } from "../lib/route.js";
 import SegmentedControl from "./SegmentedControl.jsx";
+import { ProductName } from "./CatalogContext.jsx";
 import useAnalytics from "./useAnalytics.js";
 import ViewToggle from "./ViewToggle.jsx";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
@@ -82,7 +83,7 @@ export default function TrendsPanel({ storeKey = null, onAsOf = undefined }) {
             {products.map((p) => (
               <tr key={p.itemid}>
                 <th scope="row">
-                  <a href={productHref(p.itemid)}>Item {p.itemid}</a>
+                  <a href={productHref(p.itemid)}><ProductName itemid={p.itemid} /></a>
                 </th>
                 <td className="num">{formatCount(p.current)}</td>
                 <td className="num">{formatCount(p.previous)}</td>

@@ -5,6 +5,7 @@ import { SIZES, dateRange, funnelUrl } from "../lib/query.js";
 import ProductBars from "./ProductBars.jsx";
 import SegmentedControl from "./SegmentedControl.jsx";
 import { productHref } from "../lib/route.js";
+import { ProductName } from "./CatalogContext.jsx";
 import useAnalytics from "./useAnalytics.js";
 import ViewToggle from "./ViewToggle.jsx";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
@@ -126,7 +127,7 @@ export default function ProductTable({ storeKey = null }) {
             {products.map((p) => (
               <tr key={p.itemid}>
                 <th scope="row">
-                  <a href={productHref(p.itemid)}>Item {p.itemid}</a>
+                  <a href={productHref(p.itemid)}><ProductName itemid={p.itemid} /></a>
                 </th>
                 {COLUMNS.map((c) => (
                   <td key={c.field} className="num">

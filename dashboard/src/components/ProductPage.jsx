@@ -15,7 +15,9 @@ import {
   trendIsEmpty,
   trendRows,
 } from "../lib/productApi.js";
+import { productLabel, productSubtitle } from "../lib/catalog.js";
 import { OVERVIEW_HREF } from "../lib/route.js";
+import { useCatalog } from "./CatalogContext.jsx";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
 import { SUMMARY_PATH, isSummary } from "../lib/summary.js";
 import { ComplaintsSection, ReviewsSection, SuggestionsSection } from "./ProductInsights.jsx";
@@ -159,6 +161,9 @@ export default function ProductPage({ itemid, storeKey }) {
   // product's own numbers still show, without the comparison.
   const summary = useAnalytics(SUMMARY_PATH, storeKey, isSummary);
   const store = summary.status === "ready" ? summary.data : null;
+  // The product's name from the catalog (S3-03f); "Item <id>" without it.
+  const catalog = useCatalog();
+  const subtitle = productSubtitle(catalog, itemid);
   const [notFound, setNotFound] = useState(false);
   const [markNotFound] = useState(() => () => setNotFound(true));
 
@@ -178,7 +183,8 @@ export default function ProductPage({ itemid, storeKey }) {
     <>
       <div className="page-head">
         <BackLink />
-        <h1>Item {itemid}</h1>
+        <h1>{productLabel(catalog, itemid)}</h1>
+        {subtitle && <p className="page-sub">{subtitle}</p>}
       </div>
       <div className="product-grid">
         <FunnelSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} store={store} />

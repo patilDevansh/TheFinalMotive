@@ -13,6 +13,7 @@ import {
 import SegmentedControl from "./SegmentedControl.jsx";
 import useAnalytics from "./useAnalytics.js";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
+import { ProductName } from "./CatalogContext.jsx";
 
 // How often Motive's recommendations were shown and clicked (S4-02b).
 // Observed numbers only: nothing here claims extra sales.
@@ -73,7 +74,7 @@ export default function RecsPerformancePanel({ storeKey = null }) {
               <tbody>
                 {products.map((p) => (
                   <tr key={p.itemid}>
-                    <th scope="row">Item {p.itemid}</th>
+                    <th scope="row"><ProductName itemid={p.itemid} /></th>
                     <td className="num">{formatCount(p.impressions)}</td>
                     <td className="num">{formatCount(p.clicks)}</td>
                     <td className="num">{formatRate(p.click_through_rate)}</td>

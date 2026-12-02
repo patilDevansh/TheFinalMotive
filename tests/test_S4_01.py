@@ -39,7 +39,7 @@ def test_S4_01_logic_tests_pass():
 def test_S4_01_both_tables_link_each_product_to_its_page():
     for table in ("ProductTable.jsx", "TrendsPanel.jsx"):
         text = read(f"src/components/{table}")
-        assert '<a href={productHref(p.itemid)}>Item {p.itemid}</a>' in text, table
+        assert '<a href={productHref(p.itemid)}><ProductName itemid={p.itemid} /></a>' in text, table
         assert 'import { productHref } from "../lib/route.js";' in text, table
 
 
