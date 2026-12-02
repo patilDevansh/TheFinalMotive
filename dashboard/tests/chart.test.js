@@ -19,20 +19,21 @@ import {
 
 // Criterion 2 ------------------------------------------------------------
 
-test("AC2 niceMax is a clean 1, 2, 2.5 or 5 times a power of ten, at least the value", () => {
+test("AC2 niceMax is a clean step times a power of ten, at least the value", () => {
+  // Steps 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8 (S4-01c).
   const cases = [
-    [364, 500],
-    [500, 500],
-    [501, 1000],
-    [30, 50],
+    [364, 400],
+    [400, 400],
+    [401, 500],
+    [30, 30],
     [25, 25],
-    [26, 50],
-    [11, 20],
+    [26, 30],
+    [11, 15],
     [1, 1],
     [0.019, 0.02],
-    [0.124, 0.2],
-    [0.62, 1],
-    [1_234_567, 2_000_000],
+    [0.124, 0.15],
+    [0.62, 0.8],
+    [1_234_567, 1_500_000],
   ];
   for (const [value, expected] of cases) {
     assert.equal(niceMax(value), expected, `niceMax(${value})`);
@@ -127,8 +128,8 @@ test("AC5 mover rows carry both weeks and the formatted change", () => {
 test("AC5 the dumbbell axis has ticks at 0, half and the maximum on one shared scale", () => {
   assert.deepEqual(axisTicks(50), [0, 25, 50]);
   const max = niceMax(Math.max(17, 30, 30, 10));
-  assert.equal(max, 50);
-  assert.deepEqual([barWidth(17, max), barWidth(30, max)], [34, 60]);
+  assert.equal(max, 30);
+  assert.deepEqual([barWidth(15, max), barWidth(30, max)], [50, 100]);
 });
 
 // Criterion 6 ------------------------------------------------------------
