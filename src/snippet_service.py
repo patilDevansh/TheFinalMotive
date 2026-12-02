@@ -20,7 +20,7 @@ from typing import Optional
 
 from src.config import CONFIGS, get_config
 from src.recommender import Recommender
-from src.shopper_reasons import shopper_reason
+from src.shopper_reasons import product_reason, shopper_reason
 from src.snippet_contract import build_snippet_response
 from src.store_data import STORE_DIRS, load_store
 
@@ -68,10 +68,45 @@ def _card(store: str, product: dict) -> dict:
     }
 
 
+RELATED_PER_SOURCE = 50
+
+
+def related_to_product(recommender, itemid: int, catalog: dict) -> list[tuple[int, str, float]]:
+    """Items related to the product a shopper is looking at, strongest first.
+
+    (itemid, "covisitation" or "content", score). Items viewed together with
+    the product in the same sessions come first, by co-visitation score; then
+    items with similar catalog properties, by similarity. Only in-stock
+    catalog items, never the product itself.
+    """
+    seen, related = {int(itemid)}, []
+    sources = (
+        ("covisitation", recommender.covisitation_model.get_related_items(itemid, k=RELATED_PER_SOURCE),
+         "covisitation_score"),
+        ("content", recommender.content_model.get_similar_items(itemid, k=RELATED_PER_SOURCE),
+         "similarity"),
+    )
+    for kind, frame, column in sources:
+        rows = sorted(
+            ((int(i), float(v)) for i, v in zip(frame["itemid"], frame[column])),
+            key=lambda row: (-row[1], row[0]),
+        )
+        for item, score in rows:
+            product = catalog.get(item)
+            if item in seen or score <= 0 or product is None or product["stock"] <= 0:
+                continue
+            seen.add(item)
+            related.append((item, kind, score))
+    return related
+
+
 def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = None,
                             k: int = DEFAULT_K, recommender=None, catalog=None) -> dict:
     """What the snippet receives for one shopper, optionally on one product page.
 
+    On a product page, items related to that product come first (see
+    related_to_product), each explained by the recorded score that links it
+    to the product. Remaining places go to the shopper's own recommendations.
     The product being viewed and products out of stock are left out, so the
     recommender is asked for a few more than k.
     """
@@ -82,21 +117,30 @@ def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = 
     catalog = catalog if catalog is not None else store_catalog(store)
     names = {i: p["name"] for i, p in catalog.items()}
 
+    records, reasons = [], []
+    related_count = 0
+    if itemid is not None and int(itemid) in catalog:
+        for item, kind, score in related_to_product(recommender, int(itemid), catalog)[:k]:
+            records.append({"itemid": item})
+            reasons.append({"itemid": item, "explanation": product_reason(kind, int(itemid), names)})
+        related_count = len(records)
+
     result = recommender.recommend_with_evidence(user_id=int(visitorid), k=k + 6)
     evidence = {int(e["itemid"]): e for e in result["evidence"]}
+    chosen = {r["itemid"] for r in records}
 
-    records, reasons = [], []
     for item in result["recommendations"]["itemid"].astype(int):
+        if len(records) >= k:
+            break
         product = catalog.get(item)
-        if item == itemid or product is None or product["stock"] <= 0:
+        if item == itemid or item in chosen or product is None or product["stock"] <= 0:
             continue
         reason = shopper_reason(evidence.get(item, {}), names)
         if not reason:
             continue
         records.append({"itemid": item})
         reasons.append({"itemid": item, "explanation": reason})
-        if len(records) == k:
-            break
+        chosen.add(item)
 
     response = build_snippet_response({
         "user_id": int(visitorid),
@@ -105,6 +149,8 @@ def snippet_recommendations(store: str, visitorid: int, itemid: Optional[int] = 
         "explanations": reasons,
     })
     body = response.model_dump()
+    # "product" when the list starts with items related to the page's product.
+    body["context"] = "product" if related_count else "shopper"
     body["products"] = {
         str(r["itemid"]): _card(store, catalog[r["itemid"]])
         for r in body["recommendations"]

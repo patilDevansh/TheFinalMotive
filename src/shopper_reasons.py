@@ -8,6 +8,11 @@ built from the same evidence, never from a generic template:
 - content evidence:       "Similar to {item}, which you looked at"
 - popularity only:        "Popular with shoppers at this store"
 
+On a product page, items related to that product get a line naming it:
+
+- co-visitation:          "Often viewed with {product}"
+- content:                "Similar to {product}"
+
 {item} is the history item that contributed most, named from the store's own
 catalog. When several history items support the pick, the line says how many.
 No reason mentions a brand, price or use case: the evidence holds none.
@@ -69,3 +74,14 @@ def shopper_reason(evidence: dict, names: Mapping[int, str]) -> str:
     # Nothing recorded to explain it: the caller leaves the item out rather
     # than inventing a reason.
     return ""
+
+
+def product_reason(kind: str, product_itemid: int, names: Mapping[int, str]) -> str:
+    """The one-line reason for an item related to the product on the page.
+
+    kind is the recorded evidence that links them: "covisitation" (viewed in
+    the same sessions) or "content" (similar catalog properties).
+    """
+    lead = {"covisitation": COVISITED, "content": SIMILAR}[kind]
+    name = _name(product_itemid, names) or "this item"
+    return f"{lead} {name}"
