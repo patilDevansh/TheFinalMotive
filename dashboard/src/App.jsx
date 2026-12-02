@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import PageHeader from "./components/PageHeader.jsx";
 import StoreKpis from "./components/StoreKpis.jsx";
 
+import { CatalogProvider } from "./components/CatalogContext.jsx";
 import LoginPage from "./components/LoginPage.jsx";
 import ProductPage from "./components/ProductPage.jsx";
 import ProductTable from "./components/ProductTable.jsx";
@@ -98,6 +99,7 @@ export default function App() {
           )}
         </div>
       </header>
+      <CatalogProvider storeKey={!checking && session ? session.key : null}>
       <main className={`main${!checking && session && route.page === "overview" ? " main-overview" : ""}`}>
         {checking && (
           <p className="state" role="status">
@@ -118,6 +120,7 @@ export default function App() {
           <ProductPage key={route.itemid} itemid={route.itemid} storeKey={session.key} />
         )}
       </main>
+      </CatalogProvider>
     </>
   );
 }

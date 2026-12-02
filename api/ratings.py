@@ -5,6 +5,7 @@
     GET /analytics/ratings/trend?start=&end=        rating count and average per period
     GET /analytics/products/{itemid}/rating-trend   the same for one product
     GET /analytics/products/{itemid}/reviews        its most recent reviews (S4-01b)
+    GET /analytics/products/catalog                 item IDs, names and categories (S3-03f)
 
 Dates are ISO dates or datetimes (UTC when no zone is given) or milliseconds
 since the Unix epoch. The range is start inclusive, end exclusive.
@@ -77,6 +78,17 @@ def all_ratings(
     data = _store(store)
     itemids = data.products["itemid"].tolist() if include_unrated else None
     return {"store": store, "products": _records(ratings_summary(data.ratings, data.reviews, itemids))}
+
+
+@router.get("/products/catalog")
+def product_catalog(store: str = Depends(require_store)):
+    """The store's products by name, so the dashboard can label them.
+
+    Only the item ID, name and category; price and stock stay out.
+    """
+    data = _store(store)
+    frame = data.products[["itemid", "name", "category"]].sort_values("itemid")
+    return {"products": _records(frame)}
 
 
 @router.get("/products/{itemid}/ratings")

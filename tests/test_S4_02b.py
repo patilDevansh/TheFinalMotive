@@ -51,7 +51,7 @@ def test_S4_02b_panel_shows_note_toggle_tiles_and_table():
     assert "summaryTiles(data)" in panel
     for header in ("Product", "Shown", "Clicked", "Click-through rate"):
         assert f">{header}</th>" in panel
-    assert "Item {p.itemid}" in panel
+    assert "<ProductName itemid={p.itemid} />" in panel
 
 
 def test_S4_02b_panel_has_loading_error_and_empty_states():

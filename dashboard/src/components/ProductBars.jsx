@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 
 import { COLORS, FIELDS, barWidth, niceMax, rowSummary, tooltipRows, valueLabel } from "../lib/chart.js";
+import { productFullLabel, productLabel } from "../lib/catalog.js";
+import { useCatalog } from "./CatalogContext.jsx";
 import ChartTooltip, { tooltipPosition } from "./ChartTooltip.jsx";
 
 // Ranked horizontal bars for the products panel (S3-03c): one bar per
@@ -9,6 +11,7 @@ import ChartTooltip, { tooltipPosition } from "./ChartTooltip.jsx";
 export default function ProductBars({ products, sortBy }) {
   const container = useRef(null);
   const [hover, setHover] = useState(null);
+  const catalog = useCatalog();
   const max = niceMax(Math.max(0, ...products.map((p) => p[sortBy] ?? 0)));
   const label = FIELDS.find((f) => f.field === sortBy)?.label ?? sortBy;
 
@@ -27,13 +30,13 @@ export default function ProductBars({ products, sortBy }) {
           className={`bar-row${hover?.index === index ? " is-active" : ""}`}
           tabIndex={0}
           role="img"
-          aria-label={rowSummary(p)}
+          aria-label={rowSummary(p, productFullLabel(catalog, p.itemid))}
           aria-describedby={hover?.index === index ? "product-bars-tooltip" : undefined}
           onPointerMove={(event) => show(index, event)}
           onFocus={() => show(index, null)}
           onBlur={() => setHover(null)}
         >
-          <span className="bar-label">Item {p.itemid}</span>
+          <span className="bar-label">{productLabel(catalog, p.itemid)}</span>
           <span className="bar-track">
             {p[sortBy] !== null && p[sortBy] !== undefined && (
               <span
@@ -48,7 +51,7 @@ export default function ProductBars({ products, sortBy }) {
       {hover && products[hover.index] && (
         <ChartTooltip
           id="product-bars-tooltip"
-          title={`Item ${products[hover.index].itemid}`}
+          title={productFullLabel(catalog, products[hover.index].itemid)}
           rows={tooltipRows(products[hover.index])}
           x={hover.x}
           y={hover.y}

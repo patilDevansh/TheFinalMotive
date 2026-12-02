@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 
 import { COLORS, axisTicks, barWidth, moverRows, niceMax } from "../lib/chart.js";
 import { formatCount } from "../lib/format.js";
+import { productFullLabel, productLabel } from "../lib/catalog.js";
+import { useCatalog } from "./CatalogContext.jsx";
 import ChartTooltip, { tooltipPosition } from "./ChartTooltip.jsx";
 
 // Before -> after per product for the rising and falling panel (S3-03c):
@@ -10,6 +12,7 @@ import ChartTooltip, { tooltipPosition } from "./ChartTooltip.jsx";
 export default function MoversDumbbell({ products, metricLabel }) {
   const container = useRef(null);
   const [hover, setHover] = useState(null);
+  const catalog = useCatalog();
   const rows = moverRows(products);
   const max = niceMax(Math.max(0, ...rows.flatMap((r) => [r.previous, r.current])));
 
@@ -38,13 +41,13 @@ export default function MoversDumbbell({ products, metricLabel }) {
             className={`dumbbell-row${hover?.index === index ? " is-active" : ""}`}
             tabIndex={0}
             role="img"
-            aria-label={`Item ${r.itemid}: ${metricLabel} previous week ${formatCount(r.previous)}, this week ${formatCount(r.current)}, change ${r.change}`}
+            aria-label={`${productFullLabel(catalog, r.itemid)}: ${metricLabel} previous week ${formatCount(r.previous)}, this week ${formatCount(r.current)}, change ${r.change}`}
             aria-describedby={hover?.index === index ? "movers-tooltip" : undefined}
             onPointerMove={(event) => show(index, event)}
             onFocus={() => show(index, null)}
             onBlur={() => setHover(null)}
           >
-            <span className="bar-label">Item {r.itemid}</span>
+            <span className="bar-label">{productLabel(catalog, r.itemid)}</span>
             <span className="dumbbell-track">
               {axisTicks(max).map((t) => (
                 <span key={t} className="dumbbell-grid" style={{ left: `${barWidth(t, max)}%` }} />
@@ -74,7 +77,7 @@ export default function MoversDumbbell({ products, metricLabel }) {
       {hover && rows[hover.index] && (
         <ChartTooltip
           id="movers-tooltip"
-          title={`${metricLabel} for item ${rows[hover.index].itemid}`}
+          title={`${metricLabel} for ${productFullLabel(catalog, rows[hover.index].itemid)}`}
           rows={[
             { label: "This week", value: formatCount(rows[hover.index].current) },
             { label: "Previous week", value: formatCount(rows[hover.index].previous) },
