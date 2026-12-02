@@ -14,7 +14,7 @@ def test_retailrocket_model_is_not_loaded_by_store_routes():
     try:
         client = TestClient(api_main.app, headers={"X-Motive-Key": "mock"})
         assert client.get("/health").status_code == 200
-        assert client.get("/snippet/recommendations?visitorid=939872").status_code == 200
+        assert client.get("/snippet/recommendations?visitorid=1").status_code == 200
         assert client.get("/analytics/products/funnel").status_code == 200
         assert lazy._loaded is None
     finally:

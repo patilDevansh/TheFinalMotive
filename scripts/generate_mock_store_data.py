@@ -24,6 +24,14 @@ features, and every shopper is a Retailrocket visitor with history. A category
 is one popular item plus its most similar items, so products that look alike
 to the content model sit in the same category.
 
+Shoppers have tastes. Each category is split into taste groups of similar
+products (by the content model). A shopper favours one to three categories,
+with their own weighting across them, and in each favourite category prefers
+one taste group. Within a session, the next product tends to come from the
+same group as the last one. So shoppers in the same category still browse
+different products, and items viewed together share a taste: something for
+co-visitation and the ranking model to learn beyond "popular in a category".
+
 The output is deterministic for a given seed.
 """
 
@@ -52,6 +60,12 @@ END = pd.Timestamp("2026-11-30")    # exclusive; 17 full weeks
 N_VISITORS = 1500
 N_SHOPPER_ACCOUNTS = 8
 ITEMS_PER_CATEGORY = 25
+
+# Shopper taste (see the module docstring).
+TASTE_GROUPS_PER_CATEGORY = 5   # groups of ITEMS_PER_CATEGORY / 5 = 5 products
+FAVOURITE_SHARE = 0.75          # views in a favourite category (else any category)
+TASTE_SHARE = 0.75              # views in a favourite category's preferred group
+SESSION_STICKINESS = 0.6        # next view from the same group as the last one
 
 # Category name, product nouns, price range.
 CATEGORIES = [
@@ -222,6 +236,43 @@ def item_properties(products, artifacts):
     return pd.DataFrame(rows, columns=["timestamp", "itemid", "property", "value"])
 
 
+def taste_groups(products, artifacts) -> dict:
+    """{itemid: group} where a group is (category, n) of similar products.
+
+    Within each category, seeds are picked farthest-first (the product least
+    similar to the seeds so far, starting from the category's first product),
+    and each seed takes its most similar remaining products in turn, so groups
+    are equal-sized and deterministic.
+    """
+    matrix = artifacts["normalized_item_matrix"].tocsr()
+    item_to_index = artifacts["item_to_index"]
+    groups = {}
+    for category, frame in products.groupby("category", sort=True):
+        items = [int(i) for i in frame["itemid"]]
+        rows = matrix[[item_to_index[i] for i in items]]
+        sims = (rows @ rows.T).toarray()
+        n_groups = TASTE_GROUPS_PER_CATEGORY
+        size = len(items) // n_groups
+        seeds = [0]
+        while len(seeds) < n_groups:
+            closeness = sims[:, seeds].max(axis=1)
+            closeness[seeds] = np.inf
+            seeds.append(int(np.argmin(closeness)))
+        free = set(range(len(items))) - set(seeds)
+        members = {g: [seed] for g, seed in enumerate(seeds)}
+        while free:
+            for g, seed in enumerate(seeds):
+                if not free or len(members[g]) >= size + (1 if g < len(items) % n_groups else 0):
+                    continue
+                best = max(free, key=lambda j: (sims[seed, j], -items[j]))
+                members[g].append(best)
+                free.discard(best)
+        for g, indexes in members.items():
+            for j in indexes:
+                groups[items[j]] = (category, g)
+    return groups
+
+
 def simulate(rng, products, personalities, artifacts):
     trained_visitors = np.array(sorted(artifacts["user_history_count"]))
     visitors = rng.choice(trained_visitors, size=N_VISITORS, replace=False)
@@ -253,20 +304,41 @@ def simulate(rng, products, personalities, artifacts):
     transaction_id = 1
     end_ms = ms(END)
 
+    groups = taste_groups(products, artifacts)
+    group_items = {}
+    for itemid, group in groups.items():
+        group_items.setdefault(group, []).append(itemid)
+    group_items = {g: np.array(sorted(i)) for g, i in group_items.items()}
+
     for visitorid in visitors:
         visitorid = int(visitorid)
-        favourites = list(rng.choice(categories, size=rng.integers(1, 3), replace=False))
+        # Taste: favourite categories with their own weights, and a preferred
+        # group of similar products in each.
+        n_favourites = int(rng.choice([1, 2, 3], p=[0.3, 0.45, 0.25]))
+        favourites = list(rng.choice(categories, size=n_favourites, replace=False))
+        favourite_weights = rng.dirichlet(np.full(n_favourites, 2.0))
+        preferred = {c: (c, int(rng.integers(0, TASTE_GROUPS_PER_CATEGORY))) for c in favourites}
         for _ in range(1 + rng.poisson(3)):
             day = int(rng.integers(0, days))
             start = START + pd.Timedelta(days=day, hours=int(rng.integers(7, 23)),
                                          minutes=int(rng.integers(0, 60)))
             clock = ms(start)
             cart = []
+            last_group = None
             for _ in range(min(12, 1 + rng.poisson(3))):
-                category = (rng.choice(favourites) if rng.random() < 0.8
-                            else rng.choice(categories))
-                items = by_category[category]
+                if last_group is not None and rng.random() < SESSION_STICKINESS:
+                    items = group_items[last_group]
+                else:
+                    if rng.random() < FAVOURITE_SHARE:
+                        category = favourites[int(rng.choice(n_favourites, p=favourite_weights))]
+                    else:
+                        category = rng.choice(categories)
+                    if category in preferred and rng.random() < TASTE_SHARE:
+                        items = group_items[preferred[category]]
+                    else:
+                        items = by_category[category]
                 itemid = int(rng.choice(items, p=view_weights(items, day)))
+                last_group = groups[itemid]
                 clock += int(rng.integers(20_000, 240_000))
                 events.append((clock, visitorid, "view", itemid, None))
                 kind = traits.at[itemid, "personality"]
@@ -301,9 +373,23 @@ def simulate(rng, products, personalities, artifacts):
     ratings = ratings.sort_values("timestamp", kind="stable").reset_index(drop=True)
     reviews = pd.DataFrame(reviews, columns=["review_id", "timestamp", "visitorid", "itemid", "stars", "text"])
 
+    # Demo accounts: the most active shoppers, one per top category, so the
+    # demo shows different tastes rather than eight shoppers who like the
+    # same thing.
     activity = events["visitorid"].value_counts()
+    category_of = products.set_index("itemid")["category"]
+    chosen, seen_categories = [], set()
+    for visitorid in activity.index:
+        top = category_of.reindex(events.loc[events["visitorid"] == visitorid, "itemid"]).mode()
+        top_category = sorted(top)[0] if len(top) else None
+        if top_category in seen_categories:
+            continue
+        seen_categories.add(top_category)
+        chosen.append(int(visitorid))
+        if len(chosen) == N_SHOPPER_ACCOUNTS:
+            break
     shoppers = pd.DataFrame({
-        "visitorid": activity.index[:N_SHOPPER_ACCOUNTS].astype(int),
+        "visitorid": chosen,
         "display_name": [f"Demo shopper {chr(65 + i)}" for i in range(N_SHOPPER_ACCOUNTS)],
     })
     return events, ratings, reviews, shoppers

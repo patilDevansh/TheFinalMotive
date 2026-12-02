@@ -17,12 +17,18 @@ import api.recs_performance as recs_api
 from src.events import EventStore
 from src.recs_tracking import RECS_FILE, RecsEventStore, recs_performance
 
+
+def _first_demo_shopper() -> int:
+    import pandas as _pd
+    from src.store_data import STORE_DIRS as _DIRS
+    return int(_pd.read_csv(_DIRS["mock"] / "shoppers.csv")["visitorid"].iloc[0])
+
 ROOT = Path(__file__).resolve().parents[1]
 SNIPPET = ROOT / "snippet" / "snippet.js"
 HARNESS = ROOT / "tests" / "snippet_recs_harness.mjs"
 NODE = shutil.which("node")
 
-SHOPPER = 939872
+SHOPPER = _first_demo_shopper()
 PAGE_ITEM = 461686  # the product page the cards are shown on
 FIRST, SECOND, THIRD = 285154, 267491, 291325  # mock catalog products
 T = 1_790_000_000_000  # a timestamp in milliseconds
