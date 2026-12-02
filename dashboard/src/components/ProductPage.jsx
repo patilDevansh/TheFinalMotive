@@ -17,6 +17,7 @@ import {
 } from "../lib/productApi.js";
 import { OVERVIEW_HREF } from "../lib/route.js";
 import { Empty, LoadError, Loading } from "./LoadState.jsx";
+import { SUMMARY_PATH, isSummary } from "../lib/summary.js";
 import useAnalytics from "./useAnalytics.js";
 
 function BackLink() {
@@ -39,7 +40,7 @@ function SectionError({ error, onRetry, onNotFound }) {
   return <LoadError error={error} onRetry={onRetry} />;
 }
 
-function FunnelSection({ itemid, storeKey, onNotFound }) {
+function FunnelSection({ itemid, storeKey, onNotFound, store = null }) {
   const { status, data, error, retry } = useAnalytics(funnelUrl(itemid), storeKey, isFunnel);
   return (
     <section className="panel" aria-labelledby="funnel-title">
@@ -51,8 +52,18 @@ function FunnelSection({ itemid, storeKey, onNotFound }) {
         <div className="funnel">
           {funnelSteps(data).map((step, index) => (
             <div key={step.key}>
-              {index === 1 && <p className="funnel-rate">View → cart {formatRate(data.view_to_cart_rate)}</p>}
-              {index === 2 && <p className="funnel-rate">Cart → purchase {formatRate(data.cart_to_purchase_rate)}</p>}
+              {index === 1 && (
+                <p className="funnel-rate">
+                  View → cart {formatRate(data.view_to_cart_rate)}
+                  {store && <span className="store-ref">store {formatRate(store.totals.view_to_cart_rate)}</span>}
+                </p>
+              )}
+              {index === 2 && (
+                <p className="funnel-rate">
+                  Cart → purchase {formatRate(data.cart_to_purchase_rate)}
+                  {store && <span className="store-ref">store {formatRate(store.totals.cart_to_purchase_rate)}</span>}
+                </p>
+              )}
               <div className="funnel-step">
                 <span className="funnel-label">{step.label}</span>
                 <span className="funnel-bar">
@@ -68,7 +79,7 @@ function FunnelSection({ itemid, storeKey, onNotFound }) {
   );
 }
 
-function RatingsSection({ itemid, storeKey, onNotFound }) {
+function RatingsSection({ itemid, storeKey, onNotFound, store = null }) {
   const { status, data, error, retry } = useAnalytics(ratingsUrl(itemid), storeKey, isRatings);
   return (
     <section className="panel" aria-labelledby="ratings-title">
@@ -81,6 +92,7 @@ function RatingsSection({ itemid, storeKey, onNotFound }) {
           <div>
             <dt>Average rating</dt>
             <dd>{formatAverage(data.average_rating)}</dd>
+            {store && <dd className="store-line">Store average {formatAverage(store.ratings.average)}</dd>}
           </div>
           <div>
             <dt>Ratings</dt>
@@ -131,6 +143,10 @@ function TrendSection({ itemid, storeKey, onNotFound }) {
 
 // One product's page (S4-01): funnel, ratings and rating trend.
 export default function ProductPage({ itemid, storeKey }) {
+  // Store averages to compare against (S3-03e); if they fail to load, the
+  // product's own numbers still show, without the comparison.
+  const summary = useAnalytics(SUMMARY_PATH, storeKey, isSummary);
+  const store = summary.status === "ready" ? summary.data : null;
   const [notFound, setNotFound] = useState(false);
   const [markNotFound] = useState(() => () => setNotFound(true));
 
@@ -153,8 +169,8 @@ export default function ProductPage({ itemid, storeKey }) {
         <h1>Item {itemid}</h1>
       </div>
       <div className="product-grid">
-        <FunnelSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
-        <RatingsSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
+        <FunnelSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} store={store} />
+        <RatingsSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} store={store} />
       </div>
       <TrendSection itemid={itemid} storeKey={storeKey} onNotFound={markNotFound} />
     </>
