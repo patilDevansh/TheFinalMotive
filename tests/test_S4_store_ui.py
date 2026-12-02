@@ -44,3 +44,10 @@ def test_home_page_has_a_shopper_placeholder_asking_for_twelve():
 def test_shopper_id_is_applied_before_the_snippet_sees_a_new_placeholder():
     app = read("App.jsx")
     assert "useLayoutEffect(() => {\n    saveAccount(account);\n    applyShopperId(account);" in app
+
+
+def test_home_hero_offers_sign_in_only_to_guests():
+    home = read("pages/HomePage.jsx")
+    hero = home[home.index('className="hero-ctas"'):home.index('className="hero-art"')]
+    assert "{account ? (" in hero
+    assert "Signed in as {account.displayName}" in hero

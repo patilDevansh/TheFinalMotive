@@ -26,7 +26,11 @@ export default function HomePage({ account }) {
           <p>Twelve departments of well-made things, from kitchen bowls to camp chairs.</p>
           <div className="hero-ctas">
             <a className="primary button" href={`#/c/${categories[0].slug}`}>Start shopping</a>
-            <a className="secondary button" href="#/account">Sign in as a demo shopper</a>
+            {account ? (
+              <a className="secondary button" href="#/account">Signed in as {account.displayName}</a>
+            ) : (
+              <a className="secondary button" href="#/account">Sign in as a demo shopper</a>
+            )}
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
