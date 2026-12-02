@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/lib.test.js tests/session.test.js tests/chart.test.js tests/product.test.js tests/product-reviews.test.js tests/trend-chart.test.js"
+    "test": "node --test tests/lib.test.js tests/session.test.js tests/chart.test.js tests/product.test.js tests/product-reviews.test.js tests/trend-chart.test.js tests/summary.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",

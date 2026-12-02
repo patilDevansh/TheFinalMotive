@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import PageHeader from "./components/PageHeader.jsx";
+import StoreKpis from "./components/StoreKpis.jsx";
 
 import LoginPage from "./components/LoginPage.jsx";
 import ProductPage from "./components/ProductPage.jsx";
@@ -105,6 +106,7 @@ export default function App() {
         )}
         {!checking && !session && <LoginPage onSignedIn={signIn} notice={notice} />}
         {!checking && session && route.page === "overview" && <PageHeader asOf={asOf} />}
+        {!checking && session && route.page === "overview" && <StoreKpis storeKey={session.key} />}
         {!checking && session && route.page === "overview" && (
           <>
             <ProductTable storeKey={session.key} />
