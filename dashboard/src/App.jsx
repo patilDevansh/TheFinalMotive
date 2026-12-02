@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import LoginPage from "./components/LoginPage.jsx";
 import ProductPage from "./components/ProductPage.jsx";
 import ProductTable from "./components/ProductTable.jsx";
+import RecsPerformancePanel from "./components/RecsPerformancePanel.jsx";
 import TrendsPanel from "./components/TrendsPanel.jsx";
 import { MESSAGES } from "./lib/api.js";
 import { parseRoute } from "./lib/route.js";
@@ -104,6 +105,7 @@ export default function App() {
           <>
             <ProductTable storeKey={session.key} />
             <TrendsPanel storeKey={session.key} />
+            <RecsPerformancePanel storeKey={session.key} />
           </>
         )}
         {!checking && session && route.page === "product" && (
