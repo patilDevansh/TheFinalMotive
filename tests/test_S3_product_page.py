@@ -6,7 +6,7 @@ shopper saw the same recommendations on every product page.
 
 import pytest
 
-from src.snippet_service import related_to_product, snippet_recommendations, store_catalog, store_recommender
+from src.snippet_service import snippet_recommendations, store_catalog, store_recommender
 
 SHOPPER_D = 255505        # Demo shopper D (data/mock/shoppers.csv)
 BAG = 369447              # Classic Crossbody Bag
@@ -29,36 +29,29 @@ def test_different_product_pages_get_different_recommendations():
     assert bag["context"] == pruner["context"] == "product"
 
 
-def test_related_items_come_first_and_name_the_page_product(catalog):
+def test_product_results_use_page_context_and_explain_each_card(catalog):
     body = snippet_recommendations("mock", SHOPPER_D, itemid=PRUNER, k=4)
-    related = {item for item, _, _ in related_to_product(store_recommender("mock"), PRUNER, catalog)}
-    first = body["recommendations"][0]
-    assert first["itemid"] in related
-    assert first["explanation"] in (
-        f"Often viewed with {catalog[PRUNER]['name']}",
-        f"Similar to {catalog[PRUNER]['name']}",
-    )
+    assert all(catalog[item]["category"] == catalog[PRUNER]["category"] for item in items(body))
+    assert all(body["products"][str(item)]["details"] for item in items(body))
+    assert len({row["explanation"] for row in body["recommendations"]}) > 1
 
 
-def test_related_items_are_backed_by_a_recorded_score(catalog):
+def test_product_results_are_backed_by_model_evidence(catalog):
     recommender = store_recommender("mock")
-    covis = recommender.covisitation_model.get_related_items(PRUNER, k=50)
-    content = recommender.content_model.get_similar_items(PRUNER, k=50)
-    scores = {
-        "covisitation": dict(zip(covis["itemid"].astype(int), covis["covisitation_score"])),
-        "content": dict(zip(content["itemid"].astype(int), content["similarity"])),
-    }
-    related = related_to_product(recommender, PRUNER, catalog)
-    assert related
-    for item, kind, score in related:
-        assert score > 0 and scores[kind][item] == pytest.approx(score)
+    result = recommender.recommend_with_evidence(user_id=SHOPPER_D, k=200, context_itemid=PRUNER)
+    evidence = {int(row["itemid"]): row for row in result["evidence"]}
+    body = snippet_recommendations("mock", SHOPPER_D, itemid=PRUNER, k=4)
+    for item in items(body):
+        assert item in evidence
+        assert evidence[item]["context_similarity"] > 0
         assert item != PRUNER and catalog[item]["stock"] > 0
 
 
-def test_co_viewed_items_rank_before_similar_items(catalog):
-    kinds = [kind for _, kind, _ in related_to_product(store_recommender("mock"), PRUNER, catalog)]
-    if "covisitation" in kinds and "content" in kinds:
-        assert kinds.index("content") > max(i for i, k in enumerate(kinds) if k == "covisitation")
+def test_product_context_changes_the_ranked_candidates(catalog):
+    recommender = store_recommender("mock")
+    bag = recommender.recommend_with_evidence(user_id=SHOPPER_D, k=100, context_itemid=BAG)
+    pruner = recommender.recommend_with_evidence(user_id=SHOPPER_D, k=100, context_itemid=PRUNER)
+    assert list(bag["recommendations"]["itemid"][:4]) != list(pruner["recommendations"]["itemid"][:4])
 
 
 def test_page_product_is_never_recommended_and_list_is_full():

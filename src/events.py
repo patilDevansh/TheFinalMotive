@@ -56,6 +56,7 @@ class EventStore:
         self._lock = threading.Lock()
         self._known_items: dict[str, set[int]] = {}
         self._seen: dict[str, set[tuple]] = {}
+        self._recent: dict[str, dict[int, list[dict]]] = {}
 
     # -- paths and lookups ---------------------------------------------
 
@@ -114,8 +115,23 @@ class EventStore:
                 new_rows.append([getattr(event, c) for c in EVENT_COLUMNS])
             if new_rows:
                 self._append(store, new_rows)
+                if store in self._recent:
+                    for row in new_rows:
+                        record = dict(zip(EVENT_COLUMNS, row))
+                        self._recent[store].setdefault(int(record["visitorid"]), []).append(record)
             result.accepted = len(new_rows)
         return result
+
+    def recent_for_visitor(self, store: str, visitorid: int, limit: int = 20) -> list[dict]:
+        """Accepted live actions for one shopper, newest first."""
+        with self._lock:
+            if store not in self._recent:
+                by_visitor: dict[int, list[dict]] = {}
+                for record in self.read(store).to_dict("records"):
+                    by_visitor.setdefault(int(record["visitorid"]), []).append(record)
+                self._recent[store] = by_visitor
+            records = self._recent[store].get(int(visitorid), [])
+            return sorted(records, key=lambda row: int(row["timestamp"]), reverse=True)[:limit]
 
     def _append(self, store: str, rows: list[list]) -> None:
         path = self.received_path(store)

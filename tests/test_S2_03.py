@@ -11,6 +11,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import api.funnel as funnel_api
+from src.events import EventStore
 from src.funnel import FUNNEL_COLUMNS, product_funnel
 
 
@@ -340,8 +341,9 @@ def test_S2_03_default_events_are_the_mock_store(monkeypatch):
     assert len(events) > 0
 
 
-def test_S2_03_api_counts_match_raw_mock_csv(monkeypatch):
+def test_S2_03_api_counts_match_raw_mock_csv(monkeypatch, tmp_path):
     monkeypatch.delenv(funnel_api.EVENTS_PATH_ENV, raising=False)
+    monkeypatch.setattr(funnel_api.events_api, "event_store", EventStore(received_root=tmp_path))
     client = _app_with_real_events_dependency()
 
     raw = Counter()
