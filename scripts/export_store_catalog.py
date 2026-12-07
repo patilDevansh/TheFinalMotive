@@ -2,8 +2,8 @@
 
     python -m scripts.export_store_catalog
 
-Writes store/src/data/catalog.json (products, categories and demo shopper
-accounts from data/mock/) and one placeholder image per product in
+Writes store/src/data/catalog.json (products with accepted rating and review
+feedback, categories and demo shopper accounts from data/mock/) and one placeholder image per product in
 store/public/images/<itemid>.svg, the path each product's `image` column
 names. The store bundles these as its own files, so it never asks Motive's
 backend for its catalog.
@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.ratings import ratings_summary
 from src.store_data import STORE_DIRS, load_store
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,20 @@ def build_catalog(store: str = "mock") -> tuple[dict, dict]:
     categories = sorted(data.products["category"].unique())
     colours = {c: COLOURS[i % len(COLOURS)] for i, c in enumerate(categories)}
 
+    summaries = {
+        int(row.itemid): row
+        for row in ratings_summary(data.ratings, data.reviews).itertuples(index=False)
+    }
+    reviews_by_item = {}
+    for row in data.reviews.sort_values(
+        ["timestamp", "review_id"], ascending=[False, False]
+    ).itertuples(index=False):
+        reviews_by_item.setdefault(int(row.itemid), []).append({
+            "id": int(row.review_id),
+            "stars": int(row.stars),
+            "text": row.text,
+        })
+
     products = [
         {
             "itemid": int(row.itemid),
@@ -68,6 +83,19 @@ def build_catalog(store: str = "mock") -> tuple[dict, dict]:
             "price": round(float(row.price), 2),
             "stock": int(row.stock),
             "image": row.image,
+            "feedback": {
+                "averageRating": (
+                    float(summaries[int(row.itemid)].average_rating)
+                    if int(row.itemid) in summaries
+                    and int(summaries[int(row.itemid)].rating_count) > 0 else None
+                ),
+                "ratingCount": (
+                    int(summaries[int(row.itemid)].rating_count)
+                    if int(row.itemid) in summaries else 0
+                ),
+                "reviewCount": len(reviews_by_item.get(int(row.itemid), [])),
+                "reviews": reviews_by_item.get(int(row.itemid), []),
+            },
         }
         for row in data.products.itertuples(index=False)
     ]

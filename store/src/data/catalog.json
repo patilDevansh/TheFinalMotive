@@ -58,7 +58,13 @@
    "categorySlug": "kitchen",
    "price": 57.15,
    "stock": 11,
-   "image": "images/461686.svg"
+   "image": "images/461686.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 285154,
@@ -67,7 +73,13 @@
    "categorySlug": "kitchen",
    "price": 117.27,
    "stock": 12,
-   "image": "images/285154.svg"
+   "image": "images/285154.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 267491,
@@ -76,7 +88,13 @@
    "categorySlug": "kitchen",
    "price": 22.35,
    "stock": 60,
-   "image": "images/267491.svg"
+   "image": "images/267491.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 291325,
@@ -85,7 +103,13 @@
    "categorySlug": "kitchen",
    "price": 80.11,
    "stock": 111,
-   "image": "images/291325.svg"
+   "image": "images/291325.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 32581,
@@ -94,7 +118,19 @@
    "categorySlug": "kitchen",
    "price": 33.45,
    "stock": 106,
-   "image": "images/32581.svg"
+   "image": "images/32581.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 107,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     }
+    ]
+   }
   },
   {
    "itemid": 114834,
@@ -103,7 +139,19 @@
    "categorySlug": "kitchen",
    "price": 78.75,
    "stock": 99,
-   "image": "images/114834.svg"
+   "image": "images/114834.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 140,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 368056,
@@ -112,7 +160,39 @@
    "categorySlug": "kitchen",
    "price": 116.72,
    "stock": 81,
-   "image": "images/368056.svg"
+   "image": "images/368056.svg",
+   "feedback": {
+    "averageRating": 4.625,
+    "ratingCount": 8,
+    "reviewCount": 5,
+    "reviews": [
+     {
+      "id": 144,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 120,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 244,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 235,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 199,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 75392,
@@ -121,7 +201,19 @@
    "categorySlug": "kitchen",
    "price": 60.27,
    "stock": 0,
-   "image": "images/75392.svg"
+   "image": "images/75392.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 43,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 442300,
@@ -130,7 +222,19 @@
    "categorySlug": "kitchen",
    "price": 84.5,
    "stock": 44,
-   "image": "images/442300.svg"
+   "image": "images/442300.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 8,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 445258,
@@ -139,7 +243,29 @@
    "categorySlug": "kitchen",
    "price": 49.49,
    "stock": 39,
-   "image": "images/445258.svg"
+   "image": "images/445258.svg",
+   "feedback": {
+    "averageRating": 3.8,
+    "ratingCount": 5,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 3,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 194,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 82,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 307322,
@@ -148,7 +274,19 @@
    "categorySlug": "kitchen",
    "price": 22.55,
    "stock": 40,
-   "image": "images/307322.svg"
+   "image": "images/307322.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 236,
+      "stars": 2,
+      "text": "Quality could be better."
+     }
+    ]
+   }
   },
   {
    "itemid": 189197,
@@ -157,7 +295,13 @@
    "categorySlug": "kitchen",
    "price": 56.96,
    "stock": 80,
-   "image": "images/189197.svg"
+   "image": "images/189197.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 155737,
@@ -166,7 +310,13 @@
    "categorySlug": "kitchen",
    "price": 42.99,
    "stock": 52,
-   "image": "images/155737.svg"
+   "image": "images/155737.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 4,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 124081,
@@ -175,7 +325,13 @@
    "categorySlug": "kitchen",
    "price": 40.29,
    "stock": 47,
-   "image": "images/124081.svg"
+   "image": "images/124081.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 171878,
@@ -184,7 +340,13 @@
    "categorySlug": "kitchen",
    "price": 30.39,
    "stock": 0,
-   "image": "images/171878.svg"
+   "image": "images/171878.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 339032,
@@ -193,7 +355,13 @@
    "categorySlug": "kitchen",
    "price": 82.46,
    "stock": 33,
-   "image": "images/339032.svg"
+   "image": "images/339032.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 63406,
@@ -202,7 +370,19 @@
    "categorySlug": "kitchen",
    "price": 71.7,
    "stock": 55,
-   "image": "images/63406.svg"
+   "image": "images/63406.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 270,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 308026,
@@ -211,7 +391,13 @@
    "categorySlug": "kitchen",
    "price": 82.86,
    "stock": 102,
-   "image": "images/308026.svg"
+   "image": "images/308026.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 40630,
@@ -220,7 +406,19 @@
    "categorySlug": "kitchen",
    "price": 79.09,
    "stock": 11,
-   "image": "images/40630.svg"
+   "image": "images/40630.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 208,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 42523,
@@ -229,7 +427,13 @@
    "categorySlug": "kitchen",
    "price": 11.45,
    "stock": 37,
-   "image": "images/42523.svg"
+   "image": "images/42523.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 250375,
@@ -238,7 +442,19 @@
    "categorySlug": "kitchen",
    "price": 53.76,
    "stock": 5,
-   "image": "images/250375.svg"
+   "image": "images/250375.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 75,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 12874,
@@ -247,7 +463,13 @@
    "categorySlug": "kitchen",
    "price": 39.51,
    "stock": 7,
-   "image": "images/12874.svg"
+   "image": "images/12874.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 180405,
@@ -256,7 +478,13 @@
    "categorySlug": "kitchen",
    "price": 70.39,
    "stock": 119,
-   "image": "images/180405.svg"
+   "image": "images/180405.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 43952,
@@ -265,7 +493,13 @@
    "categorySlug": "kitchen",
    "price": 99.17,
    "stock": 40,
-   "image": "images/43952.svg"
+   "image": "images/43952.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 342771,
@@ -274,7 +508,19 @@
    "categorySlug": "kitchen",
    "price": 88.9,
    "stock": 11,
-   "image": "images/342771.svg"
+   "image": "images/342771.svg",
+   "feedback": {
+    "averageRating": 4.666666666666667,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 141,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 187946,
@@ -283,7 +529,19 @@
    "categorySlug": "home-decor",
    "price": 80.15,
    "stock": 60,
-   "image": "images/187946.svg"
+   "image": "images/187946.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 147,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 384528,
@@ -292,7 +550,13 @@
    "categorySlug": "home-decor",
    "price": 63.34,
    "stock": 54,
-   "image": "images/384528.svg"
+   "image": "images/384528.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 133549,
@@ -301,7 +565,13 @@
    "categorySlug": "home-decor",
    "price": 60.65,
    "stock": 41,
-   "image": "images/133549.svg"
+   "image": "images/133549.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 366282,
@@ -310,7 +580,13 @@
    "categorySlug": "home-decor",
    "price": 137.2,
    "stock": 115,
-   "image": "images/366282.svg"
+   "image": "images/366282.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 255614,
@@ -319,7 +595,13 @@
    "categorySlug": "home-decor",
    "price": 145.68,
    "stock": 32,
-   "image": "images/255614.svg"
+   "image": "images/255614.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 292400,
@@ -328,7 +610,13 @@
    "categorySlug": "home-decor",
    "price": 48.11,
    "stock": 54,
-   "image": "images/292400.svg"
+   "image": "images/292400.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 374130,
@@ -337,7 +625,13 @@
    "categorySlug": "home-decor",
    "price": 73.81,
    "stock": 86,
-   "image": "images/374130.svg"
+   "image": "images/374130.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 16710,
@@ -346,7 +640,19 @@
    "categorySlug": "home-decor",
    "price": 34.75,
    "stock": 69,
-   "image": "images/16710.svg"
+   "image": "images/16710.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 55,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 284176,
@@ -355,7 +661,13 @@
    "categorySlug": "home-decor",
    "price": 110.72,
    "stock": 37,
-   "image": "images/284176.svg"
+   "image": "images/284176.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 437357,
@@ -364,7 +676,13 @@
    "categorySlug": "home-decor",
    "price": 100.98,
    "stock": 70,
-   "image": "images/437357.svg"
+   "image": "images/437357.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 186820,
@@ -373,7 +691,13 @@
    "categorySlug": "home-decor",
    "price": 15.83,
    "stock": 23,
-   "image": "images/186820.svg"
+   "image": "images/186820.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 103816,
@@ -382,7 +706,13 @@
    "categorySlug": "home-decor",
    "price": 24.48,
    "stock": 18,
-   "image": "images/103816.svg"
+   "image": "images/103816.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 158685,
@@ -391,7 +721,13 @@
    "categorySlug": "home-decor",
    "price": 139.52,
    "stock": 54,
-   "image": "images/158685.svg"
+   "image": "images/158685.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 460262,
@@ -400,7 +736,24 @@
    "categorySlug": "home-decor",
    "price": 13.19,
    "stock": 50,
-   "image": "images/460262.svg"
+   "image": "images/460262.svg",
+   "feedback": {
+    "averageRating": 3.75,
+    "ratingCount": 8,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 212,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 57,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 98667,
@@ -409,7 +762,13 @@
    "categorySlug": "home-decor",
    "price": 21.58,
    "stock": 94,
-   "image": "images/98667.svg"
+   "image": "images/98667.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 260263,
@@ -418,7 +777,13 @@
    "categorySlug": "home-decor",
    "price": 90.04,
    "stock": 112,
-   "image": "images/260263.svg"
+   "image": "images/260263.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 139918,
@@ -427,7 +792,13 @@
    "categorySlug": "home-decor",
    "price": 82.89,
    "stock": 40,
-   "image": "images/139918.svg"
+   "image": "images/139918.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 178294,
@@ -436,7 +807,19 @@
    "categorySlug": "home-decor",
    "price": 125.68,
    "stock": 65,
-   "image": "images/178294.svg"
+   "image": "images/178294.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 224,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 198436,
@@ -445,7 +828,13 @@
    "categorySlug": "home-decor",
    "price": 25.2,
    "stock": 66,
-   "image": "images/198436.svg"
+   "image": "images/198436.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 80667,
@@ -454,7 +843,24 @@
    "categorySlug": "home-decor",
    "price": 111.78,
    "stock": 79,
-   "image": "images/80667.svg"
+   "image": "images/80667.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 4,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 54,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 225,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 1392,
@@ -463,7 +869,13 @@
    "categorySlug": "home-decor",
    "price": 138.24,
    "stock": 29,
-   "image": "images/1392.svg"
+   "image": "images/1392.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 192414,
@@ -472,7 +884,13 @@
    "categorySlug": "home-decor",
    "price": 61.93,
    "stock": 67,
-   "image": "images/192414.svg"
+   "image": "images/192414.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 3,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 412917,
@@ -481,7 +899,13 @@
    "categorySlug": "home-decor",
    "price": 54.4,
    "stock": 76,
-   "image": "images/412917.svg"
+   "image": "images/412917.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 160665,
@@ -490,7 +914,19 @@
    "categorySlug": "home-decor",
    "price": 45.84,
    "stock": 22,
-   "image": "images/160665.svg"
+   "image": "images/160665.svg",
+   "feedback": {
+    "averageRating": 4.666666666666667,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 195,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 25289,
@@ -499,7 +935,24 @@
    "categorySlug": "home-decor",
    "price": 70.91,
    "stock": 6,
-   "image": "images/25289.svg"
+   "image": "images/25289.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 4,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 190,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     },
+     {
+      "id": 192,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 5411,
@@ -508,7 +961,29 @@
    "categorySlug": "outdoor",
    "price": 198.41,
    "stock": 27,
-   "image": "images/5411.svg"
+   "image": "images/5411.svg",
+   "feedback": {
+    "averageRating": 3.4,
+    "ratingCount": 5,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 136,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 39,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     },
+     {
+      "id": 153,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 395853,
@@ -517,7 +992,19 @@
    "categorySlug": "outdoor",
    "price": 92.4,
    "stock": 62,
-   "image": "images/395853.svg"
+   "image": "images/395853.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 179,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 201219,
@@ -526,7 +1013,19 @@
    "categorySlug": "outdoor",
    "price": 106.55,
    "stock": 88,
-   "image": "images/201219.svg"
+   "image": "images/201219.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 110,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 443587,
@@ -535,7 +1034,19 @@
    "categorySlug": "outdoor",
    "price": 244.52,
    "stock": 32,
-   "image": "images/443587.svg"
+   "image": "images/443587.svg",
+   "feedback": {
+    "averageRating": 4.75,
+    "ratingCount": 4,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 251,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     }
+    ]
+   }
   },
   {
    "itemid": 147420,
@@ -544,7 +1055,24 @@
    "categorySlug": "outdoor",
    "price": 218.62,
    "stock": 89,
-   "image": "images/147420.svg"
+   "image": "images/147420.svg",
+   "feedback": {
+    "averageRating": 4.6,
+    "ratingCount": 5,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 129,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 29,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 59464,
@@ -553,7 +1081,19 @@
    "categorySlug": "outdoor",
    "price": 229.27,
    "stock": 72,
-   "image": "images/59464.svg"
+   "image": "images/59464.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 173,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 413582,
@@ -562,7 +1102,13 @@
    "categorySlug": "outdoor",
    "price": 205.46,
    "stock": 60,
-   "image": "images/413582.svg"
+   "image": "images/413582.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 321684,
@@ -571,7 +1117,19 @@
    "categorySlug": "outdoor",
    "price": 18.41,
    "stock": 18,
-   "image": "images/321684.svg"
+   "image": "images/321684.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 214,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 75905,
@@ -580,7 +1138,13 @@
    "categorySlug": "outdoor",
    "price": 181.03,
    "stock": 36,
-   "image": "images/75905.svg"
+   "image": "images/75905.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 237984,
@@ -589,7 +1153,29 @@
    "categorySlug": "outdoor",
    "price": 157.37,
    "stock": 83,
-   "image": "images/237984.svg"
+   "image": "images/237984.svg",
+   "feedback": {
+    "averageRating": 4.25,
+    "ratingCount": 4,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 31,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 130,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 210,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 352454,
@@ -598,7 +1184,13 @@
    "categorySlug": "outdoor",
    "price": 190.27,
    "stock": 99,
-   "image": "images/352454.svg"
+   "image": "images/352454.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 391341,
@@ -607,7 +1199,29 @@
    "categorySlug": "outdoor",
    "price": 242.25,
    "stock": 15,
-   "image": "images/391341.svg"
+   "image": "images/391341.svg",
+   "feedback": {
+    "averageRating": 4.4,
+    "ratingCount": 5,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 67,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 276,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 188,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 430894,
@@ -616,7 +1230,13 @@
    "categorySlug": "outdoor",
    "price": 134.7,
    "stock": 38,
-   "image": "images/430894.svg"
+   "image": "images/430894.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 137030,
@@ -625,7 +1245,13 @@
    "categorySlug": "outdoor",
    "price": 241.58,
    "stock": 0,
-   "image": "images/137030.svg"
+   "image": "images/137030.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 459936,
@@ -634,7 +1260,19 @@
    "categorySlug": "outdoor",
    "price": 170.32,
    "stock": 87,
-   "image": "images/459936.svg"
+   "image": "images/459936.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 259,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 133751,
@@ -643,7 +1281,13 @@
    "categorySlug": "outdoor",
    "price": 251.73,
    "stock": 50,
-   "image": "images/133751.svg"
+   "image": "images/133751.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 418951,
@@ -652,7 +1296,13 @@
    "categorySlug": "outdoor",
    "price": 129.51,
    "stock": 96,
-   "image": "images/418951.svg"
+   "image": "images/418951.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 33030,
@@ -661,7 +1311,13 @@
    "categorySlug": "outdoor",
    "price": 41.74,
    "stock": 30,
-   "image": "images/33030.svg"
+   "image": "images/33030.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 408923,
@@ -670,7 +1326,13 @@
    "categorySlug": "outdoor",
    "price": 145.04,
    "stock": 28,
-   "image": "images/408923.svg"
+   "image": "images/408923.svg",
+   "feedback": {
+    "averageRating": 3.6666666666666665,
+    "ratingCount": 3,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 452273,
@@ -679,7 +1341,24 @@
    "categorySlug": "outdoor",
    "price": 162.76,
    "stock": 15,
-   "image": "images/452273.svg"
+   "image": "images/452273.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 275,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 59,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 62259,
@@ -688,7 +1367,29 @@
    "categorySlug": "outdoor",
    "price": 174.72,
    "stock": 51,
-   "image": "images/62259.svg"
+   "image": "images/62259.svg",
+   "feedback": {
+    "averageRating": 4.285714285714286,
+    "ratingCount": 7,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 205,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 42,
+      "stars": 3,
+      "text": "Average, nothing special."
+     },
+     {
+      "id": 203,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 92764,
@@ -697,7 +1398,13 @@
    "categorySlug": "outdoor",
    "price": 75.72,
    "stock": 119,
-   "image": "images/92764.svg"
+   "image": "images/92764.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 301534,
@@ -706,7 +1413,13 @@
    "categorySlug": "outdoor",
    "price": 40.79,
    "stock": 98,
-   "image": "images/301534.svg"
+   "image": "images/301534.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 333181,
@@ -715,7 +1428,13 @@
    "categorySlug": "outdoor",
    "price": 50.81,
    "stock": 38,
-   "image": "images/333181.svg"
+   "image": "images/333181.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 375492,
@@ -724,7 +1443,24 @@
    "categorySlug": "outdoor",
    "price": 240.64,
    "stock": 18,
-   "image": "images/375492.svg"
+   "image": "images/375492.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 99,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 262,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 257040,
@@ -733,7 +1469,24 @@
    "categorySlug": "electronics",
    "price": 53.7,
    "stock": 65,
-   "image": "images/257040.svg"
+   "image": "images/257040.svg",
+   "feedback": {
+    "averageRating": 3.3333333333333335,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 184,
+      "stars": 2,
+      "text": "Below expectations."
+     },
+     {
+      "id": 246,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 359844,
@@ -742,7 +1495,34 @@
    "categorySlug": "electronics",
    "price": 59.82,
    "stock": 0,
-   "image": "images/359844.svg"
+   "image": "images/359844.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 9,
+    "reviewCount": 4,
+    "reviews": [
+     {
+      "id": 150,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 13,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 241,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     },
+     {
+      "id": 21,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 274947,
@@ -751,7 +1531,13 @@
    "categorySlug": "electronics",
    "price": 207.09,
    "stock": 71,
-   "image": "images/274947.svg"
+   "image": "images/274947.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 88606,
@@ -760,7 +1546,19 @@
    "categorySlug": "electronics",
    "price": 155.82,
    "stock": 95,
-   "image": "images/88606.svg"
+   "image": "images/88606.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 261,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 309778,
@@ -769,7 +1567,13 @@
    "categorySlug": "electronics",
    "price": 61.82,
    "stock": 6,
-   "image": "images/309778.svg"
+   "image": "images/309778.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 87557,
@@ -778,7 +1582,19 @@
    "categorySlug": "electronics",
    "price": 175.23,
    "stock": 34,
-   "image": "images/87557.svg"
+   "image": "images/87557.svg",
+   "feedback": {
+    "averageRating": 2.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 28,
+      "stars": 2,
+      "text": "Okay at first, then disappointing."
+     }
+    ]
+   }
   },
   {
    "itemid": 426423,
@@ -787,7 +1603,19 @@
    "categorySlug": "electronics",
    "price": 161.41,
    "stock": 45,
-   "image": "images/426423.svg"
+   "image": "images/426423.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 116,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 444773,
@@ -796,7 +1624,19 @@
    "categorySlug": "electronics",
    "price": 24.12,
    "stock": 83,
-   "image": "images/444773.svg"
+   "image": "images/444773.svg",
+   "feedback": {
+    "averageRating": 2.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 162,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 231657,
@@ -805,7 +1645,19 @@
    "categorySlug": "electronics",
    "price": 271.67,
    "stock": 39,
-   "image": "images/231657.svg"
+   "image": "images/231657.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 117,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 36870,
@@ -814,7 +1666,19 @@
    "categorySlug": "electronics",
    "price": 195.96,
    "stock": 88,
-   "image": "images/36870.svg"
+   "image": "images/36870.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 169,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 129989,
@@ -823,7 +1687,19 @@
    "categorySlug": "electronics",
    "price": 158.64,
    "stock": 64,
-   "image": "images/129989.svg"
+   "image": "images/129989.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 272,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 66974,
@@ -832,7 +1708,13 @@
    "categorySlug": "electronics",
    "price": 121.06,
    "stock": 30,
-   "image": "images/66974.svg"
+   "image": "images/66974.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 230011,
@@ -841,7 +1723,13 @@
    "categorySlug": "electronics",
    "price": 148.06,
    "stock": 17,
-   "image": "images/230011.svg"
+   "image": "images/230011.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 73189,
@@ -850,7 +1738,19 @@
    "categorySlug": "electronics",
    "price": 115.95,
    "stock": 88,
-   "image": "images/73189.svg"
+   "image": "images/73189.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 19,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     }
+    ]
+   }
   },
   {
    "itemid": 284192,
@@ -859,7 +1759,13 @@
    "categorySlug": "electronics",
    "price": 208.55,
    "stock": 46,
-   "image": "images/284192.svg"
+   "image": "images/284192.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 3675,
@@ -868,7 +1774,13 @@
    "categorySlug": "electronics",
    "price": 275.66,
    "stock": 92,
-   "image": "images/3675.svg"
+   "image": "images/3675.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 239333,
@@ -877,7 +1789,13 @@
    "categorySlug": "electronics",
    "price": 255.93,
    "stock": 25,
-   "image": "images/239333.svg"
+   "image": "images/239333.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 268870,
@@ -886,7 +1804,13 @@
    "categorySlug": "electronics",
    "price": 193.18,
    "stock": 22,
-   "image": "images/268870.svg"
+   "image": "images/268870.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 386158,
@@ -895,7 +1819,24 @@
    "categorySlug": "electronics",
    "price": 211.19,
    "stock": 25,
-   "image": "images/386158.svg"
+   "image": "images/386158.svg",
+   "feedback": {
+    "averageRating": 3.6666666666666665,
+    "ratingCount": 6,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 118,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 161,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 463788,
@@ -904,7 +1845,19 @@
    "categorySlug": "electronics",
    "price": 187.78,
    "stock": 75,
-   "image": "images/463788.svg"
+   "image": "images/463788.svg",
+   "feedback": {
+    "averageRating": 4.4,
+    "ratingCount": 5,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 38,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 219389,
@@ -913,7 +1866,24 @@
    "categorySlug": "electronics",
    "price": 281.36,
    "stock": 11,
-   "image": "images/219389.svg"
+   "image": "images/219389.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 18,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 41,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 249207,
@@ -922,7 +1892,19 @@
    "categorySlug": "electronics",
    "price": 242.06,
    "stock": 53,
-   "image": "images/249207.svg"
+   "image": "images/249207.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 20,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 279866,
@@ -931,7 +1913,24 @@
    "categorySlug": "electronics",
    "price": 284.29,
    "stock": 95,
-   "image": "images/279866.svg"
+   "image": "images/279866.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 166,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 56,
+      "stars": 2,
+      "text": "Below expectations."
+     }
+    ]
+   }
   },
   {
    "itemid": 285148,
@@ -940,7 +1939,39 @@
    "categorySlug": "electronics",
    "price": 188.3,
    "stock": 12,
-   "image": "images/285148.svg"
+   "image": "images/285148.svg",
+   "feedback": {
+    "averageRating": 4.25,
+    "ratingCount": 8,
+    "reviewCount": 5,
+    "reviews": [
+     {
+      "id": 92,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 164,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 52,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 165,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 191,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 292321,
@@ -949,7 +1980,19 @@
    "categorySlug": "electronics",
    "price": 175.58,
    "stock": 81,
-   "image": "images/292321.svg"
+   "image": "images/292321.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 228,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 370653,
@@ -958,7 +2001,13 @@
    "categorySlug": "office",
    "price": 72.74,
    "stock": 91,
-   "image": "images/370653.svg"
+   "image": "images/370653.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 256853,
@@ -967,7 +2016,19 @@
    "categorySlug": "office",
    "price": 84.09,
    "stock": 94,
-   "image": "images/256853.svg"
+   "image": "images/256853.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 152,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 445237,
@@ -976,7 +2037,19 @@
    "categorySlug": "office",
    "price": 60.58,
    "stock": 11,
-   "image": "images/445237.svg"
+   "image": "images/445237.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 70,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 192337,
@@ -985,7 +2058,19 @@
    "categorySlug": "office",
    "price": 61.73,
    "stock": 88,
-   "image": "images/192337.svg"
+   "image": "images/192337.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 24,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 357131,
@@ -994,7 +2079,13 @@
    "categorySlug": "office",
    "price": 27.27,
    "stock": 64,
-   "image": "images/357131.svg"
+   "image": "images/357131.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 159256,
@@ -1003,7 +2094,13 @@
    "categorySlug": "office",
    "price": 16.71,
    "stock": 19,
-   "image": "images/159256.svg"
+   "image": "images/159256.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 335523,
@@ -1012,7 +2109,13 @@
    "categorySlug": "office",
    "price": 36.97,
    "stock": 21,
-   "image": "images/335523.svg"
+   "image": "images/335523.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 365658,
@@ -1021,7 +2124,24 @@
    "categorySlug": "office",
    "price": 71.11,
    "stock": 112,
-   "image": "images/365658.svg"
+   "image": "images/365658.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 131,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 227,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 31823,
@@ -1030,7 +2150,24 @@
    "categorySlug": "office",
    "price": 88.85,
    "stock": 101,
-   "image": "images/31823.svg"
+   "image": "images/31823.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 105,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 9,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 189376,
@@ -1039,7 +2176,19 @@
    "categorySlug": "office",
    "price": 77.15,
    "stock": 15,
-   "image": "images/189376.svg"
+   "image": "images/189376.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 187,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 233655,
@@ -1048,7 +2197,13 @@
    "categorySlug": "office",
    "price": 54.59,
    "stock": 65,
-   "image": "images/233655.svg"
+   "image": "images/233655.svg",
+   "feedback": {
+    "averageRating": 2.0,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 146414,
@@ -1057,7 +2212,13 @@
    "categorySlug": "office",
    "price": 74.98,
    "stock": 55,
-   "image": "images/146414.svg"
+   "image": "images/146414.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 75776,
@@ -1066,7 +2227,19 @@
    "categorySlug": "office",
    "price": 29.97,
    "stock": 53,
-   "image": "images/75776.svg"
+   "image": "images/75776.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 267,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 162624,
@@ -1075,7 +2248,19 @@
    "categorySlug": "office",
    "price": 13.51,
    "stock": 6,
-   "image": "images/162624.svg"
+   "image": "images/162624.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 69,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 142024,
@@ -1084,7 +2269,13 @@
    "categorySlug": "office",
    "price": 75.97,
    "stock": 80,
-   "image": "images/142024.svg"
+   "image": "images/142024.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 404934,
@@ -1093,7 +2284,13 @@
    "categorySlug": "office",
    "price": 59.91,
    "stock": 80,
-   "image": "images/404934.svg"
+   "image": "images/404934.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 371425,
@@ -1102,7 +2299,24 @@
    "categorySlug": "office",
    "price": 6.49,
    "stock": 54,
-   "image": "images/371425.svg"
+   "image": "images/371425.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 109,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 37,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 137213,
@@ -1111,7 +2325,13 @@
    "categorySlug": "office",
    "price": 21.05,
    "stock": 93,
-   "image": "images/137213.svg"
+   "image": "images/137213.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 235469,
@@ -1120,7 +2340,13 @@
    "categorySlug": "office",
    "price": 7.11,
    "stock": 0,
-   "image": "images/235469.svg"
+   "image": "images/235469.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 268805,
@@ -1129,7 +2355,13 @@
    "categorySlug": "office",
    "price": 56.11,
    "stock": 115,
-   "image": "images/268805.svg"
+   "image": "images/268805.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 336034,
@@ -1138,7 +2370,39 @@
    "categorySlug": "office",
    "price": 8.92,
    "stock": 102,
-   "image": "images/336034.svg"
+   "image": "images/336034.svg",
+   "feedback": {
+    "averageRating": 4.2,
+    "ratingCount": 10,
+    "reviewCount": 5,
+    "reviews": [
+     {
+      "id": 273,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 72,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 266,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 89,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 27,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 340540,
@@ -1147,7 +2411,13 @@
    "categorySlug": "office",
    "price": 70.4,
    "stock": 98,
-   "image": "images/340540.svg"
+   "image": "images/340540.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 410678,
@@ -1156,7 +2426,19 @@
    "categorySlug": "office",
    "price": 21.35,
    "stock": 5,
-   "image": "images/410678.svg"
+   "image": "images/410678.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 160,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     }
+    ]
+   }
   },
   {
    "itemid": 234747,
@@ -1165,7 +2447,13 @@
    "categorySlug": "office",
    "price": 68.09,
    "stock": 11,
-   "image": "images/234747.svg"
+   "image": "images/234747.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 296741,
@@ -1174,7 +2462,19 @@
    "categorySlug": "office",
    "price": 67.18,
    "stock": 2,
-   "image": "images/296741.svg"
+   "image": "images/296741.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 58,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 7943,
@@ -1183,7 +2483,19 @@
    "categorySlug": "fitness",
    "price": 137.35,
    "stock": 85,
-   "image": "images/7943.svg"
+   "image": "images/7943.svg",
+   "feedback": {
+    "averageRating": 4.75,
+    "ratingCount": 4,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 234,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 214513,
@@ -1192,7 +2504,24 @@
    "categorySlug": "fitness",
    "price": 88.59,
    "stock": 0,
-   "image": "images/214513.svg"
+   "image": "images/214513.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 4,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 76,
+      "stars": 3,
+      "text": "Average, nothing special."
+     },
+     {
+      "id": 22,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 31593,
@@ -1201,7 +2530,24 @@
    "categorySlug": "fitness",
    "price": 101.08,
    "stock": 45,
-   "image": "images/31593.svg"
+   "image": "images/31593.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 202,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 85,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 461333,
@@ -1210,7 +2556,24 @@
    "categorySlug": "fitness",
    "price": 137.32,
    "stock": 22,
-   "image": "images/461333.svg"
+   "image": "images/461333.svg",
+   "feedback": {
+    "averageRating": 2.0,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 157,
+      "stars": 2,
+      "text": "Quality could be better."
+     },
+     {
+      "id": 66,
+      "stars": 1,
+      "text": "Stopped working quickly."
+     }
+    ]
+   }
   },
   {
    "itemid": 37032,
@@ -1219,7 +2582,13 @@
    "categorySlug": "fitness",
    "price": 91.28,
    "stock": 54,
-   "image": "images/37032.svg"
+   "image": "images/37032.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 205720,
@@ -1228,7 +2597,13 @@
    "categorySlug": "fitness",
    "price": 46.38,
    "stock": 113,
-   "image": "images/205720.svg"
+   "image": "images/205720.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 133460,
@@ -1237,7 +2612,13 @@
    "categorySlug": "fitness",
    "price": 132.04,
    "stock": 78,
-   "image": "images/133460.svg"
+   "image": "images/133460.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 147317,
@@ -1246,7 +2627,13 @@
    "categorySlug": "fitness",
    "price": 60.14,
    "stock": 16,
-   "image": "images/147317.svg"
+   "image": "images/147317.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 347236,
@@ -1255,7 +2642,13 @@
    "categorySlug": "fitness",
    "price": 43.26,
    "stock": 16,
-   "image": "images/347236.svg"
+   "image": "images/347236.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 373091,
@@ -1264,7 +2657,24 @@
    "categorySlug": "fitness",
    "price": 87.87,
    "stock": 116,
-   "image": "images/373091.svg"
+   "image": "images/373091.svg",
+   "feedback": {
+    "averageRating": 4.4,
+    "ratingCount": 5,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 220,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 231,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 451780,
@@ -1273,7 +2683,13 @@
    "categorySlug": "fitness",
    "price": 35.16,
    "stock": 49,
-   "image": "images/451780.svg"
+   "image": "images/451780.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 41976,
@@ -1282,7 +2698,13 @@
    "categorySlug": "fitness",
    "price": 10.83,
    "stock": 57,
-   "image": "images/41976.svg"
+   "image": "images/41976.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 31019,
@@ -1291,7 +2713,13 @@
    "categorySlug": "fitness",
    "price": 82.71,
    "stock": 27,
-   "image": "images/31019.svg"
+   "image": "images/31019.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 267307,
@@ -1300,7 +2728,19 @@
    "categorySlug": "fitness",
    "price": 92.83,
    "stock": 74,
-   "image": "images/267307.svg"
+   "image": "images/267307.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 186,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 5056,
@@ -1309,7 +2749,13 @@
    "categorySlug": "fitness",
    "price": 79.59,
    "stock": 94,
-   "image": "images/5056.svg"
+   "image": "images/5056.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 34934,
@@ -1318,7 +2764,29 @@
    "categorySlug": "fitness",
    "price": 54.33,
    "stock": 97,
-   "image": "images/34934.svg"
+   "image": "images/34934.svg",
+   "feedback": {
+    "averageRating": 4.666666666666667,
+    "ratingCount": 3,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 181,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 77,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 253,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 325383,
@@ -1327,7 +2795,19 @@
    "categorySlug": "fitness",
    "price": 129.42,
    "stock": 106,
-   "image": "images/325383.svg"
+   "image": "images/325383.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 95,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 78291,
@@ -1336,7 +2816,49 @@
    "categorySlug": "fitness",
    "price": 48.14,
    "stock": 96,
-   "image": "images/78291.svg"
+   "image": "images/78291.svg",
+   "feedback": {
+    "averageRating": 4.363636363636363,
+    "ratingCount": 11,
+    "reviewCount": 7,
+    "reviews": [
+     {
+      "id": 218,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 178,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 124,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     },
+     {
+      "id": 23,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 170,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 87,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 83,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 218930,
@@ -1345,7 +2867,24 @@
    "categorySlug": "fitness",
    "price": 21.52,
    "stock": 104,
-   "image": "images/218930.svg"
+   "image": "images/218930.svg",
+   "feedback": {
+    "averageRating": 3.857142857142857,
+    "ratingCount": 7,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 250,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 217,
+      "stars": 2,
+      "text": "Quality could be better."
+     }
+    ]
+   }
   },
   {
    "itemid": 308991,
@@ -1354,7 +2893,13 @@
    "categorySlug": "fitness",
    "price": 43.6,
    "stock": 7,
-   "image": "images/308991.svg"
+   "image": "images/308991.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 344364,
@@ -1363,7 +2908,13 @@
    "categorySlug": "fitness",
    "price": 48.06,
    "stock": 108,
-   "image": "images/344364.svg"
+   "image": "images/344364.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 82030,
@@ -1372,7 +2923,13 @@
    "categorySlug": "fitness",
    "price": 120.78,
    "stock": 99,
-   "image": "images/82030.svg"
+   "image": "images/82030.svg",
+   "feedback": {
+    "averageRating": 2.5,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 115738,
@@ -1381,7 +2938,24 @@
    "categorySlug": "fitness",
    "price": 86.51,
    "stock": 61,
-   "image": "images/115738.svg"
+   "image": "images/115738.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 189,
+      "stars": 2,
+      "text": "Quality could be better."
+     },
+     {
+      "id": 49,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 123450,
@@ -1390,7 +2964,13 @@
    "categorySlug": "fitness",
    "price": 139.39,
    "stock": 115,
-   "image": "images/123450.svg"
+   "image": "images/123450.svg",
+   "feedback": {
+    "averageRating": 2.75,
+    "ratingCount": 4,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 124155,
@@ -1399,7 +2979,19 @@
    "categorySlug": "fitness",
    "price": 98.15,
    "stock": 90,
-   "image": "images/124155.svg"
+   "image": "images/124155.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 34,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 219512,
@@ -1408,7 +3000,13 @@
    "categorySlug": "bath",
    "price": 5.8,
    "stock": 77,
-   "image": "images/219512.svg"
+   "image": "images/219512.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 376930,
@@ -1417,7 +3015,24 @@
    "categorySlug": "bath",
    "price": 17.28,
    "stock": 50,
-   "image": "images/376930.svg"
+   "image": "images/376930.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 226,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 215,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 13142,
@@ -1426,7 +3041,19 @@
    "categorySlug": "bath",
    "price": 46.7,
    "stock": 118,
-   "image": "images/13142.svg"
+   "image": "images/13142.svg",
+   "feedback": {
+    "averageRating": 2.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 176,
+      "stars": 2,
+      "text": "Okay at first, then disappointing."
+     }
+    ]
+   }
   },
   {
    "itemid": 56011,
@@ -1435,7 +3062,13 @@
    "categorySlug": "bath",
    "price": 38.62,
    "stock": 17,
-   "image": "images/56011.svg"
+   "image": "images/56011.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 144958,
@@ -1444,7 +3077,13 @@
    "categorySlug": "bath",
    "price": 61.65,
    "stock": 58,
-   "image": "images/144958.svg"
+   "image": "images/144958.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 383855,
@@ -1453,7 +3092,13 @@
    "categorySlug": "bath",
    "price": 18.57,
    "stock": 18,
-   "image": "images/383855.svg"
+   "image": "images/383855.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 392755,
@@ -1462,7 +3107,13 @@
    "categorySlug": "bath",
    "price": 22.46,
    "stock": 24,
-   "image": "images/392755.svg"
+   "image": "images/392755.svg",
+   "feedback": {
+    "averageRating": 2.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 179351,
@@ -1471,7 +3122,34 @@
    "categorySlug": "bath",
    "price": 42.0,
    "stock": 32,
-   "image": "images/179351.svg"
+   "image": "images/179351.svg",
+   "feedback": {
+    "averageRating": 4.125,
+    "ratingCount": 8,
+    "reviewCount": 4,
+    "reviews": [
+     {
+      "id": 47,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 88,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 68,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 219,
+      "stars": 2,
+      "text": "Below expectations."
+     }
+    ]
+   }
   },
   {
    "itemid": 121405,
@@ -1480,7 +3158,29 @@
    "categorySlug": "bath",
    "price": 52.82,
    "stock": 101,
-   "image": "images/121405.svg"
+   "image": "images/121405.svg",
+   "feedback": {
+    "averageRating": 3.8333333333333335,
+    "ratingCount": 12,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 78,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 206,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 45,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 387476,
@@ -1489,7 +3189,24 @@
    "categorySlug": "bath",
    "price": 62.22,
    "stock": 0,
-   "image": "images/387476.svg"
+   "image": "images/387476.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 264,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 50,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 105868,
@@ -1498,7 +3215,13 @@
    "categorySlug": "bath",
    "price": 45.46,
    "stock": 111,
-   "image": "images/105868.svg"
+   "image": "images/105868.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 64881,
@@ -1507,7 +3230,13 @@
    "categorySlug": "bath",
    "price": 62.65,
    "stock": 58,
-   "image": "images/64881.svg"
+   "image": "images/64881.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 3858,
@@ -1516,7 +3245,13 @@
    "categorySlug": "bath",
    "price": 73.22,
    "stock": 15,
-   "image": "images/3858.svg"
+   "image": "images/3858.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 107983,
@@ -1525,7 +3260,19 @@
    "categorySlug": "bath",
    "price": 42.41,
    "stock": 41,
-   "image": "images/107983.svg"
+   "image": "images/107983.svg",
+   "feedback": {
+    "averageRating": 3.3333333333333335,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 230,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 201478,
@@ -1534,7 +3281,19 @@
    "categorySlug": "bath",
    "price": 34.89,
    "stock": 75,
-   "image": "images/201478.svg"
+   "image": "images/201478.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 104,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     }
+    ]
+   }
   },
   {
    "itemid": 217673,
@@ -1543,7 +3302,19 @@
    "categorySlug": "bath",
    "price": 30.41,
    "stock": 22,
-   "image": "images/217673.svg"
+   "image": "images/217673.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 239,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 301843,
@@ -1552,7 +3323,19 @@
    "categorySlug": "bath",
    "price": 74.56,
    "stock": 51,
-   "image": "images/301843.svg"
+   "image": "images/301843.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 149,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 350103,
@@ -1561,7 +3344,44 @@
    "categorySlug": "bath",
    "price": 5.55,
    "stock": 21,
-   "image": "images/350103.svg"
+   "image": "images/350103.svg",
+   "feedback": {
+    "averageRating": 4.3,
+    "ratingCount": 10,
+    "reviewCount": 6,
+    "reviews": [
+     {
+      "id": 91,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 94,
+      "stars": 3,
+      "text": "Average, nothing special."
+     },
+     {
+      "id": 172,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 216,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 167,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 30,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 48291,
@@ -1570,7 +3390,19 @@
    "categorySlug": "bath",
    "price": 78.64,
    "stock": 76,
-   "image": "images/48291.svg"
+   "image": "images/48291.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 146,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 149253,
@@ -1579,7 +3411,19 @@
    "categorySlug": "bath",
    "price": 62.11,
    "stock": 62,
-   "image": "images/149253.svg"
+   "image": "images/149253.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 114,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 243543,
@@ -1588,7 +3432,24 @@
    "categorySlug": "bath",
    "price": 63.65,
    "stock": 115,
-   "image": "images/243543.svg"
+   "image": "images/243543.svg",
+   "feedback": {
+    "averageRating": 3.6666666666666665,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 93,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 171,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 368230,
@@ -1597,7 +3458,13 @@
    "categorySlug": "bath",
    "price": 59.93,
    "stock": 78,
-   "image": "images/368230.svg"
+   "image": "images/368230.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 157150,
@@ -1606,7 +3473,24 @@
    "categorySlug": "bath",
    "price": 77.74,
    "stock": 78,
-   "image": "images/157150.svg"
+   "image": "images/157150.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 238,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 84,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 322067,
@@ -1615,7 +3499,24 @@
    "categorySlug": "bath",
    "price": 60.03,
    "stock": 76,
-   "image": "images/322067.svg"
+   "image": "images/322067.svg",
+   "feedback": {
+    "averageRating": 4.142857142857143,
+    "ratingCount": 7,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 138,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 122,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 61203,
@@ -1624,7 +3525,13 @@
    "categorySlug": "bath",
    "price": 8.07,
    "stock": 115,
-   "image": "images/61203.svg"
+   "image": "images/61203.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 298009,
@@ -1633,7 +3540,29 @@
    "categorySlug": "garden",
    "price": 53.82,
    "stock": 118,
-   "image": "images/298009.svg"
+   "image": "images/298009.svg",
+   "feedback": {
+    "averageRating": 2.8333333333333335,
+    "ratingCount": 6,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 51,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 48,
+      "stars": 2,
+      "text": "Okay at first, then disappointing."
+     },
+     {
+      "id": 229,
+      "stars": 2,
+      "text": "Quality could be better."
+     }
+    ]
+   }
   },
   {
    "itemid": 59834,
@@ -1642,7 +3571,19 @@
    "categorySlug": "garden",
    "price": 88.34,
    "stock": 27,
-   "image": "images/59834.svg"
+   "image": "images/59834.svg",
+   "feedback": {
+    "averageRating": 3.6666666666666665,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 121,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 227112,
@@ -1651,7 +3592,19 @@
    "categorySlug": "garden",
    "price": 102.09,
    "stock": 96,
-   "image": "images/227112.svg"
+   "image": "images/227112.svg",
+   "feedback": {
+    "averageRating": 4.666666666666667,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 4,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 13907,
@@ -1660,7 +3613,19 @@
    "categorySlug": "garden",
    "price": 44.13,
    "stock": 0,
-   "image": "images/13907.svg"
+   "image": "images/13907.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 258,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 268702,
@@ -1669,7 +3634,13 @@
    "categorySlug": "garden",
    "price": 75.91,
    "stock": 79,
-   "image": "images/268702.svg"
+   "image": "images/268702.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 239249,
@@ -1678,7 +3649,19 @@
    "categorySlug": "garden",
    "price": 82.64,
    "stock": 103,
-   "image": "images/239249.svg"
+   "image": "images/239249.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 232,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 107163,
@@ -1687,7 +3670,39 @@
    "categorySlug": "garden",
    "price": 70.3,
    "stock": 28,
-   "image": "images/107163.svg"
+   "image": "images/107163.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 8,
+    "reviewCount": 5,
+    "reviews": [
+     {
+      "id": 132,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 252,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 211,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 98,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 247,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 262258,
@@ -1696,7 +3711,24 @@
    "categorySlug": "garden",
    "price": 59.04,
    "stock": 64,
-   "image": "images/262258.svg"
+   "image": "images/262258.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 209,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 240,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 255960,
@@ -1705,7 +3737,13 @@
    "categorySlug": "garden",
    "price": 99.04,
    "stock": 48,
-   "image": "images/255960.svg"
+   "image": "images/255960.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 199697,
@@ -1714,7 +3752,13 @@
    "categorySlug": "garden",
    "price": 94.54,
    "stock": 93,
-   "image": "images/199697.svg"
+   "image": "images/199697.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 111810,
@@ -1723,7 +3767,24 @@
    "categorySlug": "garden",
    "price": 66.98,
    "stock": 36,
-   "image": "images/111810.svg"
+   "image": "images/111810.svg",
+   "feedback": {
+    "averageRating": 4.75,
+    "ratingCount": 4,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 102,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 260,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 63119,
@@ -1732,7 +3793,24 @@
    "categorySlug": "garden",
    "price": 98.09,
    "stock": 81,
-   "image": "images/63119.svg"
+   "image": "images/63119.svg",
+   "feedback": {
+    "averageRating": 3.3333333333333335,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 32,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 168,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 180751,
@@ -1741,7 +3819,19 @@
    "categorySlug": "garden",
    "price": 80.35,
    "stock": 41,
-   "image": "images/180751.svg"
+   "image": "images/180751.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 269,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 372448,
@@ -1750,7 +3840,19 @@
    "categorySlug": "garden",
    "price": 36.12,
    "stock": 64,
-   "image": "images/372448.svg"
+   "image": "images/372448.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 6,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 204,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 179049,
@@ -1759,7 +3861,19 @@
    "categorySlug": "garden",
    "price": 109.75,
    "stock": 69,
-   "image": "images/179049.svg"
+   "image": "images/179049.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 97,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 160878,
@@ -1768,7 +3882,19 @@
    "categorySlug": "garden",
    "price": 46.2,
    "stock": 27,
-   "image": "images/160878.svg"
+   "image": "images/160878.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 175,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     }
+    ]
+   }
   },
   {
    "itemid": 407530,
@@ -1777,7 +3903,19 @@
    "categorySlug": "garden",
    "price": 43.36,
    "stock": 16,
-   "image": "images/407530.svg"
+   "image": "images/407530.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 64,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 324274,
@@ -1786,7 +3924,24 @@
    "categorySlug": "garden",
    "price": 6.86,
    "stock": 115,
-   "image": "images/324274.svg"
+   "image": "images/324274.svg",
+   "feedback": {
+    "averageRating": 3.6666666666666665,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 154,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 96,
+      "stars": 2,
+      "text": "Okay at first, then disappointing."
+     }
+    ]
+   }
   },
   {
    "itemid": 429281,
@@ -1795,7 +3950,19 @@
    "categorySlug": "garden",
    "price": 49.14,
    "stock": 41,
-   "image": "images/429281.svg"
+   "image": "images/429281.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 115,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 423053,
@@ -1804,7 +3971,13 @@
    "categorySlug": "garden",
    "price": 61.79,
    "stock": 42,
-   "image": "images/423053.svg"
+   "image": "images/423053.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 92456,
@@ -1813,7 +3986,13 @@
    "categorySlug": "garden",
    "price": 39.16,
    "stock": 28,
-   "image": "images/92456.svg"
+   "image": "images/92456.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 444269,
@@ -1822,7 +4001,19 @@
    "categorySlug": "garden",
    "price": 82.94,
    "stock": 74,
-   "image": "images/444269.svg"
+   "image": "images/444269.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 17,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 262281,
@@ -1831,7 +4022,19 @@
    "categorySlug": "garden",
    "price": 30.34,
    "stock": 36,
-   "image": "images/262281.svg"
+   "image": "images/262281.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 143,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 116615,
@@ -1840,7 +4043,29 @@
    "categorySlug": "garden",
    "price": 96.8,
    "stock": 8,
-   "image": "images/116615.svg"
+   "image": "images/116615.svg",
+   "feedback": {
+    "averageRating": 4.428571428571429,
+    "ratingCount": 7,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 151,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     },
+     {
+      "id": 125,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 128,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 410100,
@@ -1849,7 +4074,19 @@
    "categorySlug": "garden",
    "price": 87.3,
    "stock": 95,
-   "image": "images/410100.svg"
+   "image": "images/410100.svg",
+   "feedback": {
+    "averageRating": 3.6666666666666665,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 271,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 312728,
@@ -1858,7 +4095,13 @@
    "categorySlug": "toys",
    "price": 74.63,
    "stock": 31,
-   "image": "images/312728.svg"
+   "image": "images/312728.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 23033,
@@ -1867,7 +4110,19 @@
    "categorySlug": "toys",
    "price": 60.34,
    "stock": 108,
-   "image": "images/23033.svg"
+   "image": "images/23033.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 90,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 433216,
@@ -1876,7 +4131,13 @@
    "categorySlug": "toys",
    "price": 13.03,
    "stock": 38,
-   "image": "images/433216.svg"
+   "image": "images/433216.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 56695,
@@ -1885,7 +4146,24 @@
    "categorySlug": "toys",
    "price": 35.88,
    "stock": 0,
-   "image": "images/56695.svg"
+   "image": "images/56695.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 6,
+      "stars": 3,
+      "text": "Average, nothing special."
+     },
+     {
+      "id": 25,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 297346,
@@ -1894,7 +4172,19 @@
    "categorySlug": "toys",
    "price": 13.11,
    "stock": 0,
-   "image": "images/297346.svg"
+   "image": "images/297346.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 14,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 435345,
@@ -1903,7 +4193,19 @@
    "categorySlug": "toys",
    "price": 10.52,
    "stock": 30,
-   "image": "images/435345.svg"
+   "image": "images/435345.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 73,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 251850,
@@ -1912,7 +4214,13 @@
    "categorySlug": "toys",
    "price": 27.57,
    "stock": 0,
-   "image": "images/251850.svg"
+   "image": "images/251850.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 49549,
@@ -1921,7 +4229,19 @@
    "categorySlug": "toys",
    "price": 32.53,
    "stock": 107,
-   "image": "images/49549.svg"
+   "image": "images/49549.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 133,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 46411,
@@ -1930,7 +4250,13 @@
    "categorySlug": "toys",
    "price": 26.84,
    "stock": 25,
-   "image": "images/46411.svg"
+   "image": "images/46411.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 147304,
@@ -1939,7 +4265,29 @@
    "categorySlug": "toys",
    "price": 6.11,
    "stock": 50,
-   "image": "images/147304.svg"
+   "image": "images/147304.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 4,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 223,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 127,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 74,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 294719,
@@ -1948,7 +4296,29 @@
    "categorySlug": "toys",
    "price": 41.06,
    "stock": 1,
-   "image": "images/294719.svg"
+   "image": "images/294719.svg",
+   "feedback": {
+    "averageRating": 4.4,
+    "ratingCount": 5,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 174,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 79,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 101,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 400695,
@@ -1957,7 +4327,13 @@
    "categorySlug": "toys",
    "price": 35.76,
    "stock": 56,
-   "image": "images/400695.svg"
+   "image": "images/400695.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 59395,
@@ -1966,7 +4342,13 @@
    "categorySlug": "toys",
    "price": 28.25,
    "stock": 31,
-   "image": "images/59395.svg"
+   "image": "images/59395.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 290287,
@@ -1975,7 +4357,19 @@
    "categorySlug": "toys",
    "price": 21.75,
    "stock": 82,
-   "image": "images/290287.svg"
+   "image": "images/290287.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 123,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 190410,
@@ -1984,7 +4378,44 @@
    "categorySlug": "toys",
    "price": 9.35,
    "stock": 103,
-   "image": "images/190410.svg"
+   "image": "images/190410.svg",
+   "feedback": {
+    "averageRating": 4.571428571428571,
+    "ratingCount": 7,
+    "reviewCount": 6,
+    "reviews": [
+     {
+      "id": 159,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 80,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 126,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 255,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 100,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 46,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 310447,
@@ -1993,7 +4424,13 @@
    "categorySlug": "toys",
    "price": 9.27,
    "stock": 18,
-   "image": "images/310447.svg"
+   "image": "images/310447.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 448227,
@@ -2002,7 +4439,19 @@
    "categorySlug": "toys",
    "price": 6.64,
    "stock": 98,
-   "image": "images/448227.svg"
+   "image": "images/448227.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 221,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 210105,
@@ -2011,7 +4460,13 @@
    "categorySlug": "toys",
    "price": 48.79,
    "stock": 14,
-   "image": "images/210105.svg"
+   "image": "images/210105.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 223169,
@@ -2020,7 +4475,19 @@
    "categorySlug": "toys",
    "price": 46.72,
    "stock": 59,
-   "image": "images/223169.svg"
+   "image": "images/223169.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 86,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 419605,
@@ -2029,7 +4496,29 @@
    "categorySlug": "toys",
    "price": 48.72,
    "stock": 107,
-   "image": "images/419605.svg"
+   "image": "images/419605.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 4,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 108,
+      "stars": 3,
+      "text": "Average, nothing special."
+     },
+     {
+      "id": 119,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 256,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 450203,
@@ -2038,7 +4527,29 @@
    "categorySlug": "toys",
    "price": 23.54,
    "stock": 102,
-   "image": "images/450203.svg"
+   "image": "images/450203.svg",
+   "feedback": {
+    "averageRating": 2.857142857142857,
+    "ratingCount": 7,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 139,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 135,
+      "stars": 2,
+      "text": "Okay at first, then disappointing."
+     },
+     {
+      "id": 268,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 25122,
@@ -2047,7 +4558,19 @@
    "categorySlug": "toys",
    "price": 47.64,
    "stock": 10,
-   "image": "images/25122.svg"
+   "image": "images/25122.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 207,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 147479,
@@ -2056,7 +4579,13 @@
    "categorySlug": "toys",
    "price": 27.97,
    "stock": 97,
-   "image": "images/147479.svg"
+   "image": "images/147479.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 359378,
@@ -2065,7 +4594,13 @@
    "categorySlug": "toys",
    "price": 34.57,
    "stock": 26,
-   "image": "images/359378.svg"
+   "image": "images/359378.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 417981,
@@ -2074,7 +4609,13 @@
    "categorySlug": "toys",
    "price": 29.91,
    "stock": 0,
-   "image": "images/417981.svg"
+   "image": "images/417981.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 369447,
@@ -2083,7 +4624,13 @@
    "categorySlug": "bags",
    "price": 133.83,
    "stock": 20,
-   "image": "images/369447.svg"
+   "image": "images/369447.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 43807,
@@ -2092,7 +4639,13 @@
    "categorySlug": "bags",
    "price": 65.28,
    "stock": 18,
-   "image": "images/43807.svg"
+   "image": "images/43807.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 356129,
@@ -2101,7 +4654,13 @@
    "categorySlug": "bags",
    "price": 36.14,
    "stock": 15,
-   "image": "images/356129.svg"
+   "image": "images/356129.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 137347,
@@ -2110,7 +4669,19 @@
    "categorySlug": "bags",
    "price": 97.23,
    "stock": 32,
-   "image": "images/137347.svg"
+   "image": "images/137347.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 197,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 33057,
@@ -2119,7 +4690,13 @@
    "categorySlug": "bags",
    "price": 178.84,
    "stock": 2,
-   "image": "images/33057.svg"
+   "image": "images/33057.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 389472,
@@ -2128,7 +4705,19 @@
    "categorySlug": "bags",
    "price": 162.75,
    "stock": 50,
-   "image": "images/389472.svg"
+   "image": "images/389472.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 44,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 292457,
@@ -2137,7 +4726,13 @@
    "categorySlug": "bags",
    "price": 57.9,
    "stock": 0,
-   "image": "images/292457.svg"
+   "image": "images/292457.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 128651,
@@ -2146,7 +4741,13 @@
    "categorySlug": "bags",
    "price": 61.52,
    "stock": 71,
-   "image": "images/128651.svg"
+   "image": "images/128651.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 246690,
@@ -2155,7 +4756,13 @@
    "categorySlug": "bags",
    "price": 15.05,
    "stock": 19,
-   "image": "images/246690.svg"
+   "image": "images/246690.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 296491,
@@ -2164,7 +4771,24 @@
    "categorySlug": "bags",
    "price": 54.62,
    "stock": 104,
-   "image": "images/296491.svg"
+   "image": "images/296491.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 213,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 265,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     }
+    ]
+   }
   },
   {
    "itemid": 11072,
@@ -2173,7 +4797,19 @@
    "categorySlug": "bags",
    "price": 78.56,
    "stock": 64,
-   "image": "images/11072.svg"
+   "image": "images/11072.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 242,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 186598,
@@ -2182,7 +4818,19 @@
    "categorySlug": "bags",
    "price": 139.41,
    "stock": 68,
-   "image": "images/186598.svg"
+   "image": "images/186598.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 106,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 228775,
@@ -2191,7 +4839,24 @@
    "categorySlug": "bags",
    "price": 98.45,
    "stock": 0,
-   "image": "images/228775.svg"
+   "image": "images/228775.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 61,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 113,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 394840,
@@ -2200,7 +4865,13 @@
    "categorySlug": "bags",
    "price": 80.54,
    "stock": 62,
-   "image": "images/394840.svg"
+   "image": "images/394840.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 162160,
@@ -2209,7 +4880,19 @@
    "categorySlug": "bags",
    "price": 78.36,
    "stock": 56,
-   "image": "images/162160.svg"
+   "image": "images/162160.svg",
+   "feedback": {
+    "averageRating": 4.666666666666667,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 81,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 461579,
@@ -2218,7 +4901,13 @@
    "categorySlug": "bags",
    "price": 41.98,
    "stock": 110,
-   "image": "images/461579.svg"
+   "image": "images/461579.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 251667,
@@ -2227,7 +4916,24 @@
    "categorySlug": "bags",
    "price": 47.64,
    "stock": 109,
-   "image": "images/251667.svg"
+   "image": "images/251667.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 200,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 112,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 19866,
@@ -2236,7 +4942,19 @@
    "categorySlug": "bags",
    "price": 159.57,
    "stock": 50,
-   "image": "images/19866.svg"
+   "image": "images/19866.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 103,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 382757,
@@ -2245,7 +4963,19 @@
    "categorySlug": "bags",
    "price": 134.83,
    "stock": 114,
-   "image": "images/382757.svg"
+   "image": "images/382757.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 111,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 432876,
@@ -2254,7 +4984,13 @@
    "categorySlug": "bags",
    "price": 163.87,
    "stock": 13,
-   "image": "images/432876.svg"
+   "image": "images/432876.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 180918,
@@ -2263,7 +4999,13 @@
    "categorySlug": "bags",
    "price": 46.34,
    "stock": 12,
-   "image": "images/180918.svg"
+   "image": "images/180918.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 335569,
@@ -2272,7 +5014,24 @@
    "categorySlug": "bags",
    "price": 176.51,
    "stock": 96,
-   "image": "images/335569.svg"
+   "image": "images/335569.svg",
+   "feedback": {
+    "averageRating": 3.6666666666666665,
+    "ratingCount": 6,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 245,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 156,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 357110,
@@ -2281,7 +5040,13 @@
    "categorySlug": "bags",
    "price": 78.3,
    "stock": 42,
-   "image": "images/357110.svg"
+   "image": "images/357110.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 444451,
@@ -2290,7 +5055,24 @@
    "categorySlug": "bags",
    "price": 80.74,
    "stock": 70,
-   "image": "images/444451.svg"
+   "image": "images/444451.svg",
+   "feedback": {
+    "averageRating": 4.666666666666667,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 163,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 257,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 455353,
@@ -2299,7 +5081,24 @@
    "categorySlug": "bags",
    "price": 90.56,
    "stock": 41,
-   "image": "images/455353.svg"
+   "image": "images/455353.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 2,
+      "stars": 5,
+      "text": "Excellent, exactly what I needed."
+     },
+     {
+      "id": 60,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 48030,
@@ -2308,7 +5107,13 @@
    "categorySlug": "bedding",
    "price": 41.88,
    "stock": 47,
-   "image": "images/48030.svg"
+   "image": "images/48030.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 409749,
@@ -2317,7 +5122,39 @@
    "categorySlug": "bedding",
    "price": 84.59,
    "stock": 87,
-   "image": "images/409749.svg"
+   "image": "images/409749.svg",
+   "feedback": {
+    "averageRating": 4.111111111111111,
+    "ratingCount": 9,
+    "reviewCount": 5,
+    "reviews": [
+     {
+      "id": 134,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 142,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 33,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 182,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 12,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 462485,
@@ -2326,7 +5163,34 @@
    "categorySlug": "bedding",
    "price": 169.47,
    "stock": 12,
-   "image": "images/462485.svg"
+   "image": "images/462485.svg",
+   "feedback": {
+    "averageRating": 4.571428571428571,
+    "ratingCount": 7,
+    "reviewCount": 4,
+    "reviews": [
+     {
+      "id": 183,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 198,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 16,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 10,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 33184,
@@ -2335,7 +5199,13 @@
    "categorySlug": "bedding",
    "price": 56.43,
    "stock": 57,
-   "image": "images/33184.svg"
+   "image": "images/33184.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 82661,
@@ -2344,7 +5214,19 @@
    "categorySlug": "bedding",
    "price": 68.19,
    "stock": 0,
-   "image": "images/82661.svg"
+   "image": "images/82661.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 53,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 169677,
@@ -2353,7 +5235,19 @@
    "categorySlug": "bedding",
    "price": 211.66,
    "stock": 58,
-   "image": "images/169677.svg"
+   "image": "images/169677.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 26,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 309886,
@@ -2362,7 +5256,13 @@
    "categorySlug": "bedding",
    "price": 37.69,
    "stock": 17,
-   "image": "images/309886.svg"
+   "image": "images/309886.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 338812,
@@ -2371,7 +5271,19 @@
    "categorySlug": "bedding",
    "price": 194.73,
    "stock": 13,
-   "image": "images/338812.svg"
+   "image": "images/338812.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 155,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 382481,
@@ -2380,7 +5292,19 @@
    "categorySlug": "bedding",
    "price": 210.36,
    "stock": 117,
-   "image": "images/382481.svg"
+   "image": "images/382481.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 62,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 437077,
@@ -2389,7 +5313,13 @@
    "categorySlug": "bedding",
    "price": 77.42,
    "stock": 51,
-   "image": "images/437077.svg"
+   "image": "images/437077.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 332639,
@@ -2398,7 +5328,49 @@
    "categorySlug": "bedding",
    "price": 141.44,
    "stock": 101,
-   "image": "images/332639.svg"
+   "image": "images/332639.svg",
+   "feedback": {
+    "averageRating": 3.7,
+    "ratingCount": 10,
+    "reviewCount": 7,
+    "reviews": [
+     {
+      "id": 7,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 274,
+      "stars": 4,
+      "text": "Happy with this one."
+     },
+     {
+      "id": 185,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     },
+     {
+      "id": 248,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 40,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 11,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     },
+     {
+      "id": 193,
+      "stars": 3,
+      "text": "Does the job."
+     }
+    ]
+   }
   },
   {
    "itemid": 361255,
@@ -2407,7 +5379,13 @@
    "categorySlug": "bedding",
    "price": 47.86,
    "stock": 31,
-   "image": "images/361255.svg"
+   "image": "images/361255.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 63764,
@@ -2416,7 +5394,13 @@
    "categorySlug": "bedding",
    "price": 165.7,
    "stock": 101,
-   "image": "images/63764.svg"
+   "image": "images/63764.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 89428,
@@ -2425,7 +5409,24 @@
    "categorySlug": "bedding",
    "price": 170.8,
    "stock": 49,
-   "image": "images/89428.svg"
+   "image": "images/89428.svg",
+   "feedback": {
+    "averageRating": 2.6666666666666665,
+    "ratingCount": 3,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 71,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 5,
+      "stars": 1,
+      "text": "Would not buy again."
+     }
+    ]
+   }
   },
   {
    "itemid": 191203,
@@ -2434,7 +5435,34 @@
    "categorySlug": "bedding",
    "price": 208.02,
    "stock": 28,
-   "image": "images/191203.svg"
+   "image": "images/191203.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 6,
+    "reviewCount": 4,
+    "reviews": [
+     {
+      "id": 196,
+      "stars": 2,
+      "text": "Below expectations."
+     },
+     {
+      "id": 243,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 233,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 222,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   },
   {
    "itemid": 343288,
@@ -2443,7 +5471,13 @@
    "categorySlug": "bedding",
    "price": 69.23,
    "stock": 12,
-   "image": "images/343288.svg"
+   "image": "images/343288.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 455714,
@@ -2452,7 +5486,13 @@
    "categorySlug": "bedding",
    "price": 99.78,
    "stock": 23,
-   "image": "images/455714.svg"
+   "image": "images/455714.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 427667,
@@ -2461,7 +5501,13 @@
    "categorySlug": "bedding",
    "price": 189.52,
    "stock": 85,
-   "image": "images/427667.svg"
+   "image": "images/427667.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 299189,
@@ -2470,7 +5516,13 @@
    "categorySlug": "bedding",
    "price": 123.82,
    "stock": 40,
-   "image": "images/299189.svg"
+   "image": "images/299189.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 3,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 301079,
@@ -2479,7 +5531,13 @@
    "categorySlug": "bedding",
    "price": 207.7,
    "stock": 1,
-   "image": "images/301079.svg"
+   "image": "images/301079.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 3,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 308546,
@@ -2488,7 +5546,13 @@
    "categorySlug": "bedding",
    "price": 115.57,
    "stock": 62,
-   "image": "images/308546.svg"
+   "image": "images/308546.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 175100,
@@ -2497,7 +5561,13 @@
    "categorySlug": "bedding",
    "price": 42.01,
    "stock": 52,
-   "image": "images/175100.svg"
+   "image": "images/175100.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 199178,
@@ -2506,7 +5576,13 @@
    "categorySlug": "bedding",
    "price": 113.82,
    "stock": 18,
-   "image": "images/199178.svg"
+   "image": "images/199178.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 123264,
@@ -2515,7 +5591,13 @@
    "categorySlug": "bedding",
    "price": 57.58,
    "stock": 66,
-   "image": "images/123264.svg"
+   "image": "images/123264.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 412628,
@@ -2524,7 +5606,19 @@
    "categorySlug": "bedding",
    "price": 39.39,
    "stock": 1,
-   "image": "images/412628.svg"
+   "image": "images/412628.svg",
+   "feedback": {
+    "averageRating": 4.333333333333333,
+    "ratingCount": 3,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 148,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 320130,
@@ -2533,7 +5627,13 @@
    "categorySlug": "pet",
    "price": 58.48,
    "stock": 73,
-   "image": "images/320130.svg"
+   "image": "images/320130.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 262982,
@@ -2542,7 +5642,13 @@
    "categorySlug": "pet",
    "price": 26.53,
    "stock": 17,
-   "image": "images/262982.svg"
+   "image": "images/262982.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 395435,
@@ -2551,7 +5657,19 @@
    "categorySlug": "pet",
    "price": 58.91,
    "stock": 89,
-   "image": "images/395435.svg"
+   "image": "images/395435.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 263,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 286552,
@@ -2560,7 +5678,13 @@
    "categorySlug": "pet",
    "price": 44.26,
    "stock": 0,
-   "image": "images/286552.svg"
+   "image": "images/286552.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 33907,
@@ -2569,7 +5693,13 @@
    "categorySlug": "pet",
    "price": 96.36,
    "stock": 7,
-   "image": "images/33907.svg"
+   "image": "images/33907.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 441836,
@@ -2578,7 +5708,13 @@
    "categorySlug": "pet",
    "price": 29.37,
    "stock": 95,
-   "image": "images/441836.svg"
+   "image": "images/441836.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 463617,
@@ -2587,7 +5723,13 @@
    "categorySlug": "pet",
    "price": 78.49,
    "stock": 0,
-   "image": "images/463617.svg"
+   "image": "images/463617.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 240301,
@@ -2596,7 +5738,13 @@
    "categorySlug": "pet",
    "price": 37.3,
    "stock": 48,
-   "image": "images/240301.svg"
+   "image": "images/240301.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 234857,
@@ -2605,7 +5753,13 @@
    "categorySlug": "pet",
    "price": 22.52,
    "stock": 16,
-   "image": "images/234857.svg"
+   "image": "images/234857.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 257,
@@ -2614,7 +5768,34 @@
    "categorySlug": "pet",
    "price": 111.01,
    "stock": 50,
-   "image": "images/257.svg"
+   "image": "images/257.svg",
+   "feedback": {
+    "averageRating": 3.4,
+    "ratingCount": 5,
+    "reviewCount": 4,
+    "reviews": [
+     {
+      "id": 201,
+      "stars": 4,
+      "text": "Works well."
+     },
+     {
+      "id": 237,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     },
+     {
+      "id": 1,
+      "stars": 3,
+      "text": "Does the job."
+     },
+     {
+      "id": 137,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     }
+    ]
+   }
   },
   {
    "itemid": 90325,
@@ -2623,7 +5804,19 @@
    "categorySlug": "pet",
    "price": 80.89,
    "stock": 55,
-   "image": "images/90325.svg"
+   "image": "images/90325.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 180,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 371928,
@@ -2632,7 +5825,24 @@
    "categorySlug": "pet",
    "price": 114.26,
    "stock": 67,
-   "image": "images/371928.svg"
+   "image": "images/371928.svg",
+   "feedback": {
+    "averageRating": 2.5,
+    "ratingCount": 4,
+    "reviewCount": 2,
+    "reviews": [
+     {
+      "id": 145,
+      "stars": 1,
+      "text": "Not what I hoped for."
+     },
+     {
+      "id": 35,
+      "stars": 4,
+      "text": "Good quality, would recommend."
+     }
+    ]
+   }
   },
   {
    "itemid": 109583,
@@ -2641,7 +5851,13 @@
    "categorySlug": "pet",
    "price": 102.29,
    "stock": 0,
-   "image": "images/109583.svg"
+   "image": "images/109583.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 206216,
@@ -2650,7 +5866,13 @@
    "categorySlug": "pet",
    "price": 107.64,
    "stock": 54,
-   "image": "images/206216.svg"
+   "image": "images/206216.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 2,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 179834,
@@ -2659,7 +5881,13 @@
    "categorySlug": "pet",
    "price": 66.11,
    "stock": 21,
-   "image": "images/179834.svg"
+   "image": "images/179834.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 436898,
@@ -2668,7 +5896,13 @@
    "categorySlug": "pet",
    "price": 47.13,
    "stock": 113,
-   "image": "images/436898.svg"
+   "image": "images/436898.svg",
+   "feedback": {
+    "averageRating": null,
+    "ratingCount": 0,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 140593,
@@ -2677,7 +5911,13 @@
    "categorySlug": "pet",
    "price": 69.61,
    "stock": 71,
-   "image": "images/140593.svg"
+   "image": "images/140593.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 231400,
@@ -2686,7 +5926,19 @@
    "categorySlug": "pet",
    "price": 53.22,
    "stock": 108,
-   "image": "images/231400.svg"
+   "image": "images/231400.svg",
+   "feedback": {
+    "averageRating": 5.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 65,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 264217,
@@ -2695,7 +5947,29 @@
    "categorySlug": "pet",
    "price": 55.61,
    "stock": 49,
-   "image": "images/264217.svg"
+   "image": "images/264217.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 6,
+    "reviewCount": 3,
+    "reviews": [
+     {
+      "id": 15,
+      "stars": 3,
+      "text": "Fine for the price I paid."
+     },
+     {
+      "id": 63,
+      "stars": 5,
+      "text": "Love it."
+     },
+     {
+      "id": 249,
+      "stars": 5,
+      "text": "Love it."
+     }
+    ]
+   }
   },
   {
    "itemid": 5339,
@@ -2704,7 +5978,13 @@
    "categorySlug": "pet",
    "price": 81.76,
    "stock": 88,
-   "image": "images/5339.svg"
+   "image": "images/5339.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 286070,
@@ -2713,7 +5993,13 @@
    "categorySlug": "pet",
    "price": 42.55,
    "stock": 3,
-   "image": "images/286070.svg"
+   "image": "images/286070.svg",
+   "feedback": {
+    "averageRating": 3.0,
+    "ratingCount": 1,
+    "reviewCount": 0,
+    "reviews": []
+   }
   },
   {
    "itemid": 289922,
@@ -2722,7 +6008,19 @@
    "categorySlug": "pet",
    "price": 103.97,
    "stock": 109,
-   "image": "images/289922.svg"
+   "image": "images/289922.svg",
+   "feedback": {
+    "averageRating": 3.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 254,
+      "stars": 4,
+      "text": "Works well."
+     }
+    ]
+   }
   },
   {
    "itemid": 384157,
@@ -2731,7 +6029,19 @@
    "categorySlug": "pet",
    "price": 36.64,
    "stock": 34,
-   "image": "images/384157.svg"
+   "image": "images/384157.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 4,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 36,
+      "stars": 3,
+      "text": "Average, nothing special."
+     }
+    ]
+   }
   },
   {
    "itemid": 4841,
@@ -2740,7 +6050,19 @@
    "categorySlug": "pet",
    "price": 109.69,
    "stock": 81,
-   "image": "images/4841.svg"
+   "image": "images/4841.svg",
+   "feedback": {
+    "averageRating": 4.5,
+    "ratingCount": 2,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 177,
+      "stars": 5,
+      "text": "Great quality, buying another."
+     }
+    ]
+   }
   },
   {
    "itemid": 62711,
@@ -2749,7 +6071,19 @@
    "categorySlug": "pet",
    "price": 85.66,
    "stock": 70,
-   "image": "images/62711.svg"
+   "image": "images/62711.svg",
+   "feedback": {
+    "averageRating": 4.0,
+    "ratingCount": 1,
+    "reviewCount": 1,
+    "reviews": [
+     {
+      "id": 158,
+      "stars": 4,
+      "text": "Happy with this one."
+     }
+    ]
+   }
   }
  ],
  "shoppers": [

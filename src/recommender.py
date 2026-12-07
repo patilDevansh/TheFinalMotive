@@ -130,6 +130,11 @@ class Recommender:
                 else None
             )
         )
+        self.product_reranker = (
+            TreeReranker(config.product_context_model_path)
+            if config is not None and config.product_context_model_path.is_file()
+            else None
+        )
 
         # ==================================================
         # 9. INTENT RANKING ADJUSTER
@@ -198,7 +203,9 @@ class Recommender:
         self,
         user_id,
         k=10,
-        intent=None
+        intent=None,
+        context_itemid=None,
+        recent_events=None,
     ):
         """
         Canonical recommendation path for users with history.
@@ -220,7 +227,9 @@ class Recommender:
                 neighbors_per_item=50,
                 max_history_items=20,
                 popularity_candidates=0,
-                covisitation_neighbors_per_item=50
+                covisitation_neighbors_per_item=50,
+                context_itemid=context_itemid,
+                recent_events=recent_events,
             )
         )
 
@@ -239,14 +248,12 @@ class Recommender:
         # 3. LEARNED TREE RERANKER
         # ==================================================
 
+        ranker = self.product_reranker if context_itemid is not None and self.product_reranker else self.reranker
         ranked = (
-            self.reranker
+            ranker
             .rerank(
                 features,
-                k=min(
-                    50,
-                    len(features)
-                )
+                k=len(features) if context_itemid is not None else min(50, len(features))
             )
         )
 
@@ -277,7 +284,25 @@ class Recommender:
         # 5. FINAL SCORE
         # ==================================================
 
-        if (
+        if context_itemid is not None and self.product_reranker is not None:
+            adjusted["final_score"] = adjusted["reranker_score"]
+            adjusted["intent_adjustment"] = 0.0
+
+        elif context_itemid is not None:
+            # All candidates are scored by the trained tree. The current
+            # product's catalog similarity then supplies request context.
+            tree_min = adjusted["reranker_score"].min()
+            tree_range = adjusted["reranker_score"].max() - tree_min
+            tree_score = ((adjusted["reranker_score"] - tree_min) / tree_range
+                          if tree_range > 0 else adjusted["reranker_score"] * 0 + 1)
+            adjusted["final_score"] = (
+                0.75 * tree_score + 0.25 * adjusted["context_similarity"].clip(0, 1)
+            )
+            adjusted["shopper_component"] = 0.75 * tree_score
+            adjusted["product_component"] = 0.25 * adjusted["context_similarity"].clip(0, 1)
+            adjusted["intent_adjustment"] = 0.0
+
+        elif (
             intent is not None
             and "intent_adjustment" in adjusted.columns
         ):
@@ -342,7 +367,9 @@ class Recommender:
         # 7. SOURCE LABEL
         # ==================================================
 
-        if intent is None:
+        if context_itemid is not None:
+            adjusted["source"] = "tree_reranker_with_product_context"
+        elif intent is None:
             adjusted["source"] = "tree_reranker"
         else:
             adjusted["source"] = "tree_reranker_with_intent"
@@ -353,7 +380,9 @@ class Recommender:
         self,
         user_id,
         k=10,
-        intent=None
+        intent=None,
+        context_itemid=None,
+        recent_events=None,
     ):
         """
         Return recommendations plus grounded evidence while
@@ -368,6 +397,13 @@ class Recommender:
                 user_id
             )
         )
+        if recent_events:
+            unique_items = set(self._get_user_history(user_id)["itemid"].astype(int))
+            unique_items.update(int(event["itemid"]) for event in recent_events)
+            segment = (
+                "established" if len(unique_items) > 2 else
+                "low_history" if unique_items else "new_user"
+            )
 
         # ==================================================
         # NEW USER
@@ -437,7 +473,9 @@ class Recommender:
             self._recommend_known_user(
                 user_id=user_id,
                 k=k,
-                intent=intent
+                intent=intent,
+                context_itemid=context_itemid,
+                recent_events=recent_events,
             )
         )
 

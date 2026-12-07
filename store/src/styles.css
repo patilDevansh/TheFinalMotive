@@ -131,6 +131,8 @@ h2 { font-size: 1.4rem; margin: 0; }
 .product-info { position: sticky; top: 8.5rem; }
 .product-info h1 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin: 0.35rem 0 0.6rem; }
 .product-price { font-size: 1.6rem; font-weight: 600; margin: 0 0 0.9rem; }
+.product-rating { margin: -0.35rem 0 1.1rem; color: var(--accent-deep); font-weight: 600; font-size: 0.95rem; }
+.product-rating .muted { font-weight: 400; }
 .stock { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; color: var(--accent); background: var(--accent-soft); padding: 0.3rem 0.75rem; border-radius: 999px; margin: 0 0 1.5rem; }
 .stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .stock.low { color: var(--warn); background: var(--warn-soft); }
@@ -142,6 +144,18 @@ h2 { font-size: 1.4rem; margin: 0; }
 .assurances li { display: flex; gap: 0.6rem; align-items: center; }
 .assurances span { color: var(--accent); width: 1.2rem; text-align: center; }
 .sku { color: var(--muted); font-size: 0.82rem; margin-top: 1.25rem; }
+.customer-reviews { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.review-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem; }
+.review-heading .eyebrow { margin: 0 0 0.35rem; }
+.review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
+.review { margin: 0; padding: 1.2rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.review p { margin: 0; overflow-wrap: anywhere; }
+.review p + p { margin-top: 0.7rem; }
+.review-stars { color: var(--accent-deep); font-weight: 600; font-size: 0.85rem; }
+.more-reviews { margin-top: 1rem; }
+.more-reviews summary { color: var(--accent); cursor: pointer; font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
+.more-reviews .reviews-open, .more-reviews[open] .reviews-closed { display: none; }
+.more-reviews[open] .reviews-open { display: inline; }
 
 /* Home page "Picked for you" */
 .for-you { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 3vw, 2rem); margin-bottom: 3.5rem; }
