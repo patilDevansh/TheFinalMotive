@@ -32,7 +32,9 @@ class CandidateGenerator:
         neighbors_per_item=50,
         max_history_items=20,
         popularity_candidates=0,
-        covisitation_neighbors_per_item=50
+        covisitation_neighbors_per_item=50,
+        context_itemid=None,
+        recent_events=None,
     ):
         user_id = int(user_id)
 
@@ -43,6 +45,25 @@ class CandidateGenerator:
         user_history = self._get_user_history(
             user_id
         )
+
+        # Accepted actions since the last model build supplement the stored
+        # history for this request. Do not mutate the loaded artifacts.
+        if recent_events:
+            weights = {"view": 1.0, "addtocart": 3.0, "transaction": 5.0}
+            additions = pd.DataFrame([
+                {"visitorid": user_id, "itemid": int(event["itemid"]),
+                 "weight": weights[event["event"]]}
+                for event in recent_events if event.get("event") in weights
+            ])
+            if not additions.empty:
+                user_history = pd.concat([user_history, additions], ignore_index=True)
+                user_history = user_history.groupby(
+                    ["visitorid", "itemid"], as_index=False
+                )["weight"].sum()
+
+        if not user_history.empty:
+            history_size = user_history["itemid"].nunique()
+            segment = "established" if history_size > 2 else "low_history"
 
         history_count = len(
             user_history
@@ -70,6 +91,8 @@ class CandidateGenerator:
             popular["content_score"] = 0.0
             popular["max_content_similarity"] = 0.0
             popular["history_support_count"] = 0
+            popular["context_similarity"] = 0.0
+            popular["context_covisitation_score"] = 0.0
 
             popular["covisitation_score"] = 0.0
             popular["max_covisitation_score"] = 0.0
@@ -121,6 +144,7 @@ class CandidateGenerator:
         source_history = (
             user_history
             .head(max_history_items)
+            .copy()
         )
 
         # Never recommend items already interacted with.
@@ -129,6 +153,20 @@ class CandidateGenerator:
                 "itemid"
             ].astype(int)
         )
+
+        # Treat the product on the current page as this request's latest
+        # interaction. Never change the stored user history.
+        if context_itemid is not None:
+            context_itemid = int(context_itemid)
+            seen_items.add(context_itemid)
+            source_history = source_history[
+                source_history["itemid"].astype(int) != context_itemid
+            ].head(max_history_items - 1)
+            context_weight = max(1.0, float(user_history["weight"].max()))
+            source_history = pd.concat([
+                pd.DataFrame([{"itemid": context_itemid, "weight": context_weight}]),
+                source_history,
+            ], ignore_index=True)
 
         # One dictionary shared by all retrieval sources.
         candidate_data = defaultdict(
@@ -142,6 +180,8 @@ class CandidateGenerator:
                 "covisitation_support_count": 0,
 
                 "popularity_score": 0.0,
+                "context_similarity": 0.0,
+                "context_covisitation_score": 0.0,
 
                 # Explanation provenance only.
                 # These do NOT affect ranking.
@@ -184,6 +224,9 @@ class CandidateGenerator:
                     neighbor["similarity"]
                 )
 
+                if similarity <= 0:
+                    continue
+
                 weighted_content_score = (
                     source_weight
                     * similarity
@@ -207,6 +250,9 @@ class CandidateGenerator:
                 candidate_data[
                     candidate_item
                 ]["history_support_count"] += 1
+
+                if source_item == context_itemid:
+                    candidate_data[candidate_item]["context_similarity"] = similarity
 
                 candidate_data[
                 candidate_item
@@ -257,6 +303,9 @@ class CandidateGenerator:
                             "covisitation_score"
                         ]
                     )
+
+                    if source_item == context_itemid:
+                        candidate_data[candidate_item]["context_covisitation_score"] = covis_score
 
                     weighted_covis_score = (
                         source_weight
@@ -403,6 +452,9 @@ class CandidateGenerator:
                 "popularity_score":
                     popularity_score,
 
+                "context_similarity": features["context_similarity"],
+                "context_covisitation_score": features["context_covisitation_score"],
+
                 "user_history_count":
                     history_count,
 
@@ -435,6 +487,8 @@ class CandidateGenerator:
             popular["content_score"] = 0.0
             popular["max_content_similarity"] = 0.0
             popular["history_support_count"] = 0
+            popular["context_similarity"] = 0.0
+            popular["context_covisitation_score"] = 0.0
 
             popular["covisitation_score"] = 0.0
             popular["max_covisitation_score"] = 0.0
@@ -465,6 +519,8 @@ class CandidateGenerator:
                     "max_covisitation_score",
                     "covisitation_support_count",
                     "popularity_score",
+                    "context_similarity",
+                    "context_covisitation_score",
                     "user_history_count",
                     "segment"
                 ]
@@ -538,9 +594,10 @@ class CandidateGenerator:
         # The reranker will later learn the final ordering.
         # ==================================================
 
+        context_slots = n_candidates // 4 if context_itemid is not None else 0
         content_slots = (
             n_candidates // 2
-        )
+        ) - context_slots
 
         covisitation_slots = (
             n_candidates
@@ -575,6 +632,9 @@ class CandidateGenerator:
 
         selected = pd.concat(
             [
+                candidates[candidates["context_similarity"] > 0]
+                .sort_values("context_similarity", ascending=False)
+                .head(context_slots),
                 top_content,
                 top_covisitation
             ],

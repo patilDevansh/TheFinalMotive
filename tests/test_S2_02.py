@@ -49,8 +49,23 @@ def test_1_catalog_has_every_product_with_its_fields():
     assert [p["itemid"] for p in catalog["products"]] == mock.products["itemid"].tolist()
     assert {c["name"] for c in catalog["categories"]} == set(mock.products["category"])
     for product in catalog["products"]:
-        assert set(product) == {"itemid", "name", "category", "categorySlug", "price", "stock", "image"}
+        assert set(product) == {"itemid", "name", "category", "categorySlug", "price", "stock", "image", "feedback"}
         assert (PUBLIC_DIR / product["image"]).is_file()
+
+
+def test_1_exported_feedback_matches_accepted_store_rows():
+    catalog = json.loads(CATALOG_PATH.read_text())
+    mock = load_store("mock")
+    for product in catalog["products"]:
+        itemid = product["itemid"]
+        feedback = product["feedback"]
+        ratings = mock.ratings.loc[mock.ratings["itemid"] == itemid]
+        reviews = mock.reviews.loc[mock.reviews["itemid"] == itemid]
+        assert feedback["ratingCount"] == len(ratings)
+        assert feedback["reviewCount"] == len(reviews) == len(feedback["reviews"])
+        assert feedback["averageRating"] == (float(ratings["stars"].mean()) if len(ratings) else None)
+        assert {review["id"] for review in feedback["reviews"]} == set(reviews["review_id"])
+        assert all(set(review) == {"id", "stars", "text"} for review in feedback["reviews"])
 
 
 def test_1_store_has_home_category_product_cart_and_checkout_pages():

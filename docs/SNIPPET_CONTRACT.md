@@ -154,11 +154,10 @@ The snippet receives:
 - `explanation` is the text the explanation generator built from the
   evidence recorded for that item. An item without one is left out; the
   snippet never shows generic text.
-- `context` is `"product"` when the list starts with items related to the
-  product on the page (`data-motive-itemid`): items viewed together with it,
-  then items with similar catalog properties, explained as "Often viewed with
-  {product}" or "Similar to {product}". Remaining places, and pages without a
-  product, use the shopper's own recommendations (`"shopper"`).
+- The store-specific endpoint sets `context` to `"product"` for a valid
+  `data-motive-itemid`, or `"shopper"` otherwise. For known shoppers, a
+  product page ranks candidates with the trained shopper-and-product model.
+  For guests, it uses catalog-similar products. The displayed item is excluded.
 - `products` (added in S3-01) maps each recommended `itemid` to the card the
   snippet draws: `name`, `category`, `price`, `image` and `url`, taken only
   from the store's own catalog. Motive never claims a brand, price or use
@@ -169,6 +168,20 @@ The snippet receives:
 
 `build_snippet_response()` builds this from the response that
 `POST /recommend/intelligent` returns today.
+
+The store-specific `GET /snippet/recommendations` endpoint also returns a
+`products` map keyed by item ID. Each product entry supplies the card's name,
+category, price, image, link, and an optional `details` list for the card's
+"Why this?" disclosure. This card data does not change the ranked
+`SnippetResponse` contract above. Product-page headings come from the page's
+`data-motive-itemid` attribute. Details name observed shopper actions,
+co-views, matching mock product types, and a positive measured change in the
+model score when present. The mock catalog has names and categories, while its
+feature tokens and new category tree have no named materials, colors, sizes,
+or other traits. Explanations do not infer those traits from opaque tokens.
+The disclosure also includes the product's accepted average rating, rating
+count, and latest written review when available. These are customer feedback
+about the item, not inputs to the recommendation ranking.
 
 ## 5. Fallbacks
 

@@ -82,6 +82,14 @@ class TreeReranker:
             X
         )[:, 1]
 
+        if {"context_similarity", "context_covisitation_score"}.issubset(X.columns):
+            without_context = X.copy()
+            without_context[["context_similarity", "context_covisitation_score"]] = 0.0
+            scored["context_lift"] = (
+                scored["reranker_score"]
+                - self.model.predict_proba(without_context)[:, 1]
+            )
+
         # --------------------------------------------------
         # Learned final ranking
         # --------------------------------------------------

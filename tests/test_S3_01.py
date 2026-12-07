@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 import api.events as api_events
 import api.main as api_main
 from src.events import EventStore
-from src.shopper_reasons import POPULAR, shopper_reason
+from src.shopper_reasons import POPULAR, product_reason_options, shopper_reason
 from src.snippet_contract import (
     GUEST_COOKIE,
     GUEST_ID_MIN,
@@ -21,7 +21,7 @@ from src.snippet_contract import (
     SnippetResponse,
     VISITOR_ATTRIBUTE,
 )
-from src.snippet_service import snippet_recommendations, store_catalog
+from src.snippet_service import snippet_recommendations, store_catalog, store_recommender
 
 
 def _first_demo_shopper() -> int:
@@ -69,8 +69,9 @@ def cards(placeholder):
     grid = section["children"][1]
     result = []
     for card in grid["children"]:
-        body = card["children"][1]["children"]
-        result.append(((card.get("attrs") or {}).get("href"), body[0]["text"], body[2]["text"]))
+        link = card["children"][0]
+        body = link["children"][1]["children"]
+        result.append(((link.get("attrs") or {}).get("href"), body[0]["text"], body[2]["text"]))
     return result
 
 
@@ -134,7 +135,7 @@ def test_2_placeholder_is_filled_with_cards_and_reasons():
     result = run_snippet(bodyVisitorId=str(SHOPPER), placeholderItemId=str(PRODUCT),
                          response=SAMPLE_RESPONSE)
     section = result["placeholder"]["children"][0]
-    assert section["children"][0]["text"] == "Recommended for you"
+    assert section["children"][0]["text"] == "For you and this product"
     assert cards(result["placeholder"]) == [
         ("#/p/1", "Lid", "Often viewed with Pan, which you looked at"),
         # Names are set as text, never as HTML.
@@ -142,10 +143,33 @@ def test_2_placeholder_is_filled_with_cards_and_reasons():
     ]
 
 
-def test_2_new_shoppers_see_a_popular_heading():
+def test_2_why_this_shows_per_item_details_outside_the_product_link():
+    response = {**SAMPLE_RESPONSE, "products": {
+        **SAMPLE_RESPONSE["products"],
+        "1": {**SAMPLE_RESPONSE["products"]["1"],
+              "details": ["You recently viewed Pan.", "Both products are in Kitchen."]},
+    }}
+    result = run_snippet(bodyVisitorId=str(SHOPPER), placeholderItemId=str(PRODUCT),
+                         response=response)
+    card = result["placeholder"]["children"][0]["children"][1]["children"][0]
+    assert card["children"][0]["tag"] == "a"
+    assert card["children"][1]["tag"] == "details"
+    assert card["children"][1]["children"][0]["text"] == "Why this?"
+    assert [item["text"] for item in card["children"][1]["children"][1]["children"]] == [
+        "You recently viewed Pan.", "Both products are in Kitchen.",
+    ]
+
+
+def test_2_new_shoppers_see_a_similar_heading_on_product_pages():
     response = {**SAMPLE_RESPONSE, "segment": "new_user"}
     result = run_snippet(placeholderItemId=str(PRODUCT), response=response)
-    assert result["placeholder"]["children"][0]["children"][0]["text"] == "Popular at this store"
+    assert result["placeholder"]["children"][0]["children"][0]["text"] == "Similar to this product"
+
+
+def test_2_product_page_labels_a_mix_for_known_shoppers():
+    result = run_snippet(bodyVisitorId=str(SHOPPER), placeholderItemId=str(PRODUCT),
+                         response=SAMPLE_RESPONSE)
+    assert result["placeholder"]["children"][0]["children"][0]["text"] == "For you and this product"
 
 
 def test_2_endpoint_follows_the_snippet_contract(client):
@@ -162,11 +186,12 @@ def test_2_cards_come_only_from_the_stores_catalog(catalog):
     body = snippet_recommendations("mock", SHOPPER, k=6)
     for itemid, card in body["products"].items():
         product = catalog[int(itemid)]
-        assert card == {
+        assert {key: value for key, value in card.items() if key != "details"} == {
             "name": product["name"], "category": product["category"],
             "price": float(product["price"]), "image": product["image"],
             "url": f"#/p/{itemid}",
         }
+        assert isinstance(card["details"], list)
 
 
 def test_2_current_product_and_out_of_stock_products_are_left_out(catalog):
@@ -176,6 +201,72 @@ def test_2_current_product_and_out_of_stock_products_are_left_out(catalog):
     for visitor in (SHOPPER, GUEST):
         for r in snippet_recommendations("mock", visitor, k=12)["recommendations"]:
             assert catalog[r["itemid"]]["stock"] > 0
+
+
+def test_2_product_page_recommendations_follow_the_viewed_product(catalog):
+    shopper = 1242372  # Demo shopper B from the reported store pages
+    first = snippet_recommendations("mock", shopper, itemid=400695, k=4)
+    second = snippet_recommendations("mock", shopper, itemid=309886, k=4)
+    third = snippet_recommendations("mock", shopper, itemid=285154, k=4)
+
+    first_ids = [row["itemid"] for row in first["recommendations"]]
+    second_ids = [row["itemid"] for row in second["recommendations"]]
+    assert first_ids != second_ids
+    recommender = store_recommender("mock")
+    for context, result in ((400695, first), (309886, second), (285154, third)):
+        assert len(result["recommendations"]) == 4
+        ranked = recommender.recommend_with_evidence(
+            shopper, k=200, context_itemid=context,
+        )
+        model_ids = set(ranked["recommendations"]["itemid"])
+        assert all(row["itemid"] in model_ids for row in result["recommendations"])
+        assert all(row["itemid"] != context for row in result["recommendations"])
+        evidence = {row["itemid"]: row for row in ranked["evidence"]}
+        assert all(
+            evidence[row["itemid"]]["context_similarity"] > 0
+            for row in result["recommendations"]
+        )
+        lift_text = f"Viewing {catalog[context]['name']} raised this item's recommendation score."
+        assert all(
+            (lift_text in result["products"][str(row["itemid"])]["details"])
+            == (evidence[row["itemid"]]["context_lift"] > 0.01)
+            for row in result["recommendations"]
+        )
+        names = {item: product["name"] for item, product in catalog.items()}
+        assert len({row["explanation"] for row in result["recommendations"]}) == 4
+        assert all(
+            row["explanation"] in product_reason_options(
+                evidence[row["itemid"]], names, context,
+                catalog=catalog, candidate_itemid=row["itemid"],
+                mock_attributes=True,
+            )
+            for row in result["recommendations"]
+        )
+
+
+def test_2_feedback_on_cards_matches_accepted_ratings_and_reviews():
+    from src.store_data import load_store
+
+    data = load_store("mock")
+    body = snippet_recommendations("mock", 1242372, itemid=461686, k=4)
+    for recommendation in body["recommendations"]:
+        itemid = recommendation["itemid"]
+        details = body["products"][str(itemid)]["details"]
+        ratings = data.ratings.loc[data.ratings["itemid"] == itemid]
+        reviews = data.reviews.loc[data.reviews["itemid"] == itemid]
+        feedback = [line for line in details if line.startswith("Customer feedback:")]
+        if ratings.empty:
+            assert not feedback
+            continue
+        assert len(feedback) == 1
+        assert f"{ratings['stars'].mean():.1f}/5" in feedback[0]
+        assert f"{len(ratings)} rating" in feedback[0]
+        if not reviews.empty:
+            assert f"{len(reviews)} written review" in feedback[0]
+            latest = reviews.sort_values(
+                ["timestamp", "review_id"], ascending=[False, False]
+            ).iloc[0]
+            assert f"Latest written review ({latest['stars']}/5): “{latest['text']}”" in details
 
 
 def test_2_endpoint_errors(client):
@@ -208,6 +299,33 @@ def test_3_covisitation_reason_names_the_strongest_history_item():
 def test_3_content_reason():
     evidence = {"content_sources": [{"history_itemid": 10, "weighted_contribution": 1.0}]}
     assert shopper_reason(evidence, NAMES) == "Similar to Classic Duffel, which you looked at"
+
+
+def test_3_product_reason_does_not_lead_with_a_negative_model_lift():
+    evidence = {
+        "context_similarity": 0.82, "context_lift": -0.02,
+        "covisitation_sources": [{"history_itemid": 10, "weighted_contribution": 5.0}],
+        "content_sources": [{"history_itemid": 11, "similarity": 0.82,
+                             "weighted_contribution": 2.0}],
+    }
+    options = product_reason_options(evidence, NAMES, context_itemid=11)
+    assert options[0] == "Often viewed with Classic Duffel, which you looked at"
+    assert "Closely related to Soft Pillow" in options
+
+
+def test_3_cart_action_wins_over_a_later_view_of_the_same_source():
+    evidence = {
+        "context_similarity": 0.7, "context_lift": 0.03,
+        "content_sources": [{"history_itemid": 10, "similarity": 0.6,
+                             "weighted_contribution": 2.0}],
+    }
+    events = [
+        {"itemid": 10, "event": "view", "timestamp": 200},
+        {"itemid": 10, "event": "addtocart", "timestamp": 100},
+    ]
+    options = product_reason_options(evidence, NAMES, context_itemid=11,
+                                     recent_events=events)
+    assert options[0] == "Similar to Classic Duffel, which you added to your cart"
 
 
 def test_3_popularity_reason_and_no_reason():
@@ -252,6 +370,15 @@ def test_4_no_history_shows_popular_items():
     body = snippet_recommendations("mock", GUEST, k=4)
     assert body["segment"] == "new_user"
     assert {r["explanation"] for r in body["recommendations"]} == {POPULAR}
+
+
+def test_4_guest_product_page_names_each_catalog_match(catalog):
+    body = snippet_recommendations("mock", GUEST, itemid=PRODUCT, k=4)
+    assert body["segment"] == "new_user"
+    assert len(body["recommendations"]) == 4
+    assert len({row["explanation"] for row in body["recommendations"]}) == 4
+    for row in body["recommendations"]:
+        assert catalog[row["itemid"]]["name"] in row["explanation"]
 
 
 def test_4_backend_error_leaves_the_page_unchanged():
@@ -344,3 +471,27 @@ def test_shopper_context_returns_twelve_explained_in_stock_catalog_items(catalog
     assert body["context"] == "shopper" and body["segment"] != "new_user"
     assert all(catalog[i]["stock"] > 0 for i in ids)
     assert all(r["explanation"] for r in body["recommendations"])
+
+
+def test_5_new_cart_action_changes_next_page_recommendations(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_events, "event_store", EventStore(received_root=tmp_path))
+    client = TestClient(api_main.app, headers={"X-Motive-Key": "mock"})
+    before = client.get("/snippet/recommendations", params={
+        "visitorid": GUEST, "itemid": 285154,
+    }).json()
+    event = {"timestamp": 1793500000000, "visitorid": GUEST,
+             "event": "addtocart", "itemid": PRODUCT}
+    assert client.post("/events", json=event).json()["accepted"] == 1
+    after = client.get("/snippet/recommendations", params={
+        "visitorid": GUEST, "itemid": 285154,
+    }).json()
+    assert before["segment"] == "new_user"
+    assert after["segment"] == "low_history"
+    assert [row["itemid"] for row in before["recommendations"]] != [
+        row["itemid"] for row in after["recommendations"]
+    ]
+    assert any(
+        "You recently added Compact Mixing Bowl to your cart."
+        in after["products"][str(row["itemid"])]["details"]
+        for row in after["recommendations"]
+    )

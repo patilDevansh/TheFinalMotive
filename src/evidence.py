@@ -209,6 +209,8 @@ class RecommendationEvidenceBuilder:
                 )
             )
 
+            context_similarity = float(row.get("context_similarity", 0.0))
+
             # ==================================================
             # CONTENT EVIDENCE
             # ==================================================
@@ -343,6 +345,14 @@ class RecommendationEvidenceBuilder:
 
                 "content_sources":
                     content_sources,
+
+                "context_similarity": context_similarity,
+                "context_lift": float(row.get("context_lift", 0.0)),
+
+                "ranking_components": {
+                    "shopper_history": float(row.get("shopper_component", 0.0)),
+                    "viewed_product": float(row.get("product_component", 0.0)),
+                },
 
                 "covisitation_sources":
                     covisitation_sources,
